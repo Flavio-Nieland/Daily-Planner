@@ -310,5 +310,17 @@
     "album": "Mirage",
     "artista": "Camel",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-11-29",
+    "album": "Lô Borges",
+    "artista": "Lô Borges",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-11-29",
+    "album": "Brain Salad Surgery",
+    "artista": "Emerson, Lake & Palmer",
+    "origem": "estilo"
   }
 ]
