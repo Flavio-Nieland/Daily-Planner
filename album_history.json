@@ -322,5 +322,17 @@
     "album": "Brain Salad Surgery",
     "artista": "Emerson, Lake & Palmer",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-11-30",
+    "album": "The New Sound",
+    "artista": "Geese",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-11-30",
+    "album": "The Yes Album",
+    "artista": "Yes",
+    "origem": "estilo"
   }
 ]
