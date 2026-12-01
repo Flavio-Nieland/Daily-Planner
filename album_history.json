@@ -334,5 +334,17 @@
     "album": "The Yes Album",
     "artista": "Yes",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-01",
+    "album": "Alucinação",
+    "artista": "Belchior",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-01",
+    "album": "The Wall",
+    "artista": "Pink Floyd",
+    "origem": "estilo"
   }
 ]
