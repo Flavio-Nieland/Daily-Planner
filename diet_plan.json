@@ -16491,5 +16491,628 @@
       }
     ],
     "total_kcal": 2770
+  },
+  "2026-12-04": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 73,
+        "gordura_g": 21,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Flocão de milho cozido",
+            "gramas": 180.0,
+            "produto": "Flocão de milho",
+            "qtd": "1 prato médio",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovo mexido",
+            "gramas": 100.0,
+            "produto": "Ovo",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Queijo coalho",
+            "gramas": 35.0,
+            "produto": "Queijo coalho",
+            "qtd": "1 fatia média",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 590,
+        "nome": "Café da manhã",
+        "prato": "Cuscuz com ovo e queijo",
+        "preparo": "Hidrate e cozinhe o flocão no vapor. Sirva com ovos mexidos e queijo coalho.",
+        "proteina_g": 26
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 48,
+        "gordura_g": 10,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Mamão",
+            "gramas": 180.0,
+            "produto": "Mamão",
+            "qtd": "1/2 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Amendoim torrado",
+            "gramas": 20.0,
+            "produto": "Amendoim",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 335,
+        "nome": "Lanche da manhã",
+        "prato": "Mamão com iogurte e amendoim",
+        "preparo": "Pique o mamão e misture ao iogurte. Finalize com amendoim torrado.",
+        "proteina_g": 14
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 91,
+        "gordura_g": 25,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Frango assado, coxa e sobrecoxa sem pele",
+            "gramas": 220.0,
+            "produto": "Frango",
+            "qtd": "2 pedaços médios",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 240.0,
+            "produto": "Arroz",
+            "qtd": "1 1/2 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 150.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Alface",
+            "gramas": 50.0,
+            "produto": "Alface",
+            "qtd": "1 prato de sobremesa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 100.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 825,
+        "nome": "Almoço",
+        "prato": "Frango assado com arroz, feijão e salada",
+        "preparo": "Asse parte do frango temperado até dourar e cozinhe arroz e feijão. Sirva com alface e tomate; reserve frango assado para o almoço de amanhã.",
+        "proteina_g": 59
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 54,
+        "gordura_g": 13,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Pão francês",
+            "gramas": 70.0,
+            "produto": "Pão francês",
+            "qtd": "1 unidade grande",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Queijo coalho",
+            "gramas": 35.0,
+            "produto": "Queijo coalho",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 60.0,
+            "produto": "Tomate",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 405,
+        "nome": "Lanche da tarde",
+        "prato": "Sanduíche de queijo e tomate",
+        "preparo": "Recheie o pão com queijo e tomate fatiado. Aqueça na frigideira ou sirva frio.",
+        "proteina_g": 19
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 78,
+        "gordura_g": 18,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Filé de peixe fresco",
+            "gramas": 180.0,
+            "produto": "Filé de peixe",
+            "qtd": "1 filé grande",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Mandioca cozida",
+            "gramas": 250.0,
+            "produto": "Mandioca",
+            "qtd": "1 prato raso",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 650,
+        "nome": "Jantar",
+        "prato": "Peixe ensopado com mandioca",
+        "preparo": "Cozinhe o peixe em molho de tomate e cebola com temperos. Acrescente mandioca em pedaços já cozida e sirva quente.",
+        "proteina_g": 42
+      }
+    ],
+    "total_kcal": 2805
+  },
+  "2026-12-05": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 68,
+        "gordura_g": 21,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Pão francês",
+            "gramas": 100.0,
+            "produto": "Pão francês",
+            "qtd": "2 unidades pequenas",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Ovo",
+            "gramas": 100.0,
+            "produto": "Ovo",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Abobrinha",
+            "gramas": 100.0,
+            "produto": "Abobrinha",
+            "qtd": "1/2 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 580,
+        "nome": "Café da manhã",
+        "prato": "Pão com omelete de abobrinha",
+        "preparo": "Rale a abobrinha e misture aos ovos batidos. Faça a omelete na frigideira e sirva com pão.",
+        "proteina_g": 29
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 50,
+        "gordura_g": 7,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Melancia",
+            "gramas": 300.0,
+            "produto": "Melancia",
+            "qtd": "2 fatias médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 300,
+        "nome": "Lanche da manhã",
+        "prato": "Melancia com iogurte",
+        "preparo": "Corte a melancia em cubos e sirva com iogurte natural.",
+        "proteina_g": 12
+      },
+      {
+        "aproveita": "Usa o frango assado que sobrou do almoço de 04/12.",
+        "carbo_g": 91,
+        "gordura_g": 24,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Frango assado, coxa e sobrecoxa sem pele",
+            "gramas": 220.0,
+            "produto": "Frango",
+            "qtd": "2 pedaços médios",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Fubá cozido em polenta",
+            "gramas": 250.0,
+            "produto": "Fubá",
+            "qtd": "1 prato médio",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Abóbora cozida",
+            "gramas": 180.0,
+            "produto": "Abóbora",
+            "qtd": "1 xícara cheia",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 810,
+        "nome": "Almoço",
+        "prato": "Frango assado com polenta e abóbora",
+        "preparo": "Aqueça o frango assado reservado do dia anterior. Cozinhe a polenta e asse ou cozinhe a abóbora em cubos.",
+        "proteina_g": 55
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 65,
+        "gordura_g": 12,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Goma de tapioca hidratada",
+            "gramas": 100.0,
+            "produto": "Goma de tapioca",
+            "qtd": "1 disco grande",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Queijo coalho",
+            "gramas": 45.0,
+            "produto": "Queijo coalho",
+            "qtd": "2 fatias finas",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 420,
+        "nome": "Lanche da tarde",
+        "prato": "Tapioca com queijo coalho",
+        "preparo": "Espalhe a goma em frigideira quente e doure dos dois lados. Recheie com queijo coalho.",
+        "proteina_g": 18
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 103,
+        "gordura_g": 16,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 160.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Lentilha cozida",
+            "gramas": 180.0,
+            "produto": "Lentilha",
+            "qtd": "1 concha grande",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovo cozido",
+            "gramas": 100.0,
+            "produto": "Ovo",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cheiro-verde",
+            "gramas": 10.0,
+            "produto": "Cheiro-verde",
+            "qtd": "2 colheres de sopa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 690,
+        "nome": "Jantar",
+        "prato": "Arroz com lentilha e ovo cozido",
+        "preparo": "Cozinhe lentilha e arroz com cebola até ficarem macios. Sirva com ovo cozido e cheiro-verde.",
+        "proteina_g": 31
+      }
+    ],
+    "total_kcal": 2800
+  },
+  "2026-12-06": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 86,
+        "gordura_g": 16,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Flocão de milho cozido",
+            "gramas": 180.0,
+            "produto": "Flocão de milho",
+            "qtd": "1 prato médio",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Amendoim torrado",
+            "gramas": 20.0,
+            "produto": "Amendoim",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 570,
+        "nome": "Café da manhã",
+        "prato": "Cuscuz com leite e amendoim",
+        "preparo": "Cozinhe o flocão no vapor e regue com leite aquecido. Salpique amendoim torrado por cima.",
+        "proteina_g": 20
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 42,
+        "gordura_g": 10,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Pera",
+            "gramas": 160.0,
+            "produto": "Pera",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo coalho",
+            "gramas": 35.0,
+            "produto": "Queijo coalho",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 300,
+        "nome": "Lanche da manhã",
+        "prato": "Pera com queijo",
+        "preparo": "Lave a pera e sirva inteira ou em fatias com queijo.",
+        "proteina_g": 11
+      },
+      {
+        "aproveita": "Usa a abóbora que sobrou do almoço de 05/12.",
+        "carbo_g": 102,
+        "gordura_g": 20,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Filé de peixe fresco",
+            "gramas": 180.0,
+            "produto": "Filé de peixe",
+            "qtd": "1 filé grande",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 240.0,
+            "produto": "Arroz",
+            "qtd": "1 1/2 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 150.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Abóbora cozida",
+            "gramas": 180.0,
+            "produto": "Abóbora",
+            "qtd": "1 xícara cheia",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cheiro-verde",
+            "gramas": 10.0,
+            "produto": "Cheiro-verde",
+            "qtd": "2 colheres de sopa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 800,
+        "nome": "Almoço",
+        "prato": "Peixe assado com arroz, feijão e abóbora",
+        "preparo": "Asse o peixe temperado e sirva com arroz e feijão. Cozinhe a abóbora restante em cubos e tempere com cheiro-verde.",
+        "proteina_g": 49
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 68,
+        "gordura_g": 13,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Bolo de fubá caseiro",
+            "gramas": 90.0,
+            "produto": "Fubá",
+            "qtd": "1 fatia média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Ovo",
+            "gramas": 25.0,
+            "produto": "Ovo",
+            "qtd": "1/2 unidade na porção",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá na porção",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 435,
+        "nome": "Lanche da tarde",
+        "prato": "Bolo de fubá com leite",
+        "preparo": "Prepare uma porção de bolo simples com fubá, ovo, leite e pouco óleo. Sirva com leite.",
+        "proteina_g": 13
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 89,
+        "gordura_g": 17,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Macarrão cozido",
+            "gramas": 250.0,
+            "produto": "Macarrão",
+            "qtd": "2 xícaras",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Frango cozido e desfiado",
+            "gramas": 130.0,
+            "produto": "Frango",
+            "qtd": "1 filé médio",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Abobrinha",
+            "gramas": 100.0,
+            "produto": "Abobrinha",
+            "qtd": "1/2 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 690,
+        "nome": "Jantar",
+        "prato": "Macarrão com frango desfiado e abobrinha",
+        "preparo": "Cozinhe o macarrão e refogue a abobrinha em cubos. Misture com frango cozido e desfiado, temperando a gosto.",
+        "proteina_g": 46
+      }
+    ],
+    "total_kcal": 2795
   }
 }

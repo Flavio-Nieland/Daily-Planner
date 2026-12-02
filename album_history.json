@@ -346,5 +346,17 @@
     "album": "The Wall",
     "artista": "Pink Floyd",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-02",
+    "album": "Désormais",
+    "artista": "Richard Séguin",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-02",
+    "album": "The Snow Goose",
+    "artista": "Camel",
+    "origem": "estilo"
   }
 ]
