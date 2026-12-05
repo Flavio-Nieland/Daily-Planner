@@ -382,5 +382,17 @@
     "album": "Aqualung",
     "artista": "Jethro Tull",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-05",
+    "album": "Construção",
+    "artista": "Chico Buarque",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-05",
+    "album": "The Mountain",
+    "artista": "Haken",
+    "origem": "estilo"
   }
 ]
