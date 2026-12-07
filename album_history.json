@@ -406,5 +406,17 @@
     "album": "Água",
     "artista": "Os Mutantes",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-07",
+    "album": "Lô Borges",
+    "artista": "Lô Borges",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-07",
+    "album": "Aqualung",
+    "artista": "Jethro Tull",
+    "origem": "estilo"
   }
 ]
