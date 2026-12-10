@@ -442,5 +442,17 @@
     "album": "The Köln Concert",
     "artista": "Keith Jarrett",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-10",
+    "album": "Samba Esquema Novo",
+    "artista": "Jorge Ben",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-10",
+    "album": "Pawn Hearts",
+    "artista": "Van der Graaf Generator",
+    "origem": "estilo"
   }
 ]
