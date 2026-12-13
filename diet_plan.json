@@ -19123,5 +19123,649 @@
       }
     ],
     "total_kcal": 2800
+  },
+  "2026-12-16": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 76,
+        "gordura_g": 22,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Flocão de milho cozido",
+            "gramas": 180.0,
+            "produto": "Flocão de milho",
+            "qtd": "1 xícara e meia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovos mexidos",
+            "gramas": 150.0,
+            "produto": "Ovo",
+            "qtd": "3 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Queijo colonial",
+            "gramas": 30.0,
+            "produto": "Queijo colonial",
+            "qtd": "1 fatia média",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 620,
+        "nome": "Café da manhã",
+        "prato": "Cuscuz com ovos mexidos e queijo",
+        "preparo": "Hidrate e cozinhe o flocão de milho na cuscuzeira. Mexa os ovos com um fio de óleo e sirva com queijo.",
+        "proteina_g": 28
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 46,
+        "gordura_g": 12,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Melancia",
+            "gramas": 350.0,
+            "produto": "Melancia",
+            "qtd": "2 fatias médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Amendoim torrado",
+            "gramas": 25.0,
+            "produto": "Amendoim",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 310,
+        "nome": "Lanche da manhã",
+        "prato": "Melancia com amendoim",
+        "preparo": "Sirva a melancia em fatias com o amendoim torrado.",
+        "proteina_g": 10
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 91,
+        "gordura_g": 23,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Sobrecoxa de frango assada",
+            "gramas": 180.0,
+            "produto": "Frango",
+            "qtd": "2 unidades pequenas",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 240.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara e meia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 150.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 100.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Alface",
+            "gramas": 40.0,
+            "produto": "Alface",
+            "qtd": "1 prato de sobremesa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 790,
+        "nome": "Almoço",
+        "prato": "Frango assado com arroz, feijão e salada",
+        "preparo": "Asse o frango temperado até dourar e reserve uma porção para o lanche do dia seguinte. Sirva com arroz, feijão, tomate e alface.",
+        "proteina_g": 55
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 62,
+        "gordura_g": 9,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Banana",
+            "gramas": 120.0,
+            "produto": "Banana",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 30.0,
+            "produto": "Aveia em flocos",
+            "qtd": "3 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 390,
+        "nome": "Lanche da tarde",
+        "prato": "Iogurte com banana e aveia",
+        "preparo": "Corte a banana e misture ao iogurte com a aveia.",
+        "proteina_g": 17
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 78,
+        "gordura_g": 16,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Filé de pescada assado",
+            "gramas": 180.0,
+            "produto": "Pescada",
+            "qtd": "1 filé grande",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Batata-doce cozida",
+            "gramas": 220.0,
+            "produto": "Batata-doce",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Abobrinha assada",
+            "gramas": 150.0,
+            "produto": "Abobrinha",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Limão",
+            "gramas": 30.0,
+            "produto": "Limão",
+            "qtd": "meia unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 650,
+        "nome": "Jantar",
+        "prato": "Peixe assado com batata-doce e abobrinha",
+        "preparo": "Asse o peixe e a abobrinha com alho e limão. Cozinhe a batata-doce até ficar macia e sirva junto.",
+        "proteina_g": 43
+      }
+    ],
+    "total_kcal": 2760
+  },
+  "2026-12-17": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 73,
+        "gordura_g": 22,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Pão integral",
+            "gramas": 90.0,
+            "produto": "Pão integral",
+            "qtd": "3 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Ovos mexidos",
+            "gramas": 100.0,
+            "produto": "Ovo",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo colonial",
+            "gramas": 25.0,
+            "produto": "Queijo colonial",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 610,
+        "nome": "Café da manhã",
+        "prato": "Pão com ovos e tomate",
+        "preparo": "Torre o pão e prepare os ovos mexidos. Sirva com tomate fatiado.",
+        "proteina_g": 29
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 58,
+        "gordura_g": 7,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Pera",
+            "gramas": 180.0,
+            "produto": "Pera",
+            "qtd": "1 unidade grande",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 20.0,
+            "produto": "Aveia em flocos",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 340,
+        "nome": "Lanche da manhã",
+        "prato": "Pera com aveia e iogurte",
+        "preparo": "Pique a pera e misture com o iogurte e a aveia.",
+        "proteina_g": 14
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 94,
+        "gordura_g": 27,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Carne moída cozida",
+            "gramas": 170.0,
+            "produto": "Carne bovina moída",
+            "qtd": "1 porção grande",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Polenta cozida",
+            "gramas": 300.0,
+            "produto": "Fubá de milho",
+            "qtd": "2 xícaras",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Couve refogada",
+            "gramas": 80.0,
+            "produto": "Couve",
+            "qtd": "1 xícara",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "meia unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 10.0,
+            "produto": "Óleo de soja",
+            "qtd": "2 colheres de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 790,
+        "nome": "Almoço",
+        "prato": "Carne moída com polenta e couve",
+        "preparo": "Prepare a polenta com fubá e água. Refogue a carne moída com cebola e sirva com couve rapidamente refogada.",
+        "proteina_g": 43
+      },
+      {
+        "aproveita": "Usa a porção de frango assado reservada do almoço de 2026-12-16.",
+        "carbo_g": 48,
+        "gordura_g": 13,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Frango assado desfiado",
+            "gramas": 100.0,
+            "produto": "Frango",
+            "qtd": "1 porção",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 60.0,
+            "produto": "Pão integral",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Alface",
+            "gramas": 20.0,
+            "produto": "Alface",
+            "qtd": "algumas folhas",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 60.0,
+            "produto": "Tomate",
+            "qtd": "meia unidade",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 430,
+        "nome": "Lanche da tarde",
+        "prato": "Sanduíche de frango assado",
+        "preparo": "Desfie o frango reservado, aqueça e monte o sanduíche com alface e tomate.",
+        "proteina_g": 31
+      },
+      {
+        "aproveita": "Usa a pescada comprada para o jantar de 2026-12-16; prepare e refrigere uma porção extra no mesmo cozimento.",
+        "carbo_g": 82,
+        "gordura_g": 15,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Pescada cozida em pedaços",
+            "gramas": 150.0,
+            "produto": "Pescada",
+            "qtd": "1 filé médio",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 240.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara e meia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Cenoura",
+            "gramas": 80.0,
+            "produto": "Cenoura",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Ervilha congelada",
+            "gramas": 70.0,
+            "produto": "Ervilha congelada",
+            "qtd": "meia xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Limão",
+            "gramas": 30.0,
+            "produto": "Limão",
+            "qtd": "meia unidade",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 630,
+        "nome": "Jantar",
+        "prato": "Arroz de peixe com legumes",
+        "preparo": "Cozinhe o arroz e junte a pescada em pedaços com cenoura e ervilha até aquecer. Tempere com limão.",
+        "proteina_g": 38
+      }
+    ],
+    "total_kcal": 2800
+  },
+  "2026-12-18": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 88,
+        "gordura_g": 16,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 60.0,
+            "produto": "Aveia em flocos",
+            "qtd": "6 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Leite",
+            "gramas": 300.0,
+            "produto": "Leite",
+            "qtd": "1 copo e meio",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Maçã",
+            "gramas": 180.0,
+            "produto": "Maçã",
+            "qtd": "1 unidade grande",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Canela",
+            "gramas": 1.0,
+            "produto": "Canela",
+            "qtd": "1 pitada",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 590,
+        "nome": "Café da manhã",
+        "prato": "Mingau de aveia com maçã",
+        "preparo": "Cozinhe a aveia no leite até engrossar. Acrescente a maçã picada e a canela.",
+        "proteina_g": 23
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 49,
+        "gordura_g": 10,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Uvas",
+            "gramas": 180.0,
+            "produto": "Uva",
+            "qtd": "1 cacho pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo colonial",
+            "gramas": 35.0,
+            "produto": "Queijo colonial",
+            "qtd": "1 fatia grossa",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 320,
+        "nome": "Lanche da manhã",
+        "prato": "Uvas com queijo colonial",
+        "preparo": "Lave as uvas e sirva com o queijo em cubos.",
+        "proteina_g": 12
+      },
+      {
+        "aproveita": "Usa a abóbora inteira comprada para o ciclo; guarde a parte restante já cortada e refrigerada para o jantar.",
+        "carbo_g": 130,
+        "gordura_g": 16,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Lentilha cozida",
+            "gramas": 300.0,
+            "produto": "Lentilha",
+            "qtd": "1 xícara e meia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 160.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Abóbora assada",
+            "gramas": 250.0,
+            "produto": "Abóbora",
+            "qtd": "1 porção grande",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "meia unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cheiro-verde",
+            "gramas": 10.0,
+            "produto": "Cheiro-verde",
+            "qtd": "2 colheres de sopa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 10.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 800,
+        "nome": "Almoço",
+        "prato": "Lentilha com arroz e abóbora assada",
+        "preparo": "Cozinhe a lentilha com cebola até ficar macia e asse a abóbora em cubos. Sirva com arroz e tempere com cheiro-verde.",
+        "proteina_g": 31
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 65,
+        "gordura_g": 15,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Pão integral",
+            "gramas": 60.0,
+            "produto": "Pão integral",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Banana",
+            "gramas": 120.0,
+            "produto": "Banana",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pasta de amendoim",
+            "gramas": 25.0,
+            "produto": "Amendoim",
+            "qtd": "1 colher e meia de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 440,
+        "nome": "Lanche da tarde",
+        "prato": "Pão com pasta de amendoim e banana",
+        "preparo": "Amasse a banana e espalhe sobre o pão com a pasta de amendoim.",
+        "proteina_g": 16
+      },
+      {
+        "aproveita": "Usa a abóbora assada reservada do almoço de hoje.",
+        "carbo_g": 72,
+        "gordura_g": 25,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Ovos",
+            "gramas": 150.0,
+            "produto": "Ovo",
+            "qtd": "3 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Abóbora assada",
+            "gramas": 180.0,
+            "produto": "Abóbora",
+            "qtd": "1 porção",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo colonial",
+            "gramas": 25.0,
+            "produto": "Queijo colonial",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 160.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Óleo de soja",
+            "gramas": 5.0,
+            "produto": "Óleo de soja",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 650,
+        "nome": "Jantar",
+        "prato": "Omelete de abóbora e queijo com arroz",
+        "preparo": "Aqueça a abóbora reservada e misture aos ovos batidos com queijo. Cozinhe como omelete e sirva com arroz.",
+        "proteina_g": 34
+      }
+    ],
+    "total_kcal": 2800
   }
 }
