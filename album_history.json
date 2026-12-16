@@ -514,5 +514,17 @@
     "album": "The Snow Goose",
     "artista": "Camel",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-16",
+    "album": "A Tábua de Esmeralda",
+    "artista": "Jorge Ben",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-16",
+    "album": "Pawn Hearts",
+    "artista": "Van der Graaf Generator",
+    "origem": "estilo"
   }
 ]
