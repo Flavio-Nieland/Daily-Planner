@@ -538,5 +538,17 @@
     "album": "The Lamb Lies Down on Broadway",
     "artista": "Genesis",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-18",
+    "album": "A Sétima Efervescência",
+    "artista": "Júpiter Maçã",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-18",
+    "album": "Hot Rats",
+    "artista": "Frank Zappa",
+    "origem": "estilo"
   }
 ]
