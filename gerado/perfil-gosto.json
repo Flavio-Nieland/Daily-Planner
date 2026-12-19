@@ -2,8 +2,8 @@
  "top_genres": [],
  "top_artists": [
   "Charlie Brown Jr.",
-  "Pink Floyd",
   "The Strokes",
+  "Pink Floyd",
   "Jorge Ben Jor",
   "Sa, Rodrix & Guarabyra",
   "Raul Seixas",
@@ -117,6 +117,6 @@
    "spotify_id": "6PCQFjklDvRWq1iW7SW7ja"
   }
  ],
- "atualizado": "2026-12-18",
+ "atualizado": "2026-12-19",
  "origem": "spotify"
 }

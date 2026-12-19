@@ -550,5 +550,17 @@
     "album": "Hot Rats",
     "artista": "Frank Zappa",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-19",
+    "album": "Canto dos Malditos na Terra do Nunca",
+    "artista": "Canto dos Malditos na Terra do Nunca",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-19",
+    "album": "A Plague of Lighthouse Keepers",
+    "artista": "Van der Graaf Generator",
+    "origem": "estilo"
   }
 ]
