@@ -586,5 +586,17 @@
     "album": "Trilogy",
     "artista": "Emerson, Lake & Palmer",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-22",
+    "album": "Jardim Elétrico",
+    "artista": "Os Mutantes",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-22",
+    "album": "Ocean",
+    "artista": "Eloy",
+    "origem": "estilo"
   }
 ]
