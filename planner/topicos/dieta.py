@@ -225,7 +225,7 @@ def _gerar(cache: dict, datas: list[date], ja_no_ciclo: list[date]) -> dict:
                      + ", ".join(despensa) + ".\n")
     prompt = (PROMPT_CICLO.replace("{meta}", str(META_KCAL)).replace("{estacao}", _estacao(datas[0]))
               .replace("{contexto}", contexto).replace("{dias}", ", ".join(d.isoformat() for d in datas)))
-    return _normalizar(llm.gerar_json(prompt, max_tokens=24000), datas)
+    return _normalizar(llm.gerar_json(prompt), datas)
 
 
 def ciclos_relevantes(dia: date) -> list[date]:
@@ -295,7 +295,7 @@ def unidades(inicio: date, itens: list[dict]) -> dict:
     lista = "\n".join(f'{i["chave"]} | {i["nome"]} | {round(i["g"])} | '
                       + "; ".join(f'{u["qtd"]} ({u["ref"]})' for u in i["usos"]) for i in itens)
     try:
-        bruto = llm.gerar_json(PROMPT_UNIDADES.replace("{lista}", lista), max_tokens=12000)
+        bruto = llm.gerar_json(PROMPT_UNIDADES.replace("{lista}", lista))
         compra = {chave(str(x.get("chave", ""))): llm.texto(x.get("compra", ""))
                   for x in llm.campo(bruto, "itens", "items") if x.get("compra")}
     except Exception as erro:                       # noqa: BLE001 — a lista vive sem isso

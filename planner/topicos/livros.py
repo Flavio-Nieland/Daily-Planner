@@ -74,7 +74,7 @@ def _trecho(sessao: int, plano: dict, inicio: int, fim: int) -> dict:
     def gerar():
         bruto = llm.gerar_json(PROMPT_TRECHO.format(
             titulo=plano["title"], autor=plano["author"], inicio=inicio, fim=fim,
-            sessao=sessao, total=plano["total_sessions"]), max_tokens=3000)
+            sessao=sessao, total=plano["total_sessions"]))
         return {"onde": llm.texto(llm.campo(bruto, "onde", "narrativa", "contexto")),
                 "observe": llm.texto(llm.campo(bruto, "observe", "observar", "atencao")),
                 "pergunta": llm.texto(llm.campo(bruto, "pergunta", "questao", "question"))}
@@ -85,7 +85,7 @@ def _trecho(sessao: int, plano: dict, inicio: int, fim: int) -> dict:
 def _proximos(plano: dict) -> list[dict]:
     def gerar():
         bruto = llm.gerar_json(PROMPT_PROXIMOS.format(
-            titulo=plano["title"], autor=plano["author"], lidos=plano["title"]), max_tokens=3000)
+            titulo=plano["title"], autor=plano["author"], lidos=plano["title"]))
         return [{"titulo": llm.texto(llm.campo(s, "titulo", "title")),
                  "autor": llm.texto(llm.campo(s, "autor", "author")),
                  "motivo": llm.texto(llm.campo(s, "motivo", "porque", "razao"))}

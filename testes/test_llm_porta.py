@@ -5,38 +5,54 @@ import pytest
 from planner import llm
 
 
-def _cliente_falso(conteudo, finish_reason="stop"):
-    class _Escolha:
-        message = type("m", (), {"content": conteudo})()
-
-    _Escolha.finish_reason = finish_reason
-
-    class _Cliente:
-        class chat:
-            class completions:
-                @staticmethod
-                def create(**k):
-                    return type("r", (), {"choices": [_Escolha()]})()
-
-    return _Cliente()
+def _responde(monkeypatch, *resultados, **extra):
+    fila = list(resultados)
+    monkeypatch.setattr(llm, "_chamar", lambda prompt, modelo: {"result": fila.pop(0), **extra})
+    return fila
 
 
 def test_resposta_truncada_vira_erro_com_pista(monkeypatch):
     """Sem isto o truncamento chega como JSONDecodeError e não se acha a causa."""
-    monkeypatch.setattr(llm, "_cliente", lambda: _cliente_falso('{"a": "cami', "length"))
-    with pytest.raises(RuntimeError, match="truncada no limite de 10 tokens"):
-        llm.gerar_json("qualquer", max_tokens=10)
+    _responde(monkeypatch, '{"a": "cami', stop_reason="max_tokens")
+    with pytest.raises(RuntimeError, match="truncada"):
+        llm.gerar_json("qualquer")
 
 
-def test_resposta_vazia_vira_erro(monkeypatch):
-    monkeypatch.setattr(llm, "_cliente", lambda: _cliente_falso(""))
-    with pytest.raises(ValueError, match="vazia"):
+def test_limite_da_assinatura_vira_erro_com_o_motivo(monkeypatch):
+    _responde(monkeypatch, "You've hit your session limit", is_error=True)
+    with pytest.raises(RuntimeError, match="session limit"):
+        llm.gerar_json("qualquer")
+
+
+def test_json_invalido_tenta_de_novo(monkeypatch):
+    fila = _responde(monkeypatch, "{torto", '{"a": 1}')
+    assert llm.gerar_json("qualquer") == {"a": 1}
+    assert fila == []
+
+
+def test_json_invalido_duas_vezes_vira_erro(monkeypatch):
+    _responde(monkeypatch, "", "")
+    with pytest.raises(ValueError):
         llm.gerar_json("qualquer")
 
 
 def test_cerca_de_markdown_e_removida(monkeypatch):
-    monkeypatch.setattr(llm, "_cliente", lambda: _cliente_falso('```json\n{"a": 1}\n```'))
+    _responde(monkeypatch, '```json\n{"a": 1}\n```')
     assert llm.gerar_json("qualquer") == {"a": 1}
+
+
+def test_chave_de_api_nao_chega_ao_claude(monkeypatch):
+    """Com ela no ambiente, o Claude Code cobraria da API em vez de usar a assinatura."""
+    visto = {}
+
+    def rodar(comando, **k):
+        visto.update(k["env"])
+        return type("p", (), {"stdout": '{"result": "{}"}', "stderr": "", "returncode": 0})()
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    monkeypatch.setattr(llm.subprocess, "run", rodar)
+    llm.gerar_json("qualquer")
+    assert "ANTHROPIC_API_KEY" not in visto
 
 
 def test_campo_aceita_os_nomes_que_o_modelo_inventa():
@@ -53,22 +69,3 @@ def test_campo_ignora_valor_vazio():
 def test_texto_junta_lista_onde_o_schema_pedia_string():
     assert llm.texto(["uma frase", "outra"]) == "uma frase outra"
     assert llm.texto(" limpo ") == "limpo"
-
-
-def test_truncamento_detectado_pelo_uso_de_tokens(monkeypatch):
-    """O hub devolve finish_reason 'stop' mesmo quando a resposta bateu no teto."""
-    class _Escolha:
-        finish_reason = "stop"
-        message = type("m", (), {"content": '{"itens": [{"video": "abc'})()
-
-    class _Cliente:
-        class chat:
-            class completions:
-                @staticmethod
-                def create(**k):
-                    return type("r", (), {"choices": [_Escolha()],
-                                          "usage": type("u", (), {"completion_tokens": 6000})()})()
-
-    monkeypatch.setattr(llm, "_cliente", lambda: _Cliente())
-    with pytest.raises(RuntimeError, match="gastou 6000"):
-        llm.gerar_json("qualquer", max_tokens=6000)

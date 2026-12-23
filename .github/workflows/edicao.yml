@@ -35,6 +35,10 @@ jobs:
       - name: Instalar o Chromium que mede a paginação
         run: python -m playwright install --with-deps chromium
 
+      # O texto das folhas sai pela assinatura do Claude, via `claude -p`.
+      - name: Instalar o Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.357
+
       - name: Testes
         run: |
           python -m pytest testes/ -q
@@ -48,7 +52,7 @@ jobs:
         env:
           WORKER_URL: ${{ secrets.WORKER_URL }}
           WORKER_TOKEN: ${{ secrets.WORKER_TOKEN }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}

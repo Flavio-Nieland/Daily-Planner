@@ -57,7 +57,7 @@ Sem markdown e sem texto fora do JSON.""",
 
 def _esqueleto(trilha: str) -> list[dict]:
     def gerar():
-        bruto = llm.gerar_json(PROMPTS_ESQUELETO[trilha], max_tokens=10000)
+        bruto = llm.gerar_json(PROMPTS_ESQUELETO[trilha])
         return [{"titulo": llm.texto(llm.campo(i, "titulo", "assunto", "tema", "nome"))}
                 for i in llm.campo(bruto, "itens", "lista")][: TOTAIS[trilha]]
 
@@ -66,7 +66,7 @@ def _esqueleto(trilha: str) -> list[dict]:
 
 def _conteudo(trilha: str, numero: int, item: dict) -> dict:
     def gerar():
-        bruto = llm.gerar_json(PROMPTS_ITEM[trilha].format(titulo=item["titulo"]), max_tokens=3500)
+        bruto = llm.gerar_json(PROMPTS_ITEM[trilha].format(titulo=item["titulo"]))
         campos = {"base": [("explicacao", "explicação"), ("na_pratica", "pratica"), ("engano", "erro")],
                   "curadoria": [("material", "indicacao"), ("porque", "por_que"), ("comece_por", "inicio")]}[trilha]
         return {c: llm.texto(llm.campo(bruto, c, alt, padrao="")) for c, alt in campos}

@@ -40,7 +40,7 @@ def _slug(nome: str) -> str:
 
 def _esqueleto() -> dict[str, list[dict]]:
     def gerar():
-        bruto = llm.gerar_json(PROMPT.format(dias=", ".join(DIVISAO.values())), max_tokens=6000)
+        bruto = llm.gerar_json(PROMPT.format(dias=", ".join(DIVISAO.values())))
         saida = []
         for d in llm.campo(bruto, "dias", "divisao", "treinos"):
             saida.append({

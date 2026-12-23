@@ -69,10 +69,10 @@ Não reescreva a transcrição. Sem markdown e sem texto fora do JSON."""
 def _esqueleto(trilha: str) -> list[dict]:
     def gerar():
         if trilha == "fala":
-            bruto = llm.gerar_json(PROMPT_FALA_ESQUELETO, max_tokens=10000)
+            bruto = llm.gerar_json(PROMPT_FALA_ESQUELETO)
             return [{"titulo": llm.texto(llm.campo(i, "titulo", "situacao", "situação"))}
                     for i in llm.campo(bruto, "itens", "situacoes", "lista")][: TOTAIS["fala"]]
-        bruto = llm.gerar_json(PROMPT_ESCUTA_ESQUELETO, max_tokens=10000)
+        bruto = llm.gerar_json(PROMPT_ESCUTA_ESQUELETO)
         return [{"video": llm.texto(llm.campo(i, "video", "video_id", "id")),
                  "titulo": llm.texto(llm.campo(i, "titulo", "title"))}
                 for i in llm.campo(bruto, "itens", "videos", "lista")][: TOTAIS["escuta"]]
@@ -96,7 +96,7 @@ def transcricao(video: str, inicio_segundos: int = 0) -> list[dict]:
 
 def _blocos_fala(dia: date, numero: int, item: dict) -> list[str]:
     def gerar():
-        bruto = llm.gerar_json(PROMPT_FALA.format(titulo=item["titulo"]), max_tokens=3500)
+        bruto = llm.gerar_json(PROMPT_FALA.format(titulo=item["titulo"]))
         return {
             "expressoes": [{"frase": llm.texto(llm.campo(e, "frase", "expressao", "phrase")),
                             "quando": llm.texto(llm.campo(e, "quando", "uso", "when", padrao=""))}
@@ -147,8 +147,7 @@ def _blocos_escuta(dia: date, numero: int, itens: list[dict]) -> list[str]:
     segundos = int(linhas[0]["inicio"])
 
     def gerar():
-        bruto = llm.gerar_json(PROMPT_ESCUTA.format(titulo=item["titulo"], transcricao=texto),
-                               max_tokens=3000)
+        bruto = llm.gerar_json(PROMPT_ESCUTA.format(titulo=item["titulo"], transcricao=texto))
         return {"escapa": llm.texto(llm.campo(bruto, "escapa", "escape", "dificil")),
                 "foco": llm.texto(llm.campo(bruto, "foco", "atencao", "focus", padrao=""))}
 
