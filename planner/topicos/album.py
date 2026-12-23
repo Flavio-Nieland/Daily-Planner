@@ -95,7 +95,7 @@ def notas(estado: dict) -> dict[str, str]:
 
 def _sugerir(contexto: str, evitar: list[str]) -> dict:
     lista = "\n".join(f"- {x}" for x in evitar[-EVITAR:]) or "- (nenhum ainda)"
-    bruto = llm.gerar_json(PROMPT.format(contexto=contexto, evitar=lista), max_tokens=6000)
+    bruto = llm.gerar_json(PROMPT.format(contexto=contexto, evitar=lista), modelo=llm.MODELO_FATOS)
     return {
         "album": llm.texto(llm.campo(bruto, "album", "álbum", "disco", "title")),
         "artista": llm.texto(llm.campo(bruto, "artista", "artist", "banda")),

@@ -86,7 +86,7 @@ def test_build_sai_com_erro_quando_alguma_folha_falha(hoje, monkeypatch, capsys)
 
 
 @pytest.mark.parametrize("texto,proibido", [
-    ("erro em https://hub.seazone.dev/v1?api_key=abc123secreto", "abc123secreto"),
+    ("erro em https://api.exemplo.com/v1?api_key=abc123secreto", "abc123secreto"),
     ("401: token=ghp_aaaaaaaaaaaaaaaaaaaa", "ghp_aaaaaaaaaaaaaaaaaaaa"),
     ("recusado: Authorization: Bearer sk-proj-xyz987", "sk-proj-xyz987"),
 ])

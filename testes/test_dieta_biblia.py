@@ -3,9 +3,6 @@
 import json
 from datetime import date
 
-import pytest
-import requests
-
 from planner.topicos import biblia
 
 HOJE = date(2026, 8, 19)
@@ -21,24 +18,17 @@ def test_dias_diferentes_caem_em_salmos_diferentes():
 
 
 def test_a_folha_traz_o_salmo_e_a_reflexao(monkeypatch):
-    class _Resposta:
-        def raise_for_status(self): pass
-        def json(self): return {"text": "Louvai ao Senhor.\nCantai a ele."}
-
-    monkeypatch.setattr(requests, "get", lambda *a, **k: _Resposta())
+    monkeypatch.setattr(biblia, "_numero_do_dia", lambda dia: 62)
     monkeypatch.setattr(biblia.llm, "gerar_json",
-                        lambda p, **k: {"reflexao": "uma reflexão curta", "versiculo": "Salmo 105:4"})
+                        lambda p, **k: {"reflexao": "uma reflexão curta", "versiculo": "Salmo 62:2"})
     saida = "".join(biblia.blocos(HOJE))
-    assert "Louvai ao Senhor." in saida
+    assert "Só ele é minha rocha" in saida
     assert "uma reflexão curta" in saida
-    assert "Salmo 105:4" in saida
+    assert "Salmo 62:2" in saida
+    assert "Bíblia Livre" in saida
 
 
-def test_api_sem_texto_vira_falha_visivel(monkeypatch):
-    class _Vazio:
-        def raise_for_status(self): pass
-        def json(self): return {"text": ""}
-
-    monkeypatch.setattr(requests, "get", lambda *a, **k: _Vazio())
-    with pytest.raises(ValueError, match="não devolveu o texto"):
-        biblia.blocos(HOJE)
+def test_os_150_salmos_estao_no_repo():
+    salmos = json.loads(biblia.SALMOS.read_text(encoding="utf-8"))
+    assert set(salmos) == {str(n) for n in range(1, 151)}
+    assert all(v.strip() for versos in salmos.values() for v in versos)

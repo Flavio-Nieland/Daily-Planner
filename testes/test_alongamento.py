@@ -66,7 +66,7 @@ def test_nenhuma_chamada_de_modelo_neste_topico(monkeypatch):
         raise AssertionError("este tópico não pode chamar LLM")
 
     monkeypatch.setattr(llm, "gerar_json", explode)
-    monkeypatch.setattr(llm, "_cliente", explode)
+    monkeypatch.setattr(llm, "_chamar", explode)
     assert alongamento.blocos(SEGUNDA, {})
 
 

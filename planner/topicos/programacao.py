@@ -44,7 +44,7 @@ Sem markdown e sem texto fora do JSON."""
 
 def _esqueleto() -> list[dict]:
     def gerar():
-        bruto = llm.gerar_json(PROMPT_ESQUELETO, max_tokens=8000)
+        bruto = llm.gerar_json(PROMPT_ESQUELETO)
         itens = []
         for i in llm.campo(bruto, "itens", "topicos", "tópicos", "lista"):
             depende = llm.campo(i, "depende", "prerequisitos", "pre_requisitos", "depends", padrao=[])
@@ -78,7 +78,7 @@ def _aula(titulo: str, feitos: set[str]) -> dict:
     def gerar():
         contexto = (f"Ele já concluiu: {', '.join(sorted(feitos)[:12])}. Apoie-se nisso."
                     if feitos else "É o primeiro tópico dele.")
-        bruto = llm.gerar_json(PROMPT_AULA.format(titulo=titulo, contexto=contexto), max_tokens=4000)
+        bruto = llm.gerar_json(PROMPT_AULA.format(titulo=titulo, contexto=contexto))
         return {c: llm.texto(llm.campo(bruto, c, alt, padrao=""))
                 for c, alt in [("porque", "por_que"), ("implemente", "exercicio"),
                                ("antes", "vem_de"), ("depois", "leva_a"), ("gancho", "pratica")]}

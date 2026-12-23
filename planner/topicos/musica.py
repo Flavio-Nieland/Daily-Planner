@@ -42,7 +42,7 @@ Sem markdown e sem texto fora do JSON."""
 
 def _esqueleto() -> list[dict]:
     def gerar():
-        bruto = llm.gerar_json(PROMPT_ESQUELETO, max_tokens=6000)
+        bruto = llm.gerar_json(PROMPT_ESQUELETO)
         return [{"titulo": llm.texto(llm.campo(i, "titulo", "conceito", "nome")),
                  "depende": llm.texto(llm.campo(i, "depende", "prerequisito", "depends", padrao=""))}
                 for i in llm.campo(bruto, "itens", "conceitos", "lista")][:TOTAL]
@@ -55,7 +55,7 @@ def _licao(numero: int, item: dict, estudados: list[str]) -> dict:
         contexto = (f"Ele já estudou: {', '.join(estudados)}. Pode apoiar-se nesses conceitos "
                     "sem reexplicar." if estudados else "É o primeiro conceito dele.")
         bruto = llm.gerar_json(PROMPT_LICAO.format(titulo=item["titulo"], contexto=contexto),
-                               max_tokens=3500)
+                               modelo=llm.MODELO_FATOS)
         return {"conceito": llm.texto(llm.campo(bruto, "conceito", "explicacao", "teoria")),
                 "instrumento": llm.texto(llm.campo(bruto, "instrumento", "no_instrumento", "pratica")),
                 "ouca": llm.texto(llm.campo(bruto, "ouca", "ouça", "gravacao", "referencia", padrao=""))}

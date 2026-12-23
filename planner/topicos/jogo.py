@@ -76,8 +76,7 @@ def _esqueleto(trilha: str) -> list[dict]:
     def gerar():
         # replace e não format: o schema JSON dentro do prompt tem chaves, e o format
         # tentaria interpretá-las como campo
-        bruto = llm.gerar_json(PROMPTS_ESQUELETO[trilha].replace("{jogo}", JOGO),
-                               max_tokens=10000)
+        bruto = llm.gerar_json(PROMPTS_ESQUELETO[trilha].replace("{jogo}", JOGO))
         return [{"titulo": llm.texto(llm.campo(i, "titulo", "tema", "nome", "recurso")),
                  "precisa": llm.texto(llm.campo(i, "precisa", "requisito", padrao=""))}
                 for i in llm.campo(bruto, "itens", "lista")][: TOTAIS[trilha]]
@@ -88,7 +87,7 @@ def _esqueleto(trilha: str) -> list[dict]:
 def _conteudo(trilha: str, numero: int, item: dict) -> dict:
     def gerar():
         bruto = llm.gerar_json(PROMPTS_ITEM[trilha].format(
-            titulo=item["titulo"], precisa=item.get("precisa", ""), jogo=JOGO), max_tokens=3500)
+            titulo=item["titulo"], precisa=item.get("precisa", ""), jogo=JOGO))
         campos = {"dica": [("dica", "texto"), ("material", "referencia"), ("aplicar", "acao")],
                   "fatia": [("entrega", "escopo"), ("primeiro_passo", "comeco"), ("risco", "perigo")],
                   "godot": [("recurso", "explicacao"), ("no_jogo", "aplicacao"), ("pegadinha", "cuidado")]}[trilha]

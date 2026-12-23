@@ -1,19 +1,19 @@
 """Folha da Bíblia — um salmo do dia com uma reflexão curta.
 
-É o único tópico que hoje funciona exatamente como deveria: vem sem alteração do v1. O
-salmo é sorteado de forma determinística por hash da data, então o mesmo dia sempre cai no
-mesmo salmo, sem guardar semente.
+O salmo é sorteado de forma determinística por hash da data, então o mesmo dia sempre cai no
+mesmo salmo, sem guardar semente. O texto fica em salmos.json (Bíblia Livre, CC BY 3.0 BR):
+a API usada antes tirou a tradução do ar e derrubou a folha.
 """
 
 import hashlib
+import json
 from datetime import date
-
-import requests
+from pathlib import Path
 
 from planner import llm
 
 TOTAL_SALMOS = 150
-API = "https://bible-api.com/salmos+{numero}?translation=almeida"
+SALMOS = Path(__file__).resolve().parent.parent.parent / "salmos.json"
 
 PROMPT = """Leia este salmo e escreva uma reflexão curta para um jornal pessoal, em português do Brasil.
 
@@ -35,21 +35,17 @@ def _numero_do_dia(dia: date) -> int:
 
 def blocos(dia: date) -> list[str]:
     numero = _numero_do_dia(dia)
-    resposta = requests.get(API.format(numero=numero), timeout=20)
-    resposta.raise_for_status()
-    dados = resposta.json()
-    texto = (dados.get("text") or "").strip()
-    if not texto:
-        raise ValueError(f"a API não devolveu o texto do salmo {numero}")
+    versos = json.loads(SALMOS.read_text(encoding="utf-8"))[str(numero)]
+    texto = "\n".join(f"{n}. {v}" for n, v in enumerate(versos, 1))
 
-    bruto = llm.gerar_json(PROMPT.format(numero=numero, texto=texto[:4000]), max_tokens=2500)
+    bruto = llm.gerar_json(PROMPT.format(numero=numero, texto=texto[:4000]))
     reflexao = llm.texto(llm.campo(bruto, "reflexao", "reflexão", "reflection"))
     versiculo = llm.texto(llm.campo(bruto, "versiculo", "versículo", "verse", padrao=""))
 
-    versos = [v.strip() for v in texto.split("\n") if v.strip()]
     corpo = "".join(f'<p class="verso">{v}</p>' for v in versos)
 
-    partes = [f'<div class="bloco"><h4>Salmo {numero}</h4>{corpo}</div>',
+    partes = [f'<div class="bloco"><h4>Salmo {numero}</h4>{corpo}'
+              f'<p class="miudo">Bíblia Livre · CC BY 3.0 BR</p></div>',
               f'<div class="bloco"><h4>A reflexão de hoje</h4><p>{reflexao}</p></div>']
     if versiculo:
         partes.insert(1, f'<div class="bloco"><p class="citacao">{versiculo}</p></div>')
