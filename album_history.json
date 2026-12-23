@@ -598,5 +598,17 @@
     "album": "Ocean",
     "artista": "Eloy",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-23",
+    "album": "Expedición",
+    "artista": "Los Jaivas",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-23",
+    "album": "Foxtrot",
+    "artista": "Genesis",
+    "origem": "estilo"
   }
 ]

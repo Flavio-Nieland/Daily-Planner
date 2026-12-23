@@ -21027,5 +21027,684 @@
       }
     ],
     "total_kcal": 2750
+  },
+  "2026-12-25": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 57,
+        "gordura_g": 23,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Ovos",
+            "gramas": 150.0,
+            "produto": "Ovo",
+            "qtd": "3 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Espinafre refogado",
+            "gramas": 50.0,
+            "produto": "Espinafre",
+            "qtd": "1 xícara",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas",
+            "gramas": 35.0,
+            "produto": "Queijo minas",
+            "qtd": "1 fatia grossa",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 70.0,
+            "produto": "Pão integral",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 570,
+        "nome": "Café da manhã",
+        "prato": "Omelete de espinafre e queijo",
+        "preparo": "Refogue o espinafre e misture aos ovos batidos. Cozinhe com queijo até firmar e sirva com pão.",
+        "proteina_g": 32
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 57,
+        "gordura_g": 7,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Pêssego",
+            "gramas": 240.0,
+            "produto": "Pêssego",
+            "qtd": "2 unidades médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 30.0,
+            "produto": "Aveia em flocos",
+            "qtd": "3 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Mel",
+            "gramas": 10.0,
+            "produto": "Mel",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 350,
+        "nome": "Lanche da manhã",
+        "prato": "Pêssego com iogurte e aveia",
+        "preparo": "Pique o pêssego e misture ao iogurte com a aveia.",
+        "proteina_g": 17
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 102,
+        "gordura_g": 18,
+        "hora": "13:00",
+        "itens": [
+          {
+            "alimento": "Peito de frango grelhado",
+            "gramas": 180.0,
+            "produto": "Peito de frango",
+            "qtd": "1 filé grande",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 180.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara cheia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 130.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Alface",
+            "gramas": 60.0,
+            "produto": "Alface",
+            "qtd": "2 xícaras",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 10.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 790,
+        "nome": "Almoço",
+        "prato": "Frango grelhado com arroz, feijão e salada",
+        "preparo": "Grelhe o frango temperado e prepare arroz e feijão. Sirva com salada fresca e reserve uma porção de frango para o jantar.",
+        "proteina_g": 53
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 65,
+        "gordura_g": 11,
+        "hora": "16:30",
+        "itens": [
+          {
+            "alimento": "Banana",
+            "gramas": 180.0,
+            "produto": "Banana",
+            "qtd": "2 unidades médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 250.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 20.0,
+            "produto": "Aveia em flocos",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pasta de amendoim",
+            "gramas": 15.0,
+            "produto": "Pasta de amendoim",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 400,
+        "nome": "Lanche da tarde",
+        "prato": "Vitamina de banana com leite",
+        "preparo": "Bata a banana com o leite e a aveia. Acrescente a pasta de amendoim e bata rapidamente.",
+        "proteina_g": 16
+      },
+      {
+        "aproveita": "Use os 100 g de frango grelhado reservados do almoço; desfie antes de montar o escondidinho.",
+        "carbo_g": 87,
+        "gordura_g": 19,
+        "hora": "20:00",
+        "itens": [
+          {
+            "alimento": "Frango grelhado desfiado",
+            "gramas": 100.0,
+            "produto": "Peito de frango",
+            "qtd": "1 porção",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Mandioca cozida",
+            "gramas": 250.0,
+            "produto": "Mandioca",
+            "qtd": "1 prato de sobremesa cheio",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 80.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas",
+            "gramas": 25.0,
+            "produto": "Queijo minas",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 45.0,
+            "produto": "Leite integral",
+            "qtd": "3 colheres de sopa",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 690,
+        "nome": "Jantar",
+        "prato": "Escondidinho de frango com mandioca",
+        "preparo": "Cozinhe e amasse a mandioca com um pouco de leite. Recheie com o frango desfiado e o tomate, cubra com queijo e leve ao forno.",
+        "proteina_g": 39
+      }
+    ],
+    "total_kcal": 2800
+  },
+  "2026-12-26": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 82,
+        "gordura_g": 18,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Banana",
+            "gramas": 180.0,
+            "produto": "Banana",
+            "qtd": "2 unidades médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Ovos",
+            "gramas": 100.0,
+            "produto": "Ovo",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia em flocos",
+            "gramas": 50.0,
+            "produto": "Aveia em flocos",
+            "qtd": "5 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 170.0,
+            "produto": "Iogurte natural",
+            "qtd": "1 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 600,
+        "nome": "Café da manhã",
+        "prato": "Panqueca de banana e aveia",
+        "preparo": "Amasse a banana e misture com ovos e aveia. Doure porções em frigideira untada e sirva com iogurte.",
+        "proteina_g": 29
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 49,
+        "gordura_g": 10,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Uva",
+            "gramas": 180.0,
+            "produto": "Uva",
+            "qtd": "1 cacho pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas",
+            "gramas": 50.0,
+            "produto": "Queijo minas",
+            "qtd": "2 fatias",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 35.0,
+            "produto": "Pão integral",
+            "qtd": "1 fatia",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 330,
+        "nome": "Lanche da manhã",
+        "prato": "Uvas com queijo minas",
+        "preparo": "Lave as uvas e sirva com o queijo em cubos.",
+        "proteina_g": 13
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 105,
+        "gordura_g": 20,
+        "hora": "13:00",
+        "itens": [
+          {
+            "alimento": "Tilápia grelhada",
+            "gramas": 180.0,
+            "produto": "Tilápia",
+            "qtd": "2 filés médios",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Fubá cozido",
+            "gramas": 250.0,
+            "produto": "Fubá",
+            "qtd": "1 prato fundo",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Alface",
+            "gramas": 60.0,
+            "produto": "Alface",
+            "qtd": "2 xícaras",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Limão",
+            "gramas": 50.0,
+            "produto": "Limão",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 10.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 790,
+        "nome": "Almoço",
+        "prato": "Tilápia grelhada com polenta e salada",
+        "preparo": "Grelhe a tilápia com limão e alho. Cozinhe a polenta até ficar cremosa e sirva com salada de alface e tomate.",
+        "proteina_g": 47
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 61,
+        "gordura_g": 12,
+        "hora": "16:30",
+        "itens": [
+          {
+            "alimento": "Milho cozido",
+            "gramas": 200.0,
+            "produto": "Milho verde",
+            "qtd": "1 espiga grande",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas",
+            "gramas": 40.0,
+            "produto": "Queijo minas",
+            "qtd": "1 fatia grossa",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 390,
+        "nome": "Lanche da tarde",
+        "prato": "Milho cozido com queijo",
+        "preparo": "Cozinhe a espiga até os grãos ficarem macios. Sirva com queijo minas esfarelado.",
+        "proteina_g": 16
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 83,
+        "gordura_g": 22,
+        "hora": "20:00",
+        "itens": [
+          {
+            "alimento": "Carne moída cozida",
+            "gramas": 150.0,
+            "produto": "Carne bovina moída",
+            "qtd": "1 porção",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Abóbora cozida",
+            "gramas": 180.0,
+            "produto": "Abóbora",
+            "qtd": "1 xícara cheia",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 160.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Alho",
+            "gramas": 5.0,
+            "produto": "Alho",
+            "qtd": "1 dente",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 690,
+        "nome": "Jantar",
+        "prato": "Carne moída com abóbora e arroz",
+        "preparo": "Doure a carne com cebola e alho e junte a abóbora em cubos até amaciar. Sirva com arroz e reserve uma porção para o almoço de amanhã.",
+        "proteina_g": 39
+      }
+    ],
+    "total_kcal": 2800
+  },
+  "2026-12-27": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 69,
+        "gordura_g": 22,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Ovos",
+            "gramas": 150.0,
+            "produto": "Ovo",
+            "qtd": "3 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 105.0,
+            "produto": "Pão integral",
+            "qtd": "3 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 590,
+        "nome": "Café da manhã",
+        "prato": "Pão com ovos mexidos e tomate",
+        "preparo": "Mexa os ovos em frigideira com tomate picado. Sirva com pão integral.",
+        "proteina_g": 29
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 43,
+        "gordura_g": 17,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Laranja",
+            "gramas": 260.0,
+            "produto": "Laranja",
+            "qtd": "2 unidades médias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Amendoim torrado",
+            "gramas": 25.0,
+            "produto": "Amendoim",
+            "qtd": "1 punhado pequeno",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 340,
+        "nome": "Lanche da manhã",
+        "prato": "Laranja com amendoim",
+        "preparo": "Descasque a laranja e sirva com o amendoim torrado.",
+        "proteina_g": 10
+      },
+      {
+        "aproveita": "Use a porção de carne moída com abóbora preparada e reservada do jantar de 26/12.",
+        "carbo_g": 106,
+        "gordura_g": 22,
+        "hora": "13:00",
+        "itens": [
+          {
+            "alimento": "Carne moída com abóbora",
+            "gramas": 250.0,
+            "produto": "Carne bovina moída",
+            "qtd": "1 porção reservada",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz cozido",
+            "gramas": 160.0,
+            "produto": "Arroz",
+            "qtd": "1 xícara",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 130.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Couve refogada",
+            "gramas": 70.0,
+            "produto": "Couve",
+            "qtd": "1 xícara",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 800,
+        "nome": "Almoço",
+        "prato": "Carne moída com abóbora, feijão e arroz",
+        "preparo": "Reaqueça a carne com abóbora até ficar bem quente. Sirva com arroz, feijão e couve rapidamente refogada.",
+        "proteina_g": 43
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 69,
+        "gordura_g": 10,
+        "hora": "16:30",
+        "itens": [
+          {
+            "alimento": "Goma de tapioca",
+            "gramas": 70.0,
+            "produto": "Goma de tapioca",
+            "qtd": "4 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Queijo minas",
+            "gramas": 35.0,
+            "produto": "Queijo minas",
+            "qtd": "1 fatia",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Banana",
+            "gramas": 90.0,
+            "produto": "Banana",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 390,
+        "nome": "Lanche da tarde",
+        "prato": "Tapioca com queijo e banana",
+        "preparo": "Aqueça a goma de tapioca até formar uma massa. Recheie com queijo e banana fatiada.",
+        "proteina_g": 12
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 91,
+        "gordura_g": 19,
+        "hora": "20:00",
+        "itens": [
+          {
+            "alimento": "Macarrão cozido",
+            "gramas": 220.0,
+            "produto": "Macarrão",
+            "qtd": "2 xícaras",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Sardinha em conserva",
+            "gramas": 125.0,
+            "produto": "Sardinha em conserva",
+            "qtd": "1 lata drenada",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Tomate",
+            "gramas": 120.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 5.0,
+            "produto": "Azeite",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 680,
+        "nome": "Jantar",
+        "prato": "Macarrão com sardinha e tomate",
+        "preparo": "Cozinhe o macarrão. Aqueça a sardinha com tomate e cebola picados e misture à massa.",
+        "proteina_g": 38
+      }
+    ],
+    "total_kcal": 2800
   }
 }
