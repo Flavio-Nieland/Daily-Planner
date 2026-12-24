@@ -27,6 +27,13 @@ wrangler deploy
 O `wrangler deploy` imprime a URL. Uma conta nova precisa registrar antes o subdomínio
 `workers.dev` — o certificado dele leva alguns minutos para começar a responder.
 
+## Despertador da edição
+
+O mesmo Worker dispara o `edicao.yml` às 00:10, 03:00 e 05:00 de Brasília (`[triggers]` no
+`wrangler.toml`). Precisa do secret `GITHUB_TOKEN`: um token *fine-grained* restrito ao
+repositório `Daily-Planner`, com a permissão **Actions: Read and write** e mais nada. Quando
+ele vencer, gere outro e rode `wrangler secret put GITHUB_TOKEN`.
+
 ## Depois do deploy
 
 1. No repositório, crie os secrets `WORKER_URL` e `WORKER_TOKEN` com a URL e o token:

@@ -7,22 +7,29 @@ name: Edição do dia
 
 on:
   schedule:
-    - cron: "0 9 * * *"      # 09:00 UTC = 06:00 BRT, todos os dias
-    # Rede de segurança: o GitHub atrasa ou descarta `schedule` em carga alta — em 28/08/2026
-    # a edição das 09:00 nunca rodou. Rodar de novo no mesmo dia é inócuo: o conteúdo é
+    # Reserva: quem dispara na hora é o Worker (worker/despertador.js), via workflow_dispatch.
+    # O `schedule` do GitHub atrasa horas. Rodar de novo no mesmo dia é inócuo: o conteúdo é
     # cacheado por sessão e o passo `Publicar` só commita se houver diff.
-    - cron: "0 13 * * *"     # 13:00 UTC = 10:00 BRT
+    - cron: "17 3 * * *"     # 00:17 BRT
+    - cron: "17 9 * * *"     # 06:17 BRT
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Duas edições ao mesmo tempo disputariam o `git push`.
+concurrency:
+  group: edicao-${{ github.ref_name }}
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
 
     steps:
+      # A ponta da branch, não o commit do disparo: quem esperou na fila já está atrasado.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:

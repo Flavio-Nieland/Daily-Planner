@@ -5,6 +5,7 @@
    (ADR 0003). O site é público, então nenhum token vive no HTML — ele digita uma vez no
    navegador e o valor fica no localStorage dele. */
 
+import { acordar } from "./despertador.js";
 import { aplicar, valido } from "./merge.js";
 
 const CHAVE = "estado";
@@ -33,6 +34,10 @@ function autorizado(req, env) {
 }
 
 export default {
+  async scheduled(evento, env) {
+    await acordar(env);
+  },
+
   async fetch(req, env) {
     const origem = env.ORIGEM || "*";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
