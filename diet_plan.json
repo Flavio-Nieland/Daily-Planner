@@ -21853,5 +21853,663 @@
       }
     ],
     "total_kcal": 2820
+  },
+  "2026-12-28": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 81,
+        "gordura_g": 17,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Aveia em flocos finos hidratada",
+            "gramas": 50.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "1/2 xícara de chá rasa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Iogurte natural integral",
+            "gramas": 200.0,
+            "produto": "Iogurte natural integral",
+            "qtd": "1 pote pequeno",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Manga em cubos",
+            "gramas": 100.0,
+            "produto": "Manga",
+            "qtd": "1 fatia média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Mel",
+            "gramas": 15.0,
+            "produto": "Mel",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 549,
+        "nome": "Café da manhã",
+        "prato": "Aveia overnight com manga e iogurte",
+        "preparo": "Na véspera, misture a aveia, o leite e o iogurte num pote e leve à geladeira. Pela manhã, cubra com manga em cubos e mel.",
+        "proteina_g": 22
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 26,
+        "gordura_g": 14,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Melancia em cubos",
+            "gramas": 300.0,
+            "produto": "Melancia",
+            "qtd": "3 fatias finas",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas frescal",
+            "gramas": 60.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "2 fatias",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 250,
+        "nome": "Lanche da manhã",
+        "prato": "Melancia com queijo minas",
+        "preparo": "Corte a melancia em cubos e sirva gelada. Acompanhe com as fatias de queijo minas.",
+        "proteina_g": 13
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 100,
+        "gordura_g": 14,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Peito de frango assado",
+            "gramas": 200.0,
+            "produto": "Peito de frango",
+            "qtd": "1 filé médio",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 120.0,
+            "produto": "Arroz branco",
+            "qtd": "4 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 100.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha média",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Mandioca cozida",
+            "gramas": 150.0,
+            "produto": "Mandioca",
+            "qtd": "1 pedaço médio",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Couve manteiga refogada",
+            "gramas": 60.0,
+            "produto": "Couve manteiga",
+            "qtd": "1 porção",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 820,
+        "nome": "Almoço",
+        "prato": "Frango assado com mandioca, arroz, feijão e couve",
+        "preparo": "Asse 600 g de frango temperado com alho, sal e limão, servindo 200 g agora e guardando o restante para os próximos lanches e jantares. Cozinhe a mandioca e refogue a couve no alho e azeite. Sirva com arroz e feijão.",
+        "proteina_g": 74
+      },
+      {
+        "aproveita": "Usa 100 g do frango assado do almoço de hoje.",
+        "carbo_g": 26,
+        "gordura_g": 9,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Ovo de galinha",
+            "gramas": 50.0,
+            "produto": "Ovo de galinha",
+            "qtd": "1 unidade",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Goma de tapioca",
+            "gramas": 30.0,
+            "produto": "Goma de tapioca",
+            "qtd": "3 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Frango assado desfiado",
+            "gramas": 100.0,
+            "produto": "Peito de frango",
+            "qtd": "100 g",
+            "secao": "Açougue e peixaria"
+          }
+        ],
+        "kcal": 335,
+        "nome": "Lanche da tarde",
+        "prato": "Crepioca de ovo com frango desfiado",
+        "preparo": "Bata o ovo com a goma de tapioca e uma pitada de sal até formar uma massa. Doure em frigideira antiaderente dos dois lados e recheie com o frango desfiado.",
+        "proteina_g": 37
+      },
+      {
+        "aproveita": "Usa 150 g do frango assado guardado no almoço de hoje.",
+        "carbo_g": 77,
+        "gordura_g": 17,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Purê de batata-doce",
+            "gramas": 300.0,
+            "produto": "Batata-doce",
+            "qtd": "1 xícara de chá",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Frango assado desfiado",
+            "gramas": 150.0,
+            "produto": "Peito de frango",
+            "qtd": "150 g",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Queijo minas frescal",
+            "gramas": 30.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "2 fatias finas",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate refogado",
+            "gramas": 100.0,
+            "produto": "Tomate",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite de oliva",
+            "gramas": 10.0,
+            "produto": "Azeite de oliva",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pão integral de forma",
+            "gramas": 30.0,
+            "produto": "Pão integral de forma",
+            "qtd": "1 fatia",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 720,
+        "nome": "Jantar",
+        "prato": "Escondidinho de frango com purê de batata-doce",
+        "preparo": "Cozinhe e amasse a batata-doce com um fio de azeite. Refogue o tomate picado, junte o frango desfiado e cubra com o purê. Finalize com queijo minas e leve ao forno até dourar, servindo com a fatia de pão integral.",
+        "proteina_g": 59
+      }
+    ],
+    "total_kcal": 2674
+  },
+  "2026-12-29": {
+    "refeicoes": [
+      {
+        "aproveita": "Usa a aveia, o leite e o mel comprados para o café de ontem, do mesmo pacote.",
+        "carbo_g": 71,
+        "gordura_g": 10,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Mamão papaia",
+            "gramas": 150.0,
+            "produto": "Mamão papaia",
+            "qtd": "1 fatia média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Banana prata",
+            "gramas": 100.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia em flocos finos",
+            "gramas": 30.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "3 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Mel",
+            "gramas": 15.0,
+            "produto": "Mel",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 450,
+        "nome": "Café da manhã",
+        "prato": "Vitamina de mamão com banana, aveia e mel",
+        "preparo": "Bata o mamão, a banana, o leite, a aveia e o mel no liquidificador até ficar cremoso. Sirva logo em seguida.",
+        "proteina_g": 13
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 35,
+        "gordura_g": 11,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Laranja pera",
+            "gramas": 200.0,
+            "produto": "Laranja pera",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Ovo de galinha cozido",
+            "gramas": 100.0,
+            "produto": "Ovo de galinha",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Pão integral de forma",
+            "gramas": 30.0,
+            "produto": "Pão integral de forma",
+            "qtd": "1 fatia",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 310,
+        "nome": "Lanche da manhã",
+        "prato": "Laranja pera com ovos cozidos e pão integral",
+        "preparo": "Cozinhe os ovos por 9 minutos, deixe esfriar e descasque. Sirva com a laranja descascada e a fatia de pão integral.",
+        "proteina_g": 18
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 64,
+        "gordura_g": 35,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Arroz de carreteiro",
+            "gramas": 150.0,
+            "produto": "Arroz branco",
+            "qtd": "1 prato fundo",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Carne moída de acém refogada",
+            "gramas": 150.0,
+            "produto": "Carne moída de acém",
+            "qtd": "1 porção",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Cenoura ralada",
+            "gramas": 60.0,
+            "produto": "Cenoura",
+            "qtd": "1/2 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 80.0,
+            "produto": "Feijão carioca",
+            "qtd": "meia concha",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Alface crespa",
+            "gramas": 50.0,
+            "produto": "Alface crespa",
+            "qtd": "2 folhas grandes",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 760,
+        "nome": "Almoço",
+        "prato": "Arroz de carreteiro com carne moída, feijão e salada de alface",
+        "preparo": "Refogue alho e cebola no óleo, junte a carne moída e a cenoura ralada. Acrescente o arroz e água, cozinhe até secar e sirva com o feijão e a salada de alface.",
+        "proteina_g": 49
+      },
+      {
+        "aproveita": "Usa o iogurte e a manga do café de ontem, do mesmo pacote.",
+        "carbo_g": 69,
+        "gordura_g": 13,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Iogurte natural integral",
+            "gramas": 200.0,
+            "produto": "Iogurte natural integral",
+            "qtd": "1 pote pequeno",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Manga em cubos",
+            "gramas": 100.0,
+            "produto": "Manga",
+            "qtd": "1 fatia média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Granola",
+            "gramas": 30.0,
+            "produto": "Granola",
+            "qtd": "3 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Banana prata",
+            "gramas": 100.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 440,
+        "nome": "Lanche da tarde",
+        "prato": "Iogurte com manga, granola e banana",
+        "preparo": "Coloque o iogurte num pote e adicione a manga e a banana em cubos. Finalize com a granola.",
+        "proteina_g": 11
+      },
+      {
+        "aproveita": "Usa as últimas 150 g do frango assado cozido no almoço de 28/12.",
+        "carbo_g": 72,
+        "gordura_g": 18,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Macarrão integral cozido",
+            "gramas": 80.0,
+            "produto": "Macarrão integral",
+            "qtd": "1 ninho pequeno",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Frango assado desfiado",
+            "gramas": 150.0,
+            "produto": "Peito de frango",
+            "qtd": "150 g",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Abobrinha italiana em cubos",
+            "gramas": 100.0,
+            "produto": "Abobrinha italiana",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite de oliva",
+            "gramas": 10.0,
+            "produto": "Azeite de oliva",
+            "qtd": "1 colher de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pão integral de forma",
+            "gramas": 30.0,
+            "produto": "Pão integral de forma",
+            "qtd": "1 fatia",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 700,
+        "nome": "Jantar",
+        "prato": "Macarrão integral com frango desfiado e abobrinha",
+        "preparo": "Cozinhe o macarrão al dente e reserve um pouco da água. Refogue alho e abobrinha em cubos no azeite, junte o frango desfiado e misture ao macarrão.",
+        "proteina_g": 61
+      }
+    ],
+    "total_kcal": 2660
+  },
+  "2026-12-30": {
+    "refeicoes": [
+      {
+        "aproveita": "Usa o leite comprado no ciclo, do mesmo pacote dos dias 28 e 29.",
+        "carbo_g": 90,
+        "gordura_g": 9,
+        "hora": "07:00",
+        "itens": [
+          {
+            "alimento": "Fubá cozido em mingau",
+            "gramas": 40.0,
+            "produto": "Fubá",
+            "qtd": "4 colheres de sopa",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Banana prata em rodelas",
+            "gramas": 100.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pão francês",
+            "gramas": 50.0,
+            "produto": "Pão francês",
+            "qtd": "1 unidade",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 510,
+        "nome": "Café da manhã",
+        "prato": "Mingau de fubá com banana e pão francês",
+        "preparo": "Dissolva o fubá em um pouco de água fria e junte ao leite fervendo com canela. Mexa até engrossar e sirva com banana em rodelas e pão francês.",
+        "proteina_g": 15
+      },
+      {
+        "aproveita": "Usa o iogurte natural do ciclo, do mesmo pote do dia 29.",
+        "carbo_g": 33,
+        "gordura_g": 13,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Abacaxi em cubos",
+            "gramas": 200.0,
+            "produto": "Abacaxi",
+            "qtd": "2 fatias",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural integral",
+            "gramas": 100.0,
+            "produto": "Iogurte natural integral",
+            "qtd": "1/2 pote",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Amendoim torrado sem sal",
+            "gramas": 20.0,
+            "produto": "Amendoim torrado",
+            "qtd": "2 colheres de sopa",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 285,
+        "nome": "Lanche da manhã",
+        "prato": "Abacaxi com iogurte e amendoim torrado",
+        "preparo": "Corte o abacaxi em cubos e misture ao iogurte natural. Finalize com o amendoim torrado picado.",
+        "proteina_g": 10
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 97,
+        "gordura_g": 25,
+        "hora": "12:30",
+        "itens": [
+          {
+            "alimento": "Sardinha grelhada",
+            "gramas": 180.0,
+            "produto": "Sardinha fresca",
+            "qtd": "2 unidades médias",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 150.0,
+            "produto": "Arroz branco",
+            "qtd": "5 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Feijão carioca cozido",
+            "gramas": 150.0,
+            "produto": "Feijão carioca",
+            "qtd": "1 concha cheia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Batata-doce cozida",
+            "gramas": 150.0,
+            "produto": "Batata-doce",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Couve manteiga refogada",
+            "gramas": 60.0,
+            "produto": "Couve manteiga",
+            "qtd": "1 porção",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Ovo frito",
+            "gramas": 50.0,
+            "produto": "Ovo de galinha",
+            "qtd": "1 unidade",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 820,
+        "nome": "Almoço",
+        "prato": "Sardinha grelhada com arroz, feijão, batata-doce e couve",
+        "preparo": "Tempere e grelhe a sardinha com limão por 3 minutos de cada lado. Frite o ovo em fio de azeite e refogue a couve no alho. Sirva tudo com arroz, feijão e batata-doce cozida.",
+        "proteina_g": 56
+      },
+      {
+        "aproveita": "Usa a manga comprada no ciclo, do mesmo pacote dos dias 28 e 29.",
+        "carbo_g": 49,
+        "gordura_g": 15,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Pão integral de forma",
+            "gramas": 60.0,
+            "produto": "Pão integral de forma",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Pasta de amendoim",
+            "gramas": 25.0,
+            "produto": "Pasta de amendoim",
+            "qtd": "1 colher de sopa cheia",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Manga em fatias",
+            "gramas": 120.0,
+            "produto": "Manga",
+            "qtd": "1/2 manga pequena",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 370,
+        "nome": "Lanche da tarde",
+        "prato": "Pão integral com pasta de amendoim e manga",
+        "preparo": "Toste as fatias de pão integral e espalhe a pasta de amendoim. Cubra com a manga em fatias e sirva.",
+        "proteina_g": 12
+      },
+      {
+        "aproveita": "Usa a carne moída de acém que sobrou da compra do almoço de 29/12 e o queijo minas do ciclo.",
+        "carbo_g": 67,
+        "gordura_g": 23,
+        "hora": "19:30",
+        "itens": [
+          {
+            "alimento": "Abóbora cabotiá cozida",
+            "gramas": 300.0,
+            "produto": "Abóbora cabotiá",
+            "qtd": "1 pedaço médio",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Carne moída de acém refogada",
+            "gramas": 110.0,
+            "produto": "Carne moída de acém",
+            "qtd": "110 g",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Queijo minas frescal ralado",
+            "gramas": 30.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "2 fatias finas",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Pão integral de forma",
+            "gramas": 60.0,
+            "produto": "Pão integral de forma",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Laranja pera",
+            "gramas": 150.0,
+            "produto": "Laranja pera",
+            "qtd": "1 unidade pequena",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 680,
+        "nome": "Jantar",
+        "prato": "Abóbora cabotiá refogada com carne moída e pão integral",
+        "preparo": "Cozinhe a abóbora em cubos e amasse metade. Refogue a carne moída com cebola, alho e azeite, junte a abóbora e finalize com queijo minas ralado. Sirva com o pão integral e a laranja de sobremesa.",
+        "proteina_g": 46
+      }
+    ],
+    "total_kcal": 2665
   }
 }

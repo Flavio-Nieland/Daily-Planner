@@ -622,5 +622,17 @@
     "album": "Darwin!",
     "artista": "Banco del Mutuo Soccorso",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-25",
+    "album": "Cure for Pain",
+    "artista": "Morphine",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-25",
+    "album": "Per un amico",
+    "artista": "Premiata Forneria Marconi (PFM)",
+    "origem": "estilo"
   }
 ]
