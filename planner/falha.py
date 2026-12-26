@@ -37,4 +37,5 @@ def blocos(nome: str, erro: BaseException, anteriores: tuple[list[str], date] | 
         f'<div class="bloco falhou"><h4>Abaixo, o que saiu em {quando.strftime("%d/%m")}</h4>'
         f'<p class="miudo">Conteúdo repetido do acervo — não é o dado de hoje.</p></div>'
     )
-    return [aviso, marca] + blocos_antigos
+    # edição antiga pode trazer botão que a página de hoje não atende mais
+    return [aviso, marca] + [b for b in blocos_antigos if "<button" not in b]

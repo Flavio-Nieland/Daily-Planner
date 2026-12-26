@@ -26,32 +26,35 @@ def _feito(*dias):
     return {progressao.SECAO: {progressao.chave("musica", d): True for d in dias}}
 
 
+def _saida(modulo, dia, estado):
+    f = modulo.blocos(dia, estado)
+    return " ".join([f["abre"]["titulo"], f["abre"].get("meta", "")] + f["blocos"])
+
+
 def test_comeca_no_primeiro_conceito_e_avanca_por_conclusao():
-    assert "Conceito 1 de 24" in musica.blocos(SEGUNDA, {})[0]
-    assert "Conceito 2 de 24" in musica.blocos(QUARTA, _feito(SEGUNDA))[0]
+    assert "1 de 24" in _saida(musica, SEGUNDA, {})
+    assert "2 de 24" in _saida(musica, QUARTA, _feito(SEGUNDA))
 
 
 def test_faltar_mantem_o_conceito():
-    assert "Conceito 1 de 24" in musica.blocos(date(2026, 9, 2), {})[0]
+    assert "1 de 24" in _saida(musica, date(2026, 9, 2), {})
 
 
 def test_a_folha_traz_conceito_e_no_instrumento():
-    saida = "".join(musica.blocos(SEGUNDA, {}))
+    saida = _saida(musica, SEGUNDA, {})
     assert "trítono entre 3ª e 7ª" in saida
     assert "toque em dó e em sol" in saida
 
 
 def test_o_ouca_vai_marcado_como_nao_conferido():
     """Nenhum dos três modelos acertou indicação de gravação — a decisão foi avisar."""
-    saida = "".join(musica.blocos(SEGUNDA, {}))
+    saida = _saida(musica, SEGUNDA, {})
     assert "Kind of Blue" in saida
     assert "não conferida" in saida
-    assert "sem verificação" in saida
 
 
 def test_a_ordem_de_dependencia_aparece_na_folha():
-    saida = musica.blocos(QUARTA, _feito(SEGUNDA))[0]
-    assert "vem de: conceito 1" in saida
+    assert "vem de conceito 1" in _saida(musica, QUARTA, _feito(SEGUNDA))
 
 
 def test_a_licao_e_gerada_com_os_conceitos_estudados_no_contexto(monkeypatch):
@@ -70,4 +73,8 @@ def test_o_ponteiro_nao_passa_do_ultimo_conceito():
         if progressao.na_edicao("musica", dia):
             dias.append(dia)
         dia += timedelta(days=1)
-    assert "Conceito 24 de 24" in musica.blocos(dias[-1], _feito(*dias))[0]
+    assert "24 de 24" in _saida(musica, dia, _feito(*dias))
+
+
+def test_marcar_hoje_nao_troca_a_folha_de_hoje():
+    assert musica.blocos(SEGUNDA, _feito(SEGUNDA)) == musica.blocos(SEGUNDA, {})

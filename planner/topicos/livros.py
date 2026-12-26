@@ -1,25 +1,18 @@
-"""Folha dos Livros — duas folhas: antes de ler e depois de ler.
+"""Folha dos Livros — até que página ler, o que observar e uma pergunta para pensar.
 
-Quatro objetivos ao mesmo tempo: manter o ritmo até terminar, entender mais fundo, reter o
-que leu, e ter o próximo livro escolhido antes de acabar o atual.
-
-**As respostas dele são o dado mais valioso do sistema inteiro** e o mais insubstituível se
-perder — por isso vão para o Worker, nunca só para o navegador. E este é o único tópico onde
-o modelo fala de uma obra real, então é o único onde ele pode errar fato (inventar o que
-acontece na página 118): a folha pede que ele confirme onde parou e o texto se apoia no que
-é público sobre a obra.
+Este é o único tópico onde o modelo fala de uma obra real, então é o único onde ele pode errar
+fato (inventar o que acontece na página 118): o texto se apoia no que é público sobre a obra.
 """
 
+import html
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from planner import conteudo, llm, progressao
 
 TOPICO = "livros"
-SECAO_NOTA = "nota"
 PLANO = Path(__file__).resolve().parent.parent.parent / "reading_plan.json"
-REVISAO = timedelta(days=21)
 
 PROMPT_TRECHO = """Você escreve a folha de leitura de um jornal pessoal, em português do Brasil.
 O livro é "{titulo}", de {autor}. Hoje ele lê as páginas {inicio} a {fim} (sessão {sessao} de {total}).
@@ -48,28 +41,6 @@ def _plano() -> dict:
     return json.loads(PLANO.read_text(encoding="utf-8"))
 
 
-def _sessao_atual(estado: dict, total: int) -> int:
-    return progressao.posicao(estado, TOPICO, 1, total)
-
-
-def notas(estado: dict) -> list[tuple[date, str]]:
-    saida = []
-    for chave, valor in (estado.get(SECAO_NOTA) or {}).items():
-        try:
-            quando = date.fromisoformat(chave)
-        except ValueError:
-            continue
-        texto = llm.texto(valor) if not isinstance(valor, dict) else llm.texto(valor.get("texto", ""))
-        if texto:
-            saida.append((quando, texto))
-    return sorted(saida)
-
-
-def para_revisar(estado: dict, dia: date) -> list[tuple[date, str]]:
-    """As notas que ele escreveu há três semanas ou mais — a revisão espaçada."""
-    return [(quando, texto) for quando, texto in notas(estado) if quando + REVISAO <= dia]
-
-
 def _trecho(sessao: int, plano: dict, inicio: int, fim: int) -> dict:
     def gerar():
         bruto = llm.gerar_json(PROMPT_TRECHO.format(
@@ -94,60 +65,34 @@ def _proximos(plano: dict) -> list[dict]:
     return conteudo.obter("livros-proximos", 1, gerar)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
+def blocos(dia: date, estado: dict) -> dict:
     plano = _plano()
     total_sessoes = plano["total_sessions"]
     por_sessao = plano["units_per_session"]
-    sessao = _sessao_atual(estado, total_sessoes)
+    sessao = progressao.posicao(estado, TOPICO, 1, total_sessoes, dia)
 
     inicio = (sessao - 1) * por_sessao + 1
     fim = min(sessao * por_sessao, plano["total_units"])
     trecho = _trecho(sessao, plano, inicio, fim)
-    proporcao = round((inicio - 1) / plano["total_units"] * 100)
+    t = {k: html.escape(v, quote=False) for k, v in trecho.items()}
 
-    antes = [
-        f'<div class="bloco"><h4>{plano["title"]}</h4>'
-        f'<p class="artista">{plano["author"]} · {plano.get("edition", "")}</p>'
-        f'<p class="destaque-texto">páginas {inicio} a {fim}</p>'
-        f'<p class="miudo">sessão {sessao} de {total_sessoes}</p>'
-        f'<div class="barra"><i style="width:{proporcao}%"></i></div>'
-        f'<p class="miudo">confirme onde você parou antes de seguir a folha — se a página '
-        f'não bate, o texto abaixo fala da parte errada</p></div>',
-        f'<div class="bloco"><h4>Onde você está</h4><p>{trecho["onde"]}</p></div>',
-        f'<div class="bloco"><h4>Observe</h4><p>{trecho["observe"]}</p></div>',
+    partes = [
+        f'<div class="bloco"><h4>Onde você está</h4><p>{t["onde"]}</p></div>',
+        f'<div class="bloco"><h4>Observe</h4><p>{t["observe"]}</p></div>',
+        f'<div class="bloco"><h4>Para pensar depois</h4><p class="pergunta">{t["pergunta"]}</p></div>',
     ]
-
-    depois = [
-        f'<div class="bloco"><h4>Depois de ler</h4>'
-        f'<p class="destaque-texto">{trecho["pergunta"]}</p>'
-        f'<p class="campo"><input type="text" id="nota-valor" placeholder="responda em duas linhas" '
-        f'aria-label="sua resposta" data-dia="{dia.isoformat()}">'
-        f'<button type="button" id="nota-gravar">anotar</button></p>'
-        f'<p class="miudo" id="nota-aviso">O que você escreve aqui volta para revisão em três semanas.</p></div>'
-    ]
-
-    revisar = para_revisar(estado, dia)
-    if revisar:
-        itens = "".join(
-            f'<li><span>{texto}</span><span class="qtd">{quando.strftime("%d/%m")}</span></li>'
-            for quando, texto in revisar[-3:])
-        depois.append(f'<div class="bloco"><h4>O que você escreveu antes</h4><ul>{itens}</ul>'
-                      f'<p class="miudo">revisão espaçada · {len(revisar)} nota(s) na fila</p></div>')
-
     if sessao >= total_sessoes:
         sugestoes = "".join(
-            f'<div class="proximo"><p class="destaque-texto">{s["titulo"]}</p>'
-            f'<p class="artista">{s["autor"]}</p><p>{s["motivo"]}</p></div>'
+            f'<div class="proximo"><p class="destaque-texto">{html.escape(s["titulo"], quote=False)}</p>'
+            f'<p class="artista">{html.escape(s["autor"], quote=False)}</p>'
+            f'<p>{html.escape(s["motivo"], quote=False)}</p></div>'
             for s in _proximos(plano))
-        depois.append(f'<div class="bloco"><h4>O próximo livro</h4>{sugestoes}</div>')
+        partes.append(f'<div class="bloco"><h4>O próximo livro</h4>{sugestoes}</div>')
 
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        depois.append('<div class="bloco"><p class="feito">✓ leitura feita hoje</p></div>')
-    else:
-        depois.append(
-            '<div class="bloco"><p class="campo">'
-            f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-            f'data-dia="{dia.isoformat()}" id="livros-marca">li hoje</button></p>'
-            '<p class="miudo" id="livros-aviso">A próxima sessão entra na edição de amanhã.</p></div>')
-
-    return antes + depois
+    return {"blocos": partes, "abre": {
+        "titulo": f"Leia até a página {fim}",
+        "meta": f'{plano["title"]} · {plano["author"]} · a partir da página {inicio}',
+        "capa": plano["title"],
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True,
+                    "rotulo": f"Li até a página {fim}", "feito": f"✓ Página {fim}"},
+    }}

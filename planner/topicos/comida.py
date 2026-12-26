@@ -5,6 +5,7 @@ depois, enquanto o esqueleto segue andando. Por isso a folha tem duas filas em p
 a principal e a de revisão.
 """
 
+import html
 from datetime import date, timedelta
 
 from planner import conteudo, esqueleto, llm, progressao
@@ -66,7 +67,7 @@ def _receita(numero: int, item: dict, dominados: list[str]) -> dict:
 
 def _fila(estado: dict, dia: date) -> tuple[int, list[int], list[str]]:
     """(prato da vez, pratos devidos de revisão, nomes dos dominados)."""
-    decisoes = progressao.decisoes(estado, SECAO, TOPICO)
+    decisoes = progressao.decisoes(estado, SECAO, TOPICO, dia)
     dominados, revisar = [], []
     for chave, registro in decisoes.items():
         numero = int(chave.split(":")[-1]) if chave.split(":")[-1].isdigit() else None
@@ -84,45 +85,34 @@ def _fila(estado: dict, dia: date) -> tuple[int, list[int], list[str]]:
     return (devidos[0] if devidos else proximo), devidos, sorted(dominados)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
+def blocos(dia: date, estado: dict) -> dict:
     itens = _esqueleto()
     numero, devidos, dominados = _fila(estado, dia)
     item = esqueleto.item(itens, numero)
     nomes_dominados = [esqueleto.item(itens, n)["titulo"] for n in dominados]
     receita = _receita(numero, item, nomes_dominados)
 
-    revisao = " · <b>revisão</b>" if numero in devidos else ""
-    cabeca = (f'<div class="bloco"><h4>Prato {numero} de {TOTAL}{revisao}</h4>'
-              f'<p class="destaque-texto">{item["titulo"]}</p>'
-              f'<p class="miudo">{item.get("tecnica", "")}</p></div>')
-
-    ingredientes = "".join(f"<li>{x}</li>" for x in receita["ingredientes"])
-    preparo = "".join(f"<li>{x}</li>" for x in receita["preparo"])
+    ingredientes = "".join(f"<li>{html.escape(x, quote=False)}</li>" for x in receita["ingredientes"])
+    preparo = "".join(f"<li>{html.escape(x, quote=False)}</li>" for x in receita["preparo"])
     partes = [
-        cabeca,
         f'<div class="bloco"><h4>Ingredientes</h4><ul class="lista">{ingredientes}</ul></div>',
         f'<div class="bloco"><h4>Preparo</h4><ol class="lista numerada">{preparo}</ol></div>',
     ]
     if receita["ensina"]:
-        partes.append(f'<div class="bloco"><h4>O que esse prato te ensina</h4><p>{receita["ensina"]}</p></div>')
+        partes.append('<div class="bloco"><h4>O que ensina</h4>'
+                      f'<p>{html.escape(receita["ensina"], quote=False)}</p></div>')
     if receita["erro"]:
-        partes.append(f'<div class="bloco"><h4>O erro que estraga</h4><p>{receita["erro"]}</p></div>')
+        partes.append('<div class="bloco"><h4>O erro que estraga</h4>'
+                      f'<p>{html.escape(receita["erro"], quote=False)}</p></div>')
 
-    partes.append(_veredito(dia, numero, len(dominados), devidos))
-    return partes
-
-
-def _veredito(dia: date, numero: int, dominados: int, devidos: list[int]) -> str:
-    espera = (dia + ESPERA).strftime("%d/%m")
-    fila = (f'<p class="miudo">{len(devidos)} prato(s) aguardando revisão</p>' if devidos else "")
-    return (
-        '<div class="bloco"><h4>Você domina esse prato?</h4>'
-        '<p class="campo">'
-        f'<button type="button" class="veredito" data-veredito="dominado" data-prato="{numero}" '
-        f'data-dia="{dia.isoformat()}">já sei de cor</button>'
-        f'<button type="button" class="veredito" data-veredito="revisar" data-prato="{numero}" '
-        f'data-dia="{dia.isoformat()}">ainda não</button></p>'
-        f'<p class="miudo" id="comida-aviso">"Ainda não" traz o prato de volta em {espera}. '
-        'Nos dois casos o próximo prato entra amanhã.</p>'
-        f'<p class="miudo">{dominados} de {TOTAL} dominados</p>{fila}</div>'
-    )
+    revisao = " · revisão" if numero in devidos else ""
+    meta = f"prato {numero} de {TOTAL}{revisao}"
+    if item.get("tecnica"):
+        meta = f'{item["tecnica"]} · {meta}'
+    return {"blocos": partes, "abre": {
+        "titulo": item["titulo"],
+        "meta": meta,
+        "capa": item["titulo"],
+        "avancar": {"secao": SECAO, "chave": f"prato:{numero}",
+                    "valor": {"dia": dia.isoformat(), "veredito": "dominado"}},
+    }}

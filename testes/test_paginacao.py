@@ -56,16 +56,6 @@ def test_bloco_gigante_sozinho_nao_trava_a_paginacao():
     assert [i for f in folhas for i in f["blocos"]] == [0, 1]
 
 
-def test_bloco_marcado_abre_folha_nova():
-    """A Dieta depende disso: a lista de compras nunca divide folha com o jantar."""
-    topico = _topico(4)
-    topico["blocos"][2] = topico["blocos"][2].replace(
-        '<div class="bloco">', '<div class="bloco" data-quebra="Compras">', 1)
-    folhas = _folhas([topico])
-    assert [f["blocos"] for f in folhas] == [[0, 1], [2, 3]]
-    assert [f["cont"] for f in folhas] == [0, 0], "grupo novo recomeça a contagem"
-
-
 # ------------------------------------------------- grill de 07/09/2026: a capa do Álbum
 
 # PNG 64x64 opaco, inline: carrega na hora, sem rede.
@@ -100,10 +90,10 @@ def _mede_album(html: str, largura: int, altura: int) -> dict:
             navegador = p.chromium.launch()
             pagina = navegador.new_page(viewport={"width": largura, "height": altura})
             pagina.goto(alvo.as_uri() + "#album/1")
-            pagina.wait_for_selector(".disco-pg img.capa")
+            pagina.wait_for_selector(".lp img")
             medido = pagina.evaluate("""() => {
                 const corpo = document.querySelector('.corpo.pagina');
-                const capa = corpo.querySelector('img.capa');
+                const capa = corpo.querySelector('.lp img');
                 return {alta: Math.round(capa.clientHeight), larga: Math.round(capa.clientWidth),
                         lado: corpo.scrollWidth - corpo.clientWidth,
                         rola: getComputedStyle(corpo).overflowY};
@@ -125,4 +115,4 @@ def test_a_pagina_do_disco_nao_esconde_texto_em_tela_nenhuma():
     for largura, altura in ((1366, 768), (1920, 1080), (390, 820)):
         medido = _mede_album(render.montar(date(2026, 11, 4), [_album(QUADRADO)]), largura, altura)
         assert medido["lado"] <= 0, f"{largura}x{altura}"
-        assert medido["rola"] == "auto"
+        assert medido["rola"] == ("visible" if largura <= 760 else "auto"), "no celular rola a página inteira"

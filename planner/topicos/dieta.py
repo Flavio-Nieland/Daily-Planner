@@ -308,10 +308,34 @@ def unidades(inicio: date, itens: list[dict]) -> dict:
     return compra
 
 
+# A quantidade curta da lista ("1 pacote (1 kg)"), tirada da frase de prateleira do modelo.
+QUANTOS = re.compile(r"^(\d+(?:[.,]\d+)?|meia|meio|½)\s+(\S+)", re.I)
+MEDIDA = re.compile(r"(kg|g|ml|litros?|pencas?|pacotes?|bandejas?|caixas?|cartelas?|potes?|garrafas?|maços?|pés?"
+                    r"|cabeças?|dúzias?|latas?|vidros?|sacos?|cachos?|barras?|saquinhos?|filés?|peças?|tabletes?"
+                    r"|embalagem|embalagens|unidades?|bifes?|postas?|pedaços?|fatias?|ramos?|frascos?|copos?|rolos?)", re.I)
+
+
+def quantia(compra: str, gramas: float) -> str:
+    frase = compra.split(" — ")[0]
+    m = QUANTOS.match(frase)
+    if not m:
+        return f"{int(gramas / 100 + .5) / 10} kg".replace(".", ",") if gramas >= 1000 else f"{int(gramas + .5)} g"
+    entre_parenteses = re.search(r"\(((?!rende|necess)[^)]*)\)", frase)
+    cada = re.search(r" (?:de|com)(?: aproximadamente| pelo menos)? (\d+(?:[.,]\d+)? ?(?:litros?|kg|g|ml))\b",
+                     frase.split("(")[0])
+    com = re.search(r" com (\d+)(?= )", frase)
+    extra = (entre_parenteses and entre_parenteses[1]) or (cada and cada[1]) or ""
+    extra = re.sub(r" (crua?|cru|limpo|limpa)$", "", re.sub(r"^aprox\. | no total$", "", extra))
+    saida = f'{m[1]} {m[2] if MEDIDA.fullmatch(m[2]) else "un."}'
+    if com:
+        saida += f" com {com[1]}"
+    return f"{saida} ({extra})" if extra else saida
+
+
 # ---------------- os cadernos ----------------
 
 def caderno(dia: date) -> dict:
-    """Dieta: ontem, hoje e amanhã (e os vizinhos de cada um, para a coluna lateral)."""
+    """Dieta: ontem, hoje e amanhã (mais um dia de folga para cada lado)."""
     cache = garantir(dia)
     janela = [(dia + timedelta(days=n)).isoformat() for n in range(-2, 3)]
     if (dia.isoformat() not in cache):
@@ -335,6 +359,7 @@ def caderno_compras(dia: date) -> dict:
         for i in itens:
             i["compra"] = compra.get(i["chave"], "")
             i["g"] = round(i["g"])
+            i["qtd"] = quantia(i["compra"], i["g"])
         ciclos.append({"inicio": inicio.isoformat(), "dias": [d.isoformat() for d in dias_do_ciclo(inicio)],
                        "itens": itens})
     # dia de compra mostra a de hoje; véspera, a de amanhã; no meio do ciclo, a em andamento

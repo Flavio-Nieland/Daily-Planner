@@ -7,6 +7,7 @@ Toda indicação de material vai marcada como não conferida — modelo de lingu
 do YouTube e capítulo de livro que não existem (ADR 0004).
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao, referencia
@@ -96,22 +97,19 @@ def _conteudo(trilha: str, numero: int, item: dict) -> dict:
     return conteudo.obter(f"jogo-{trilha}", numero, gerar)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
-    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM)
-    numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha, INICIAIS[trilha], TOTAIS[trilha])
+def blocos(dia: date, estado: dict) -> dict:
+    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM, dia)
+    numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha, INICIAIS[trilha], TOTAIS[trilha], dia)
     item = esqueleto.item(_esqueleto(trilha), numero)
-    texto = _conteudo(trilha, numero, item)
-
-    seguinte = ORDEM[(ORDEM.index(trilha) + 1) % len(ORDEM)]
-    partes = [f'<div class="bloco"><h4>{TITULOS[trilha]} · {numero} de {TOTAIS[trilha]}</h4>'
-              f'<p class="destaque-texto">{item["titulo"]}</p>'
-              f'<p class="miudo">trilha {trilha} · amanhã é a vez de {seguinte}</p></div>']
+    bruto = _conteudo(trilha, numero, item)
+    texto = {k: html.escape(v, quote=False) for k, v in bruto.items()}
+    partes = []
 
     if trilha == "dica":
         partes.append(f'<div class="bloco"><h4>A dica</h4><p>{texto["dica"]}</p></div>')
         partes.append(f'<div class="bloco"><h4>No seu jogo</h4><p>{texto["aplicar"]}</p></div>')
         if texto["material"]:
-            partes.append(referencia.bloco("Material", texto["material"]))
+            partes.append(referencia.bloco("Material", bruto["material"]))
     elif trilha == "fatia":
         partes.append(f'<div class="bloco"><h4>O que fecha a entrega</h4><p>{texto["entrega"]}</p></div>')
         partes.append(f'<div class="bloco"><h4>Comece por aqui</h4><p>{texto["primeiro_passo"]}</p></div>')
@@ -123,11 +121,9 @@ def blocos(dia: date, estado: dict) -> list[str]:
         if texto["pegadinha"]:
             partes.append(f'<div class="bloco"><h4>A pegadinha</h4><p>{texto["pegadinha"]}</p></div>')
 
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        partes.append('<div class="bloco"><p class="feito">✓ feito hoje</p></div>')
-    else:
-        partes.append('<div class="bloco"><p class="campo">'
-                      f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-                      f'data-dia="{dia.isoformat()}" id="jogo-marca">fiz hoje</button></p>'
-                      f'<p class="miudo" id="jogo-aviso">Marcar passa a vez para a trilha {seguinte}.</p></div>')
-    return partes
+    return {"blocos": partes, "abre": {
+        "titulo": item["titulo"],
+        "meta": f"{TITULOS[trilha]} · {numero} de {TOTAIS[trilha]}",
+        "capa": item["titulo"],
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
+    }}

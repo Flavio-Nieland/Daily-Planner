@@ -12,6 +12,7 @@ Risco assumido (TOPICOS.md): teoria sem repertório é o caminho que mais frustr
 interesse cair, o bloco "ouça" vira tarefa de tirar aquele trecho de ouvido.
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao, referencia
@@ -63,30 +64,24 @@ def _licao(numero: int, item: dict, estudados: list[str]) -> dict:
     return conteudo.obter("musica", numero, gerar)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
+def blocos(dia: date, estado: dict) -> dict:
     itens = _esqueleto()
-    numero = progressao.posicao(estado, TOPICO, CONCEITO_INICIAL, TOTAL)
+    numero = progressao.posicao(estado, TOPICO, CONCEITO_INICIAL, TOTAL, dia)
     item = esqueleto.item(itens, numero)
     estudados = [esqueleto.item(itens, n)["titulo"] for n in range(1, numero)][-6:]
     licao = _licao(numero, item, estudados)
 
     partes = [
-        f'<div class="bloco"><h4>Conceito {numero} de {TOTAL}</h4>'
-        f'<p class="destaque-texto">{item["titulo"]}</p>'
-        + (f'<p class="miudo">vem de: {item["depende"]}</p>' if item.get("depende") else "")
-        + '</div>',
-        f'<div class="bloco"><h4>O conceito</h4><p>{licao["conceito"]}</p></div>',
-        f'<div class="bloco"><h4>No instrumento</h4><p>{licao["instrumento"]}</p></div>',
+        f'<div class="bloco"><h4>O conceito</h4><p>{html.escape(licao["conceito"], quote=False)}</p></div>',
+        f'<div class="bloco"><h4>No instrumento</h4><p>{html.escape(licao["instrumento"], quote=False)}</p></div>',
     ]
     if licao["ouca"]:
         partes.append(referencia.bloco("Ouça", licao["ouca"]))
 
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        partes.append('<div class="bloco"><p class="feito">✓ estudado hoje</p></div>')
-    else:
-        partes.append(
-            '<div class="bloco"><p class="campo">'
-            f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-            f'data-dia="{dia.isoformat()}" id="musica-marca">estudei hoje</button></p>'
-            '<p class="miudo" id="musica-aviso">O próximo conceito entra na edição de amanhã.</p></div>')
-    return partes
+    meta = f"{numero} de {TOTAL}"
+    if item.get("depende"):
+        meta += f' · vem de {item["depende"]}'
+    return {"blocos": partes, "abre": {
+        "titulo": item["titulo"], "meta": meta, "capa": item["titulo"],
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
+    }}

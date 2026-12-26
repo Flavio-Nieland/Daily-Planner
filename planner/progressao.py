@@ -6,7 +6,9 @@ sessão, o plano espera. Daí decorrem as outras:
 - não fez? amanhã é a mesma sessão, com o mesmo conteúdo (a geração é cacheada por
   sessão, nunca por data);
 - marcar duas vezes no mesmo dia conta uma só, porque a chave da conclusão é o dia;
-- marcar um tópico que não está na edição daquele dia não avança nada.
+- marcar um tópico que não está na edição daquele dia não avança nada;
+- a marcação de hoje só vale a partir de amanhã: o build roda várias vezes por dia e o clique
+  não pode trocar a folha que ele está lendo.
 
 O ponteiro não é armazenado: é **derivado** das conclusões. O navegador só registra que
 o dia foi feito — quem decide em que sessão ele está é o build, olhando a agenda.
@@ -27,8 +29,8 @@ def na_edicao(topico: str, dia: date) -> bool:
     return topico in topicos_do_dia(dia)
 
 
-def conclusoes(estado: dict, topico: str) -> list[date]:
-    """Os dias em que ele marcou o tópico como feito — só os que valem.
+def conclusoes(estado: dict, topico: str, antes_de: date) -> list[date]:
+    """Os dias anteriores à edição em que ele marcou o tópico — só os que valem.
 
     Uma marcação num dia em que o tópico não estava na edição é descartada aqui: o
     navegador pode mandar qualquer coisa, o build é quem confere.
@@ -45,48 +47,39 @@ def conclusoes(estado: dict, topico: str) -> list[date]:
             dia = date.fromisoformat(quando)
         except ValueError:
             continue
-        if na_edicao(topico, dia):
+        if dia < antes_de and na_edicao(topico, dia):
             dias.append(dia)
     return sorted(dias)
 
 
-def posicao(estado: dict, topico: str, inicial: int, total: int) -> int:
+def posicao(estado: dict, topico: str, inicial: int, total: int, antes_de: date) -> int:
     """A sessão da vez: a seguinte à última marcada como feita, sem passar do total."""
-    return min(inicial + len(conclusoes(estado, topico)), total)
-
-
-def feito_hoje(estado: dict, topico: str, dia: date) -> bool:
-    return bool((estado.get(SECAO) or {}).get(chave(topico, dia)))
-
-
-def ultima_conclusao(estado: dict, topico: str) -> date | None:
-    feitos = conclusoes(estado, topico)
-    return feitos[-1] if feitos else None
+    return min(inicial + len(conclusoes(estado, topico, antes_de)), total)
 
 
 # ---- trilhas: cada uma com ponteiro próprio, andando independente da outra ----
 
-def trilha_da_vez(estado: dict, topico: str, ordem: list[str]) -> str:
+def trilha_da_vez(estado: dict, topico: str, ordem: list[str], antes_de: date) -> str:
     """A trilha que aparece hoje. A rotação anda a cada conclusão do tópico."""
-    return ordem[len(conclusoes(estado, topico)) % len(ordem)]
+    return ordem[len(conclusoes(estado, topico, antes_de)) % len(ordem)]
 
 
 def posicao_trilha(estado: dict, topico: str, ordem: list[str], trilha: str,
-                   inicial: int, total: int) -> int:
+                   inicial: int, total: int, antes_de: date) -> int:
     """Quantas vezes aquela trilha específica já foi concluída, mais a posição inicial.
 
     A i-ésima conclusão do tópico pertence à trilha `ordem[i % len(ordem)]` — é assim que
     o ponteiro de uma trilha anda sem mexer no da outra.
     """
     indice = ordem.index(trilha)
-    feitas = sum(1 for i in range(len(conclusoes(estado, topico)))
+    feitas = sum(1 for i in range(len(conclusoes(estado, topico, antes_de)))
                  if i % len(ordem) == indice)
     return min(inicial + feitas, total)
 
 
 # ---- decisões com veredito: comida, onde o prato pode voltar para revisão ----
 
-def decisoes(estado: dict, secao: str, topico: str) -> dict[str, dict]:
+def decisoes(estado: dict, secao: str, topico: str, antes_de: date) -> dict[str, dict]:
     """Registros `{chave: {"dia": ..., "veredito": ...}}` feitos em dia válido do tópico."""
     saida = {}
     for chave_registro, valor in (estado.get(secao) or {}).items():
@@ -96,6 +89,6 @@ def decisoes(estado: dict, secao: str, topico: str) -> dict[str, dict]:
             dia = date.fromisoformat(str(valor["dia"]))
         except ValueError:
             continue
-        if na_edicao(topico, dia):
+        if dia < antes_de and na_edicao(topico, dia):
             saida[chave_registro] = {"dia": dia, "veredito": valor.get("veredito")}
     return saida

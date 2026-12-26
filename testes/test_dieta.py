@@ -168,3 +168,19 @@ def test_o_caderno_leva_ontem_hoje_amanha_e_os_ciclos(monkeypatch):
     assert d["hoje"] == "2026-11-05" and d["meta"] == 2800
     assert {"2026-11-05", "2026-11-06", "2026-11-07"} <= set(d["dias"])
     assert [c["inicio"] for c in d["ciclos"]] == ["2026-11-04", "2026-11-07"]
+
+
+@pytest.mark.parametrize("compra,gramas,curta", [
+    ("1 kg de batata-doce a granel", 1000, "1 kg"),
+    ("1 penca de banana prata com 5 unidades (~350 g)", 350, "1 penca com 5 (~350 g)"),
+    ("4 pães franceses (~50 g cada)", 200, "4 un. (~50 g cada)"),
+    ("1 pacote de arroz cru de 1 kg (necessários cerca de 230 g crus)", 230, "1 pacote (1 kg)"),
+    ("1 bandeja com pelo menos 430 g de frango cru (rende cerca de 300 g preparado)", 300, "1 bandeja (430 g)"),
+    ("1 cebola pequena — use 1/4 (~30 g)", 30, "1 un."),
+    ("4 pães franceses pequenos/médios (aprox. 230 g no total)", 230, "4 un. (230 g)"),
+    ("2 caixas de leite integral de 1 litro", 2000, "2 caixas (1 litro)"),
+    ("", 80, "80 g"),
+    ("", 1250, "1,3 kg"),
+])
+def test_quantia_curta_da_lista(compra, gramas, curta):
+    assert dieta.quantia(compra, gramas) == curta

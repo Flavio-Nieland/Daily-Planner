@@ -17,13 +17,12 @@ DIAS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
 # A ordem importa só para a leitura: tudo roda no DOMContentLoaded.
 SCRIPTS = ("estado.js", "paginar.js", "interacoes.js", "cadernos.js", "caderno-peso.js",
            "caderno-dieta.js", "caderno-compras.js", "caderno-album.js",
-           "caderno-resumo.js")
+           "caderno-simples.js", "caderno-resumo.js")
 
 
-def montar(data, topicos: list[dict], folhas: list[dict] | None = None,
-           estado: dict | None = None) -> str:
-    """topicos: [{'id','nome','chapeu','blocos':[html]}] ou, nos cadernos, com 'caderno' e
-    'dados'. folhas: medidas pelo build. estado: as fatias que as páginas leem (ver
+def montar(data, topicos: list[dict], estado: dict | None = None) -> str:
+    """topicos: [{'id','nome','blocos':[html][,'abre']}] ou, nos cadernos, com 'caderno' e
+    'dados'. estado: as fatias que as páginas leem (ver
     `estado.publico`) — nunca o estado inteiro, que tem as notas dele."""
     env = Environment(
         loader=FileSystemLoader(RAIZ / "templates"),
@@ -38,7 +37,6 @@ def montar(data, topicos: list[dict], folhas: list[dict] | None = None,
         "iso": data.isoformat(),
         "estado": estado or {},
         "topicos": topicos,
-        "folhas": folhas or [],
     }
     return env.get_template("edicao.html.j2").render(
         jornal=JORNAL,

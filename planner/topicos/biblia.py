@@ -6,7 +6,9 @@ a API usada antes tirou a tradução do ar e derrubou a folha.
 """
 
 import hashlib
+import html
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -33,7 +35,7 @@ def _numero_do_dia(dia: date) -> int:
     return int(digest, 16) % TOTAL_SALMOS + 1
 
 
-def blocos(dia: date) -> list[str]:
+def blocos(dia: date) -> dict:
     numero = _numero_do_dia(dia)
     versos = json.loads(SALMOS.read_text(encoding="utf-8"))[str(numero)]
     texto = "\n".join(f"{n}. {v}" for n, v in enumerate(versos, 1))
@@ -41,12 +43,12 @@ def blocos(dia: date) -> list[str]:
     bruto = llm.gerar_json(PROMPT.format(numero=numero, texto=texto[:4000]))
     reflexao = llm.texto(llm.campo(bruto, "reflexao", "reflexão", "reflection"))
     versiculo = llm.texto(llm.campo(bruto, "versiculo", "versículo", "verse", padrao=""))
+    versiculo = re.sub(r"^\d+[.:]\s*", "", versiculo)
 
     corpo = "".join(f'<p class="verso">{v}</p>' for v in versos)
 
-    partes = [f'<div class="bloco"><h4>Salmo {numero}</h4>{corpo}'
-              f'<p class="miudo">Bíblia Livre · CC BY 3.0 BR</p></div>',
-              f'<div class="bloco"><h4>A reflexão de hoje</h4><p>{reflexao}</p></div>']
+    partes = [f'<div class="bloco">{corpo}<p class="miudo">Bíblia Livre · CC BY 3.0 BR</p></div>',
+              f'<div class="bloco"><h4>Reflexão</h4><p>{html.escape(reflexao, quote=False)}</p></div>']
     if versiculo:
-        partes.insert(1, f'<div class="bloco"><p class="citacao">{versiculo}</p></div>')
-    return partes
+        partes.insert(1, f'<div class="bloco"><p class="citacao">{html.escape(versiculo, quote=False)}</p></div>')
+    return {"blocos": partes, "abre": {"titulo": f"Salmo {numero}", "capa": f"Salmo {numero}"}}

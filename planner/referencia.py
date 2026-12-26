@@ -8,12 +8,12 @@ de verificar** — descartadas a busca de verificação e a lista curada.
 Vale para todo bloco de indicação: o "ouça" da Música, o material de Jogo e de Fazenda.
 """
 
+import html
+
 MARCA = '<span class="naoconferida">não conferida</span>'
 
 
 def bloco(titulo: str, texto: str, detalhe: str = "") -> str:
-    extra = f'<p class="miudo">{detalhe}</p>' if detalhe else ""
+    extra = f'<p class="miudo">{html.escape(detalhe, quote=False)}</p>' if detalhe else ""
     return (f'<div class="bloco indicacao"><h4>{titulo} {MARCA}</h4>'
-            f'<p>{texto}</p>{extra}'
-            f'<p class="miudo">Indicação do modelo, sem verificação — pode não existir '
-            f'ou estar trocada.</p></div>')
+            f'<p>{html.escape(texto, quote=False)}</p>{extra}</div>')

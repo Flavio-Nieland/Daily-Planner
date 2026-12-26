@@ -75,27 +75,12 @@ def consolidar() -> dict:
     return juntos
 
 
-def serie(estado: dict, secao: str) -> list[tuple[str, float]]:
-    """Uma seção com data na chave, em ordem cronológica."""
-    registros = estado.get(secao) or {}
-    saida = []
-    for data, valor in registros.items():
-        # desde 2026-11-03 o peso grava {kg, em} para a curva saber a hora do registro
-        if isinstance(valor, dict):
-            valor = valor.get("kg")
-        try:
-            saida.append((data, float(valor)))
-        except (TypeError, ValueError):
-            continue
-    return sorted(saida, key=lambda x: x[0])
-
-
 def publico(estado: dict, dia, dias: int = 21) -> dict:
     """O pedaço do estado que vai embutido no HTML público da edição.
 
-    Só o que as páginas leem: o peso inteiro (a curva), as marcações de `feito` recentes
-    (o "o que falta hoje" e os "como foi?") e a meta do peso. As notas dos livros e os
-    vereditos ficam de fora — o site é público.
+    Só o que as páginas leem: o peso e o Elo inteiros (as curvas), as marcações de `feito`
+    recentes e os vereditos do próprio dia (o botão nasce apertado) e a meta do peso. As
+    notas dos livros ficam de fora — o site é público.
     """
     from datetime import timedelta
 
@@ -106,4 +91,7 @@ def publico(estado: dict, dia, dias: int = 21) -> dict:
         if datas and datas[0] >= desde:
             feito[chave] = valor
     medida = {k: v for k, v in (estado.get("medida") or {}).items() if k.startswith("meta:")}
-    return {"peso": dict(estado.get("peso") or {}), "feito": feito, "medida": medida}
+    dominio = {k: v for k, v in (estado.get("dominio") or {}).items()
+               if isinstance(v, dict) and v.get("dia") == dia.isoformat()}
+    return {"peso": dict(estado.get("peso") or {}), "feito": feito, "medida": medida,
+            "elo": dict(estado.get("elo") or {}), "dominio": dominio}

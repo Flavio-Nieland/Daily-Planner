@@ -75,8 +75,15 @@ def _alerta_treino(horas: list[dict]) -> str | None:
     return None
 
 
-def blocos() -> list[str]:
-    """Os blocos da folha do Tempo, em HTML. Cada bloco é indivisível."""
+def _frase(periodos: list[dict]) -> str:
+    """O céu de manhã e à tarde, numa frase."""
+    manha, tarde = [p["cond"].lower() for p in periodos[:2]]
+    frase = f"{manha} de manhã e à tarde" if manha == tarde else f"{manha} de manhã, {tarde} à tarde"
+    return frase[0].upper() + frase[1:]
+
+
+def caderno() -> dict:
+    """A folha do Tempo: três períodos hora a hora, a melhor janela e o alerta do treino."""
     resp = requests.get(
         "https://api.open-meteo.com/v1/forecast",
         params={
@@ -89,35 +96,31 @@ def blocos() -> list[str]:
     resp.raise_for_status()
     horas = _horas(resp.json())
 
-    saida = []
+    periodos = []
     for nome, ini, fim in PERIODOS:
         faixa = [x for x in horas if ini <= x["hora"] < fim]
         if not faixa:
             continue
         r = _resumo(faixa)
-        linhas = "".join(
-            f'<tr><td>{x["hora"]:02d}h</td><td>{round(x["temp"])}°</td>'
-            f'<td>{x["chuva"]}%</td><td>{x["cond"]}</td></tr>'
-            for x in faixa
-        )
-        saida.append(
-            f'<div class="bloco"><h4>{nome}</h4>'
-            f'<p class="destaque">{r["temp_min"]}° a {r["temp_max"]}° · {r["cond"]}</p>'
-            f'<p class="miudo">chuva até {r["chuva"]}% · vento até {r["vento"]} km/h</p>'
-            f'<table class="horas">{linhas}</table></div>'
-        )
+        periodos.append({
+            "nome": nome, **r,
+            "horas": [[f'{x["hora"]:02d}h', f'{round(x["temp"])}°', f'{x["chuva"]}%', x["cond"]]
+                      for x in faixa],
+        })
 
+    graus = f'{min(p["temp_min"] for p in periodos)}° a {max(p["temp_max"] for p in periodos)}°'
+    frase = _frase(periodos)
+    abre = {"titulo": graus,
+            "meta": f'{frase} · chuva até {max(p["chuva"] for p in periodos)}%',
+            "capa": f"{frase}, {graus}"}
     janela = _melhor_janela(horas)
     if janela:
-        saida.append(
-            f'<div class="bloco"><h4>Melhor janela ao ar livre</h4>'
-            f'<p class="destaque">{janela["inicio"]}h às {janela["fim"]}h</p>'
-            f'<p>{janela["temp"]}° · {janela["cond"]} · chuva {janela["chuva"]}% · '
-            f'vento {janela["vento"]} km/h</p></div>'
-        )
-
+        abre["lado"] = [f'{janela["inicio"]}h às {janela["fim"]}h', "melhor hora ao ar livre"]
     alerta = _alerta_treino(horas)
     if alerta:
-        saida.append(f'<div class="bloco alerta"><h4>Atenção no horário do treino</h4><p>{alerta}</p></div>')
+        abre["alerta"] = alerta
 
-    return saida
+    dados = [{"nome": p["nome"],
+              "faixa": f'{p["temp_min"]}° a {p["temp_max"]}° · {p["cond"]}',
+              "horas": p["horas"]} for p in periodos]
+    return {"caderno": "tempo", "dados": dados, "abre": abre}
