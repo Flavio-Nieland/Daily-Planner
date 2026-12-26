@@ -634,5 +634,17 @@
     "album": "Per un amico",
     "artista": "Premiata Forneria Marconi (PFM)",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-26",
+    "album": "Cymande",
+    "artista": "Cymande",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-26",
+    "album": "Moving Waves",
+    "artista": "Focus",
+    "origem": "estilo"
   }
 ]
