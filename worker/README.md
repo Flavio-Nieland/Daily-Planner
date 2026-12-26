@@ -51,5 +51,7 @@ ele vencer, gere outro e rode `wrangler secret put GITHUB_TOKEN`.
 | `GET /estado` | devolve o estado inteiro (usado pelo build) |
 | `POST /estado` | `{"secao":"peso","chave":"2026-08-19","valor":78.4}` |
 
-As duas exigem `Authorization: Bearer <token>`. Registrar duas vezes na mesma chave deixa
+| `GET /zap` | `{"numero": …}` do secret `ZAP` (`wrangler secret put ZAP`); sem ele, 404 |
+
+Todas exigem `Authorization: Bearer <token>`. Registrar duas vezes na mesma chave deixa
 o último valor.

@@ -43,8 +43,13 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
 
     const url = new URL(req.url);
-    if (url.pathname !== "/estado") return json({ erro: "rota desconhecida" }, 404, origem);
+    if (url.pathname !== "/estado" && url.pathname !== "/zap") return json({ erro: "rota desconhecida" }, 404, origem);
     if (!autorizado(req, env)) return json({ erro: "token inválido" }, 401, origem);
+
+    // o número do WhatsApp dele: a página é pública, então ele só sai daqui com o token
+    if (url.pathname === "/zap") {
+      return env.ZAP ? json({ numero: env.ZAP }, 200, origem) : json({ erro: "sem número" }, 404, origem);
+    }
 
     const guardado = (await env.ESTADO.get(CHAVE, { type: "json" })) || {};
 
