@@ -5,6 +5,7 @@ Grava docs/index.html e o acervo docs/AAAA/MM/DD/index.html.
 """
 
 import argparse
+import html
 import os
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -20,33 +21,23 @@ from planner.topicos import (album, alongamento, biblia, comida, corrida, dieta,
 BRT = timezone(timedelta(hours=-3))
 DOCS = Path(__file__).resolve().parent / "docs"
 
-# Chapéu (kicker) de cada folha. Tópico sem gerador ainda não entra na edição.
-CHAPEUS = {"resumo": "Edição de hoje", "tempo": "Previsão para São José",
-           "peso": "Sua curva", "corrida": "Rumo aos 10 km",
-           "xadrez": "Subindo de Elo", "comida": "Repertório de 30 pratos",
-           "album": "Dois discos por dia", "dieta": "2.800 kcal do dia",
-           "compras": "Uma compra a cada três dias",
-           "biblia": "Salmo do dia", "alongamento": "Amplitude e lombar",
-           "pilates": "Aula da semana",
-           "treino": "Carga que sobe", "musica": "Entendendo harmonia",
-           "programacao": "Fundamentos que não expiram",
-           "livros": "Ritmo e retenção", "ingles": "Falar e entender", "jogo": "O roguelite e a engine",
-           "fazenda": "Do zero no campo"}
+# Estes desenham a folha no navegador: sem HTML pronto para repetir do acervo quando falham.
+SEM_ONTEM = {"tempo", "treino", "alongamento"}
 
 # O Resumo fica de fora: ele fala das outras folhas, então é montado depois delas.
 GERADORES = {
-    "tempo": lambda dia, est: tempo.blocos(),
+    "tempo": lambda dia, est: tempo.caderno(),
     "peso": lambda dia, est: peso.caderno(dia),
     "corrida": lambda dia, est: corrida.blocos(dia, est),
-    "xadrez": lambda dia, est: xadrez.blocos(dia, est, estado.serie(est, "elo")),
+    "xadrez": lambda dia, est: xadrez.blocos(dia, est),
     "comida": lambda dia, est: comida.blocos(dia, est),
     "album": lambda dia, est: album.caderno(dia, est),
     "dieta": lambda dia, est: dieta.caderno(dia),
     "compras": lambda dia, est: dieta.caderno_compras(dia),
     "biblia": lambda dia, est: biblia.blocos(dia),
-    "alongamento": lambda dia, est: alongamento.blocos(dia, est),
-    "pilates": lambda dia, est: pilates.blocos(dia, est),
-    "treino": lambda dia, est: treino.blocos(dia, est),
+    "alongamento": lambda dia, est: alongamento.caderno(dia),
+    "pilates": lambda dia, est: pilates.blocos(),
+    "treino": lambda dia, est: treino.caderno(dia),
     "musica": lambda dia, est: musica.blocos(dia, est),
     "programacao": lambda dia, est: programacao.blocos(dia, est),
     "livros": lambda dia, est: livros.blocos(dia, est),
@@ -57,13 +48,26 @@ GERADORES = {
 
 
 def _folha(tid: str, conteudo, falhou: bool = False) -> dict:
-    """Gerador devolve blocos (lista de HTML) ou um caderno ({"caderno", "dados"[, "blocos"]})."""
-    folha = {"id": tid, "nome": NOMES[tid], "chapeu": CHAPEUS.get(tid, NOMES[tid]),
-             "blocos": conteudo, "falhou": falhou}
-    if isinstance(conteudo, dict):
-        folha.update(blocos=conteudo.get("blocos", []), caderno=conteudo["caderno"],
-                     dados=conteudo["dados"])
+    """Gerador devolve um tópico de blocos ({"blocos", "abre"}) ou um caderno
+    ({"caderno", "dados"[, "abre"]}); a folha que falhou é só a lista de blocos do aviso."""
+    if not isinstance(conteudo, dict):
+        conteudo = {"blocos": conteudo}
+    folha = {"id": tid, "nome": NOMES[tid], "blocos": [], **conteudo, "falhou": falhou}
+    if "abre" in folha:
+        folha["abre"] = _escapar(folha["abre"])
     return folha
+
+
+def _escapar(abre: dict) -> dict:
+    """A cabeça do tópico entra no HTML sem passar pelo `esc` do navegador: escapa-se aqui,
+    uma vez. `avancar.chave` e `valor` são dados que vão para o Worker, ficam crus."""
+    saida = {k: html.escape(v) if isinstance(v, str) else v for k, v in abre.items()}
+    if "lado" in saida:
+        saida["lado"] = [html.escape(x) for x in saida["lado"]]
+    if "avancar" in saida:
+        saida["avancar"] = {k: html.escape(v) if k in ("rotulo", "feito") else v
+                            for k, v in saida["avancar"].items()}
+    return saida
 
 
 def montar_topicos(dia: date, est: dict | None = None) -> tuple[list[dict], list[dict]]:
@@ -81,10 +85,9 @@ def montar_topicos(dia: date, est: dict | None = None) -> tuple[list[dict], list
         except Exception as erro:        # noqa: BLE001 — qualquer fonte pode falhar
             print(f"  falhou: {tid} — {erro.__class__.__name__}: {erro}", file=sys.stderr)
             falhas.append({"topico": tid, "erro": f"{erro.__class__.__name__}: {erro}"})
-            folhas.append(_folha(tid, falha.blocos(NOMES[tid], erro,
-                                                  acervo.blocos_de_ontem(dia, tid)), falhou=True))
-    na_edicao = ["resumo"] + [f["id"] for f in folhas]
-    return [_folha("resumo", resumo.caderno(dia, na_edicao))] + folhas, falhas
+            anteriores = None if tid in SEM_ONTEM else acervo.blocos_de_ontem(dia, tid)
+            folhas.append(_folha(tid, falha.blocos(NOMES[tid], erro, anteriores), falhou=True))
+    return [_folha("resumo", resumo.caderno(dia))] + folhas, falhas
 
 
 def publicar(dia: date, html: str) -> list[Path]:
@@ -110,13 +113,11 @@ def main() -> int:
           f"({sum(len(t['blocos']) for t in topicos)} blocos)")
 
     publico = estado.publico(est, dia)
-    html = render.montar(dia, topicos, estado=publico)
-    folhas = [] if args.sem_medir else medir(html)
-    if folhas:
-        print(f"paginação medida: {len(folhas)} folhas de blocos")
-        html = render.montar(dia, topicos, folhas, estado=publico)
+    pagina = render.montar(dia, topicos, estado=publico)
+    if not args.sem_medir:
+        print(f"paginação medida: {len(medir(pagina))} folhas de blocos")
 
-    for destino in publicar(dia, html):
+    for destino in publicar(dia, pagina):
         print(f"publicado: {destino.relative_to(Path.cwd()) if destino.is_relative_to(Path.cwd()) else destino}")
     acervo.gravar(dia, topicos, falhas)
     _planilha_albuns(est)

@@ -7,6 +7,7 @@ como assunto dentro do currículo, não como trilha própria; projetos de mão f
 Mesma pendência de curadoria do Jogo, mesma decisão: indicação vai marcada como não conferida.
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao, referencia
@@ -74,17 +75,13 @@ def _conteudo(trilha: str, numero: int, item: dict) -> dict:
     return conteudo.obter(f"fazenda-{trilha}", numero, gerar)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
-    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM)
-    numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha, INICIAIS[trilha], TOTAIS[trilha])
+def blocos(dia: date, estado: dict) -> dict:
+    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM, dia)
+    numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha, INICIAIS[trilha], TOTAIS[trilha], dia)
     item = esqueleto.item(_esqueleto(trilha), numero)
-    texto = _conteudo(trilha, numero, item)
-
-    seguinte = "curadoria" if trilha == "base" else "base"
-    partes = [f'<div class="bloco"><h4>{"Currículo" if trilha == "base" else "Material"} · '
-              f'{numero} de {TOTAIS[trilha]}</h4>'
-              f'<p class="destaque-texto">{item["titulo"]}</p>'
-              f'<p class="miudo">trilha {trilha} · amanhã é a vez de {seguinte}</p></div>']
+    bruto = _conteudo(trilha, numero, item)
+    texto = {k: html.escape(v, quote=False) for k, v in bruto.items()}
+    partes = []
 
     if trilha == "base":
         partes.append(f'<div class="bloco"><h4>O assunto</h4><p>{texto["explicacao"]}</p></div>')
@@ -93,15 +90,13 @@ def blocos(dia: date, estado: dict) -> list[str]:
             partes.append(f'<div class="bloco"><h4>O engano de quem é de cidade</h4>'
                           f'<p>{texto["engano"]}</p></div>')
     else:
-        partes.append(referencia.bloco("Para estudar", texto["material"], texto["porque"]))
+        partes.append(referencia.bloco("Para estudar", bruto["material"], bruto["porque"]))
         if texto["comece_por"]:
             partes.append(f'<div class="bloco"><h4>Comece por</h4><p>{texto["comece_por"]}</p></div>')
 
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        partes.append('<div class="bloco"><p class="feito">✓ feito hoje</p></div>')
-    else:
-        partes.append('<div class="bloco"><p class="campo">'
-                      f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-                      f'data-dia="{dia.isoformat()}" id="fazenda-marca">estudei hoje</button></p>'
-                      f'<p class="miudo" id="fazenda-aviso">Marcar passa a vez para a trilha {seguinte}.</p></div>')
-    return partes
+    return {"blocos": partes, "abre": {
+        "titulo": item["titulo"],
+        "meta": f'{"Currículo" if trilha == "base" else "Material"} · {numero} de {TOTAIS[trilha]}',
+        "capa": item["titulo"],
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
+    }}

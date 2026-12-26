@@ -38,46 +38,50 @@ def _feito(topico, *dias):
     return {progressao.SECAO: {progressao.chave(topico, d): True for d in dias}}
 
 
+def _saida(modulo, dia, estado):
+    f = modulo.blocos(dia, estado)
+    return " ".join([f["abre"]["titulo"], f["abre"].get("meta", "")] + f["blocos"])
+
+
 def test_jogo_rotaciona_as_tres_trilhas():
-    assert "trilha dica" in "".join(jogo.blocos(DOMINGO, {}))
-    assert "trilha fatia" in "".join(jogo.blocos(DOMINGO2, _feito("jogo", DOMINGO)))
-    assert "trilha godot" in "".join(jogo.blocos(DOMINGO3, _feito("jogo", DOMINGO, DOMINGO2)))
+    assert "Dica do dia" in _saida(jogo, DOMINGO, {})
+    assert "A próxima entrega" in _saida(jogo, DOMINGO2, _feito("jogo", DOMINGO))
+    assert "Godot por dentro" in _saida(jogo, DOMINGO3, _feito("jogo", DOMINGO, DOMINGO2))
 
 
 def test_a_fatia_do_projeto_fala_do_roguelite():
     assert "roguelite" in jogo.JOGO
-    assert "Mercenários" not in "".join(jogo.blocos(DOMINGO2, _feito("jogo", DOMINGO)))
+    assert "Mercenários" not in _saida(jogo, DOMINGO2, _feito("jogo", DOMINGO))
 
 
 def test_godot_tecnico_aplica_ao_jogo_dele():
-    saida = "".join(jogo.blocos(DOMINGO3, _feito("jogo", DOMINGO, DOMINGO2)))
+    saida = _saida(jogo, DOMINGO3, _feito("jogo", DOMINGO, DOMINGO2))
     assert "No seu jogo" in saida
 
 
 def test_o_material_do_jogo_vai_como_nao_conferido():
-    saida = "".join(jogo.blocos(DOMINGO, {}))
+    saida = _saida(jogo, DOMINGO, {})
     assert "vídeo do canal X" in saida
     assert "não conferida" in saida
 
 
 def test_fazenda_alterna_base_e_curadoria():
-    assert "trilha base" in "".join(fazenda.blocos(SABADO, {}))
-    assert "trilha curadoria" in "".join(fazenda.blocos(DOMINGO, _feito("fazenda", SABADO)))
+    assert "Currículo ·" in _saida(fazenda, SABADO, {})
+    assert "Material ·" in _saida(fazenda, DOMINGO, _feito("fazenda", SABADO))
 
 
 def test_a_curadoria_da_fazenda_vai_como_nao_conferida():
-    saida = "".join(fazenda.blocos(DOMINGO, _feito("fazenda", SABADO)))
+    saida = _saida(fazenda, DOMINGO, _feito("fazenda", SABADO))
     assert "não conferida" in saida
-    assert "sem verificação" in saida
 
 
 def test_os_ponteiros_das_trilhas_do_jogo_andam_separados():
     estado = _feito("jogo", DOMINGO, DOMINGO2)
-    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "dica", 1, 60) == 2
-    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "fatia", 1, 12) == 2
-    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "godot", 1, 30) == 1
+    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "dica", 1, 60, date(2026, 10, 1)) == 2
+    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "fatia", 1, 12, date(2026, 10, 1)) == 2
+    assert progressao.posicao_trilha(estado, "jogo", jogo.ORDEM, "godot", 1, 30, date(2026, 10, 1)) == 1
 
 
-def test_marcar_aparece_e_vira_feito():
-    assert 'class="marcar"' in "".join(jogo.blocos(DOMINGO, {}))
-    assert "feito hoje" in "".join(jogo.blocos(DOMINGO, _feito("jogo", DOMINGO)))
+def test_marcar_hoje_nao_troca_a_folha_de_hoje():
+    for modulo, topico, dia in ((jogo, "jogo", DOMINGO), (fazenda, "fazenda", SABADO)):
+        assert modulo.blocos(dia, _feito(topico, dia)) == modulo.blocos(dia, {})

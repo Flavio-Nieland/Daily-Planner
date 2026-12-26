@@ -1,18 +1,13 @@
-/* Caderno do Peso: a curva interativa e o registro.
+/* Caderno do Peso: o peso atual, o registro e a curva, numa página só.
 
-   Pedido dele (2026-11-03): passar o mouse num ponto mostra quanto e quando foi gravado.
    A série sai de ESTADO.peso — a do build mais a viva do Worker —, então o peso gravado
-   agora entra na curva agora. Registro novo guarda {kg, em}: a hora só existe daqui em
-   diante; os antigos são só número e a dica diz "hora não registrada". */
+   agora entra na curva agora. */
 
-const PESO = { faixa: 'tudo', msg: '' };
+const PESO = { msg: '' };
 
 function seriePeso() {
   return Object.entries(ESTADO.peso || {})
-    .map(([data, v]) => {
-      const kg = v && typeof v === 'object' ? +v.kg : +v;
-      return { data, kg, em: v && typeof v === 'object' ? v.em || null : null };
-    })
+    .map(([data, v]) => ({ data, kg: v && typeof v === 'object' ? +v.kg : +v }))
     .filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.data) && isFinite(p.kg) && p.kg > 0)
     .sort((a, b) => (a.data < b.data ? -1 : 1));
 }
@@ -22,38 +17,26 @@ function metaPeso(dados) {
   return isFinite(v) && v > 0 ? v : dados.meta;
 }
 
-function diasSemPesar(hoje) {
-  const s = seriePeso(), u = s[s.length - 1];
-  return u ? Math.round((dt(hoje) - dt(u.data)) / 864e5) : null;
-}
+const quilos = v => nf(v).replace(',0', '');
 
-function pgCurva(dados) {
-  const sem = diasSemPesar(dados.hoje);
-  return '<div class="linha-ctl"><div class="seg" role="group">'
-    + [['30', '30 dias'], ['90', '90 dias'], ['tudo', 'tudo']].map(([v, r]) =>
-      '<button data-faixa="' + v + '" aria-pressed="' + (PESO.faixa === v) + '">' + r + '</button>').join('')
-    + '</div>' + (sem !== null && sem > 3 ? '<span class="miudo">último registro há ' + sem
-      + ' dias — <button class="link" data-pag="1">registrar agora</button></span>' : '') + '</div>'
-    + '<div class="grafico" id="grafico"></div>'
-    + '<div class="legenda"><span><i></i>peso registrado</span><span><i class="mm"></i>média dos últimos 7 dias</span>'
-    + '<span><i class="alvo"></i>alvo de ' + nf(metaPeso(dados)) + ' kg</span></div>'
-    + '<div class="stats" id="stats"></div>';
+function pgPeso(dados) {
+  const s = seriePeso(), u = s[s.length - 1];
+  return '<div class="pz-topo"><p class="pz-n">' + (u ? quilos(u.kg) + ' kg' : '—') + '</p><div class="pz-reg">'
+    + '<button type="button" data-delta="-0.1" aria-label="menos 100 gramas">−</button>'
+    + '<input id="peso-valor" inputmode="decimal" value="' + (u ? nf(u.kg) : '') + '" placeholder="70,0" aria-label="peso de hoje em quilos" data-dia="' + dados.hoje + '">'
+    + '<button type="button" data-delta="0.1" aria-label="mais 100 gramas">+</button>'
+    + '<button type="button" id="peso-gravar" class="cheio">Gravar</button><span id="peso-aviso" role="status">' + PESO.msg + '</span></div></div>'
+    + '<div class="grafico" id="grafico"></div>';
 }
 
 function montarGrafico(dados) {
-  const caixa = document.getElementById('grafico'), st = document.getElementById('stats');
+  const caixa = document.getElementById('grafico');
   if (!caixa) return;
-  const serie = seriePeso(), meta = metaPeso(dados);
-  const pts = PESO.faixa === 'tudo' ? serie : serie.filter(p => p.data >= mais(dados.hoje, -+PESO.faixa));
-  if (!pts.length) {
-    const ult = serie[serie.length - 1];
-    caixa.innerHTML = '<p class="vazio" style="padding:60px 0;text-align:center">'
-      + (ult ? 'Nenhum registro nos últimos ' + PESO.faixa + ' dias — o último foi em ' + ddmm(ult.data) + '.'
-        : 'Sem medidas ainda. O primeiro registro começa a curva.') + '</p>';
-    st.innerHTML = '';
-    return;
-  }
-  const W = 860, H = 300, ml = 46, mr = 16, mt = 16, mb = 30;
+  const pts = seriePeso(), meta = metaPeso(dados);
+  if (!pts.length) { caixa.innerHTML = '<p class="vazio">Sem medidas ainda.</p>'; return; }
+  // o desenho usa o tamanho que sobrou na folha, para o gráfico ocupar o resto
+  const cel = CELULAR.matches, W = cel ? 360 : Math.max(500, caixa.clientWidth), H = cel ? 260 : Math.max(110, caixa.clientHeight);
+  const ml = 46, mr = 16, mt = 16, mb = 30;
   const vals = pts.map(p => p.kg);
   let lo = Math.min(...vals, meta), hi = Math.max(...vals, meta);
   lo = Math.floor((lo - 0.4) * 2) / 2; hi = Math.ceil((hi + 0.4) * 2) / 2;
@@ -61,124 +44,57 @@ function montarGrafico(dados) {
   const X = i => pts.length < 2 ? (ml + W - mr) / 2 : ml + 8 + i / (pts.length - 1) * (W - ml - mr - 16);
   const Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
   const xy = pts.map((p, i) => [X(i), Y(p.kg)]);
-  // média móvel por tempo: tudo o que caiu nos 7 dias até o ponto
-  const mm = pts.map(p => {
-    const lim = mais(p.data, -6), w = serie.filter(q => q.data >= lim && q.data <= p.data);
-    return w.reduce((n, q) => n + q.kg, 0) / w.length;
-  });
   let g = '';
   for (let v = lo; v <= hi + 1e-9; v += 0.5) {
     const y = Y(v), inteiro = Math.abs(v - Math.round(v)) < 1e-9;
     g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y + '" y2="' + y + '" stroke="' + (inteiro ? '#c6bb9d' : '#e4dcc6') + '"/>';
     if (inteiro) g += '<text class="eixo" x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v + ' kg</text>';
   }
-  const passo = Math.max(1, Math.ceil(pts.length / 8));
+  const passo = Math.max(1, Math.ceil(pts.length / (cel ? 4 : 8)));
   pts.forEach((p, i) => {
     if (i % passo === 0) g += '<text class="eixo" x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + ddmm(p.data) + '</text>';
   });
-  g += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(meta) + '" y2="' + Y(meta) + '" stroke="#8a2417" stroke-width="1" stroke-dasharray="1 4"/>'
-    + '<text class="eixo" x="' + (W - mr) + '" y="' + (Y(meta) - 5) + '" text-anchor="end" fill="#8a2417">alvo ' + nf(meta) + ' kg</text>';
-  // mais de 7 dias sem pesar não é "peso estável": o trecho vira pontilhado (curto, já sem escala de tempo) e a média recomeça
-  const trechos = [[0]];
+  g += '<line class="alvo" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(meta) + '" y2="' + Y(meta) + '" stroke="#8a2417" stroke-width="1" stroke-dasharray="1 4"/>'
+    + '<text class="eixo" x="' + (W - mr) + '" y="' + (Y(meta) - 5) + '" text-anchor="end" fill="#8a2417">alvo ' + quilos(meta) + ' kg</text>';
+  // mais de 7 dias sem pesar não é "peso estável": o trecho vira pontilhado
   for (let i = 1; i < pts.length; i++) {
-    const dias = Math.round((dt(pts[i].data) - dt(pts[i - 1].data)) / 864e5);
-    if (dias > 7) {
-      g += '<line x1="' + xy[i - 1][0] + '" y1="' + xy[i - 1][1] + '" x2="' + xy[i][0] + '" y2="' + xy[i][1]
-        + '" stroke="#141209" stroke-dasharray="1 5" opacity=".6"/>';
-      trechos.push([i]);
-    } else trechos[trechos.length - 1].push(i);
+    const buraco = Math.round((dt(pts[i].data) - dt(pts[i - 1].data)) / 864e5) > 7;
+    g += '<line x1="' + xy[i - 1][0] + '" y1="' + xy[i - 1][1] + '" x2="' + xy[i][0] + '" y2="' + xy[i][1]
+      + '" stroke="#141209" ' + (buraco ? 'stroke-dasharray="1 5" opacity=".6"' : 'stroke-width="1.8"') + '/>';
   }
-  trechos.forEach(t => {
-    if (t.length < 2) return;
-    g += '<polyline points="' + t.map(i => xy[i][0].toFixed(1) + ',' + Y(mm[i]).toFixed(1)).join(' ')
-      + '" fill="none" stroke="#8a2417" stroke-width="1.6" stroke-dasharray="5 4"/>'
-      + '<polyline points="' + t.map(i => xy[i][0].toFixed(1) + ',' + xy[i][1].toFixed(1)).join(' ')
-      + '" fill="none" stroke="#141209" stroke-width="1.8"/>';
-  });
   g += xy.map(([x, y], i) => '<circle cx="' + x + '" cy="' + y + '" r="' + (i === xy.length - 1 ? 4.5 : 3.4)
     + '" fill="' + (i === xy.length - 1 ? '#141209' : '#fcf9f1') + '" stroke="#141209" stroke-width="1.6"/>').join('');
-  g += '<line class="mira" x1="0" x2="0" y1="' + mt + '" y2="' + (H - mb) + '" stroke="#141209" stroke-width=".8" stroke-dasharray="2 3" visibility="hidden"/>'
-    + '<circle class="foco" r="7" fill="none" stroke="#8a2417" stroke-width="2" visibility="hidden"/>'
+  g += '<circle class="foco" r="7" fill="none" stroke="#8a2417" stroke-width="2" visibility="hidden"/>'
     + '<rect class="sensor" x="' + ml + '" y="0" width="' + (W - ml - mr) + '" height="' + H + '" fill="transparent"/>';
   caixa.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="curva do peso, ' + pts.length
-    + ' registros">' + g + '</svg><div class="dica" id="dica"></div>';
+    + (pts.length === 1 ? ' registro' : ' registros') + '">' + g + '</svg><div class="dica" id="dica"></div>';
 
-  const svg = caixa.querySelector('svg'), dica = caixa.querySelector('.dica');
-  const mira = svg.querySelector('.mira'), foco = svg.querySelector('.foco');
-  function mostrar(i) {
-    const p = pts[i], [x, y] = xy[i], escala = svg.getBoundingClientRect().width / W;
-    mira.setAttribute('x1', x); mira.setAttribute('x2', x); mira.setAttribute('visibility', 'visible');
-    foco.setAttribute('cx', x); foco.setAttribute('cy', y); foco.setAttribute('visibility', 'visible');
-    const ant = serie[serie.findIndex(q => q.data === p.data) - 1];
-    const gap = ant ? Math.round((dt(p.data) - dt(ant.data)) / 864e5) : 0;
-    const delta = ant ? (p.kg - ant.kg >= 0 ? '+' : '−') + nf(Math.abs(p.kg - ant.kg)) + ' kg desde ' + ddmm(ant.data)
-      + ' (' + gap + (gap === 1 ? ' dia' : ' dias') + ')' : 'primeiro registro';
-    const quando = p.em ? 'gravado às ' + new Date(p.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : 'hora não registrada';
-    dica.innerHTML = '<b>' + nf(p.kg) + ' kg</b><span>' + SEMANA[dt(p.data).getDay()] + ', ' + ddmm(p.data) + '/' + p.data.slice(0, 4)
-      + ' · ' + quando + '</span><span>' + delta + '</span>';
+  const svg = caixa.querySelector('svg'), dica = caixa.querySelector('.dica'), foco = svg.querySelector('.foco');
+  function mostrar(clientX) {
+    const r = svg.getBoundingClientRect(), x = (clientX - r.left) / r.width * W;
+    let i = 0;
+    xy.forEach(([px], n) => { if (Math.abs(px - x) < Math.abs(xy[i][0] - x)) i = n; });
+    const p = pts[i], escala = svg.clientWidth / W;
+    foco.setAttribute('cx', xy[i][0]); foco.setAttribute('cy', xy[i][1]); foco.setAttribute('visibility', 'visible');
+    dica.innerHTML = '<b>' + nf(p.kg) + ' kg</b><span>' + SEMANA[dt(p.data).getDay()] + ', ' + ddmm(p.data) + '/' + p.data.slice(0, 4) + '</span>';
     dica.style.display = 'block';
-    dica.style.left = Math.min(Math.max(x * escala, 120), svg.getBoundingClientRect().width - 120) + 'px';
-    dica.style.top = (y * escala) + 'px';
+    const meia = dica.offsetWidth / 2;
+    dica.style.left = Math.min(Math.max(xy[i][0] * escala, meia), caixa.clientWidth - meia) + 'px';
+    dica.style.top = (xy[i][1] * escala) + 'px';
   }
   const sensor = svg.querySelector('.sensor');
-  const perto = clientX => {
-    const r = svg.getBoundingClientRect(), x = (clientX - r.left) / r.width * W;
-    let melhor = 0;
-    xy.forEach(([px], i) => { if (Math.abs(px - x) < Math.abs(xy[melhor][0] - x)) melhor = i; });
-    return melhor;
-  };
-  sensor.addEventListener('mousemove', ev => mostrar(perto(ev.clientX)));
-  sensor.addEventListener('touchstart', ev => mostrar(perto(ev.touches[0].clientX)), { passive: true });
-  sensor.addEventListener('mouseleave', () => {
-    dica.style.display = 'none'; mira.setAttribute('visibility', 'hidden'); foco.setAttribute('visibility', 'hidden');
-  });
-
-  const ult = pts[pts.length - 1], pri = pts[0];
-  st.innerHTML = '<div><b>' + nf(ult.kg) + ' kg</b><span>último · ' + ddmm(ult.data) + '</span></div>'
-    + '<div><b>' + (ult.kg - pri.kg >= 0 ? '+' : '−') + nf(Math.abs(ult.kg - pri.kg)) + ' kg</b><span>no período</span></div>'
-    + '<div><b>' + nf(Math.min(...vals)) + ' kg</b><span>mínimo</span></div>'
-    + '<div><b>' + nf(Math.max(...vals)) + ' kg</b><span>máximo</span></div>';
-}
-
-function pgRegistrar(dados) {
-  const serie = seriePeso(), ult = serie[serie.length - 1];
-  const hoje = serie.find(p => p.data === dados.hoje);
-  const sem = diasSemPesar(dados.hoje);
-  return '<div class="registro">'
-    + (sem !== null && sem > 3 ? '<div class="parado">' + sem + ' dias sem registro — o último foi ' + nf(ult.kg) + ' kg em ' + ddmm(ult.data) + '</div>' : '')
-    + '<div class="rotulo centro">Peso de hoje · ' + curto(dados.hoje) + '</div>'
-    + '<div class="kg"><button class="passo" data-delta="-0.1" aria-label="menos 100 gramas">−</button>'
-    + '<input id="peso-valor" inputmode="decimal" value="' + (hoje ? nf(hoje.kg) : ult ? nf(ult.kg) : '') + '" placeholder="70,0"'
-    + ' aria-label="peso de hoje em quilos" data-dia="' + dados.hoje + '"><span class="un">kg</span>'
-    + '<button class="passo" data-delta="0.1" aria-label="mais 100 gramas">+</button></div>'
-    + '<button class="botao" id="peso-gravar">' + (hoje ? 'corrigir o de hoje' : 'gravar') + '</button>'
-    + '<p class="resp" id="peso-aviso">' + (PESO.msg || (hoje ? 'Hoje já tem ' + nf(hoje.kg) + ' kg; gravar de novo substitui.'
-      : 'Em jejum, depois do banheiro: é o que dá a curva mais limpa.')) + '</p>'
-    + '<div class="spark" id="spark"></div></div>';
-}
-
-function montarSpark() {
-  const el = document.getElementById('spark'), pts = seriePeso().slice(-14);
-  if (!el || pts.length < 2) return;
-  const W = 360, H = 60, vals = pts.map(p => p.kg), lo = Math.min(...vals) - 0.2, hi = Math.max(...vals) + 0.2;
-  const xy = pts.map((p, i) => [6 + i / ((pts.length - 1) || 1) * (W - 12), 6 + (hi - p.kg) / (hi - lo) * (H - 12)]);
-  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '"><polyline points="' + xy.map(a => a.join(',')).join(' ')
-    + '" fill="none" stroke="#141209" stroke-width="1.5"/><circle cx="' + xy[xy.length - 1][0] + '" cy="' + xy[xy.length - 1][1]
-    + '" r="3.5" fill="#141209"/></svg><p class="miudo">últimos ' + pts.length
-    + ' registros · <button class="link" data-pag="0">ver a curva inteira</button></p>';
+  sensor.addEventListener('mousemove', ev => mostrar(ev.clientX));
+  sensor.addEventListener('touchstart', ev => mostrar(ev.touches[0].clientX), { passive: true });
+  sensor.addEventListener('mouseleave', () => { dica.style.display = 'none'; foco.setAttribute('visibility', 'hidden'); });
 }
 
 CADERNOS.peso = {
-  paginas: (topico) => [
-    { nome: 'A curva', f: () => pgCurva(topico.dados), depois: () => montarGrafico(topico.dados) },
-    { nome: 'Registrar', f: () => pgRegistrar(topico.dados), depois: () => { montarSpark(); PESO.msg = ''; } },
-  ],
+  paginas: topico => [{ f: () => pgPeso(topico.dados), depois: () => { montarGrafico(topico.dados); PESO.msg = ''; } }],
 };
 
 document.addEventListener('click', async ev => {
-  const b = ev.target.closest('[data-faixa],[data-delta],#peso-gravar');
+  const b = ev.target.closest('[data-delta],#peso-gravar');
   if (!b) return;
-  if (b.dataset.faixa) { PESO.faixa = b.dataset.faixa; return redesenhar(); }
   const campo = document.getElementById('peso-valor');
   if (b.dataset.delta) {
     const v = parseFloat((campo.value || '0').replace(',', '.')) || 0;
@@ -194,7 +110,7 @@ document.addEventListener('click', async ev => {
   try {
     await gravarNoWorker('peso', campo.dataset.dia, valor);
     aplicarLocal('peso', campo.dataset.dia, valor);
-    PESO.msg = nf(valor.kg) + ' kg gravado. Já está na curva — <button class="link" data-pag="0">ver</button>';
+    PESO.msg = 'Gravado';
     redesenhar();
   } catch (erro) {
     aviso.textContent = 'Não gravou: ' + erro.message;

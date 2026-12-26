@@ -25,29 +25,32 @@ def _feito(*dias):
     return {progressao.SECAO: {progressao.chave("livros", d): True for d in dias}}
 
 
-def _nota(quando, texto):
-    return {livros.SECAO_NOTA: {quando.isoformat(): texto}}
+def _saida(dia, estado):
+    f = livros.blocos(dia, estado)
+    return f["abre"]["titulo"] + " " + f["abre"]["meta"] + " " + "".join(f["blocos"])
 
 
 def test_a_primeira_sessao_traz_as_primeiras_paginas():
-    saida = "".join(livros.blocos(TERCA, {}))
-    assert "páginas 1 a 15" in saida
-    assert "sessão 1 de 12" in saida
+    abre = livros.blocos(TERCA, {})["abre"]
+    assert abre["titulo"] == "Leia até a página 15"
+    assert abre["meta"].endswith("a partir da página 1")
+    assert abre["avancar"]["rotulo"] == "Li até a página 15"
+    assert abre["avancar"]["feito"] == "✓ Página 15"
+    assert abre["avancar"]["chave"] == "livros:2026-08-18"
 
 
 def test_ler_avanca_as_paginas():
-    saida = "".join(livros.blocos(SEXTA, _feito(TERCA)))
-    assert "páginas 16 a 30" in saida
-    assert "sessão 2 de 12" in saida
+    saida = _saida(SEXTA, _feito(TERCA))
+    assert "Leia até a página 30" in saida
+    assert "a partir da página 16" in saida
+
+
+def test_marcar_hoje_nao_muda_o_trecho_de_hoje():
+    assert livros.blocos(TERCA, _feito(TERCA)) == livros.blocos(TERCA, {})
 
 
 def test_faltar_nao_avanca_a_leitura():
-    assert "páginas 1 a 15" in "".join(livros.blocos(date(2026, 9, 1), {}))
-
-
-def test_a_folha_pede_confirmacao_de_onde_ele_parou():
-    """É a guarda contra o modelo inventar o que acontece na página."""
-    assert "confirme onde você parou" in "".join(livros.blocos(TERCA, {}))
+    assert "página 15" in _saida(date(2026, 9, 1), {})
 
 
 def test_o_prompt_proibe_afirmar_detalhe_de_pagina():
@@ -55,40 +58,22 @@ def test_o_prompt_proibe_afirmar_detalhe_de_pagina():
     assert "em vez de\ninventar cena" in livros.PROMPT_TRECHO
 
 
-def test_a_pergunta_e_o_campo_de_resposta_aparecem():
-    saida = "".join(livros.blocos(TERCA, {}))
+def test_a_pergunta_aparece_sem_campo_de_resposta():
+    saida = _saida(TERCA, {})
     assert TRECHO["pergunta"] in saida
-    assert 'id="nota-gravar"' in saida
-
-
-def test_nota_recente_ainda_nao_volta():
-    estado = _nota(TERCA, "achei irônico")
-    assert "O que você escreveu antes" not in "".join(livros.blocos(SEXTA, estado))
-
-
-def test_nota_de_tres_semanas_volta_para_revisao():
-    estado = _nota(TERCA, "achei irônico")
-    saida = "".join(livros.blocos(TERCA + timedelta(days=21), estado))
-    assert "O que você escreveu antes" in saida
-    assert "achei irônico" in saida
-
-
-def test_notas_sobrevivem_no_estado_e_saem_em_ordem():
-    estado = {livros.SECAO_NOTA: {"2026-08-01": "primeira", "2026-07-01": "anterior"}}
-    assert [t for _, t in livros.notas(estado)] == ["anterior", "primeira"]
+    assert "<input" not in saida
 
 
 def test_na_ultima_sessao_aparecem_tres_sugestoes():
-    from datetime import timedelta
     dias, dia = [], TERCA
     while len(dias) < 11:
         if progressao.na_edicao("livros", dia):
             dias.append(dia)
         dia += timedelta(days=1)
-    saida = "".join(livros.blocos(dias[-1], _feito(*dias)))
+    saida = _saida(dia, _feito(*dias))
     assert "O próximo livro" in saida
     assert saida.count('class="proximo"') == 3
 
 
 def test_antes_da_ultima_sessao_nao_ha_sugestao():
-    assert "O próximo livro" not in "".join(livros.blocos(TERCA, {}))
+    assert "O próximo livro" not in _saida(TERCA, {})

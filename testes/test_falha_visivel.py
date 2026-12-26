@@ -41,39 +41,54 @@ def test_folha_que_falha_continua_na_edicao(hoje, monkeypatch):
 
 
 def test_falha_reaproveita_o_dado_de_ontem(hoje, monkeypatch):
+    # só tópico de blocos mostra o de ontem: caderno não tem bloco para repetir
+    monkeypatch.setattr(build, "GERADORES", {"ingles": _quebrado})
     ontem = hoje - timedelta(days=1)
-    acervo.gravar(ontem, [{"id": "tempo", "nome": "Tempo", "blocos": ["<div>previsão de ontem</div>"],
+    acervo.gravar(ontem, [{"id": "ingles", "nome": "Inglês", "blocos": ["<div>aula de ontem</div>"],
                            "falhou": False}], [])
 
-    monkeypatch.setitem(build.GERADORES, "tempo", _quebrado)
     topicos, _ = build.montar_topicos(hoje)
-    blocos = next(t for t in topicos if t["id"] == "tempo")["blocos"]
+    blocos = next(t for t in topicos if t["id"] == "ingles")["blocos"]
 
     assert "18/08" in blocos[1]
     assert "não é o dado de hoje" in blocos[1]
-    assert "<div>previsão de ontem</div>" in blocos
+    assert "<div>aula de ontem</div>" in blocos
 
 
 def test_sem_acervo_a_folha_diz_so_o_que_faltou(hoje, monkeypatch):
-    monkeypatch.setitem(build.GERADORES, "tempo", _quebrado)
+    monkeypatch.setattr(build, "GERADORES", {"ingles": _quebrado})
     topicos, _ = build.montar_topicos(hoje)
-    assert len(next(t for t in topicos if t["id"] == "tempo")["blocos"]) == 1
+    assert len(next(t for t in topicos if t["id"] == "ingles")["blocos"]) == 1
 
 
 def test_dado_de_ontem_nao_vem_de_uma_edicao_que_tambem_falhou(hoje, monkeypatch):
+    # só tópico de blocos mostra o de ontem: caderno não tem bloco para repetir
+    monkeypatch.setattr(build, "GERADORES", {"ingles": _quebrado})
     ontem = hoje - timedelta(days=1)
-    acervo.gravar(ontem, [{"id": "tempo", "nome": "Tempo", "blocos": ["<div>aviso de falha</div>"],
+    acervo.gravar(ontem, [{"id": "ingles", "nome": "Inglês", "blocos": ["<div>aviso de falha</div>"],
                            "falhou": True}], [{"topico": "tempo", "erro": "x"}])
 
-    monkeypatch.setitem(build.GERADORES, "tempo", _quebrado)
     topicos, _ = build.montar_topicos(hoje)
-    assert len(next(t for t in topicos if t["id"] == "tempo")["blocos"]) == 1
+    assert len(next(t for t in topicos if t["id"] == "ingles")["blocos"]) == 1
 
 
-def test_o_resumo_conta_a_folha_que_falhou(hoje, monkeypatch):
+def test_a_capa_conta_a_folha_que_falhou(hoje, monkeypatch):
     monkeypatch.setitem(build.GERADORES, "tempo", _quebrado)
     topicos, _ = build.montar_topicos(hoje)
-    assert "Tempo" in topicos[0]["blocos"][1]
+    assert [(t["id"], t["falhou"]) for t in topicos] == [("resumo", False), ("tempo", True)]
+
+
+@pytest.mark.parametrize("tid,repete", [("tempo", False), ("corrida", True)])
+def test_caderno_simples_nao_repete_o_acervo_nem_botao_velho(hoje, monkeypatch, tid, repete):
+    """Tempo virou caderno: não há bloco de ontem para mostrar. E botão antigo não volta."""
+    dia = date(2026, 8, 20)          # quinta: tem Corrida
+    acervo.gravar(dia - timedelta(days=1),
+                  [{"id": tid, "nome": tid, "falhou": False,
+                    "blocos": ["<div>de ontem</div>", '<div><button class="marcar">fiz hoje</button></div>']}], [])
+    monkeypatch.setattr(build, "GERADORES", {tid: _quebrado})
+    blocos = build.montar_topicos(dia)[0][1]["blocos"]
+    assert ("<div>de ontem</div>" in blocos) is repete
+    assert not any("<button" in b for b in blocos)
 
 
 def test_build_sai_com_erro_quando_alguma_folha_falha(hoje, monkeypatch, capsys):

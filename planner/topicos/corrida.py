@@ -5,7 +5,9 @@ Ele entra como está; o modelo só escreve o detalhe do dia a partir do título 
 vez. A progressão é por conclusão — faltar não queima sessão (ADR 0001, TOPICOS.md).
 """
 
+import html
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -57,49 +59,32 @@ def _detalhe(numero: int, total: int, instrucao: str) -> dict:
     return conteudo.obter("corrida", numero, gerar)
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
+def _titulo(instrucao: str) -> str:
+    """'Alterne: 4 min correndo + 1 min caminhando × 4 séries (20 min total)' sem o que se repete."""
+    curto = re.sub(r"\s*\([^)]*\)$", "", instrucao.removeprefix("Alterne: "))
+    return re.sub(r" × (\d+) séries", r", \1 vezes", curto)
+
+
+def blocos(dia: date, estado: dict) -> dict:
     plano = _esqueleto()
     total = plano.get("total_sessions") or len(plano["sessions"])
-    numero = progressao.posicao(estado, "corrida", SESSAO_INICIAL, total)
+    numero = progressao.posicao(estado, "corrida", SESSAO_INICIAL, total, dia)
     sessao = _sessao(plano, numero)
     instrucao = sessao.get("goal_description", "")
-    detalhe = _detalhe(numero, total, instrucao)
-
-    feito = progressao.feito_hoje(estado, "corrida", dia)
-    ultima = progressao.ultima_conclusao(estado, "corrida")
-    desde = (f'<p class="miudo">última corrida em {ultima.strftime("%d/%m")}</p>'
-             if ultima else '<p class="miudo">primeira sessão registrada</p>')
-
-    duracao = (f'<p class="miudo">{sessao["duration_minutes"]} minutos</p>'
-               if sessao.get("duration_minutes") else "")
-    porque = f'<p class="miudo">{detalhe["porque"]}</p>' if detalhe["porque"] else ""
-    hoje = (f'<div class="bloco"><h4>Sessão {numero} de {total}</h4>'
-            f'<p class="destaque-texto">{instrucao}</p>{duracao}{porque}</div>')
+    detalhe = {k: html.escape(v, quote=False) for k, v in _detalhe(numero, total, instrucao).items()}
 
     partes = [
-        hoje,
         f'<div class="bloco"><h4>Antes de sair</h4><p>{detalhe["aquecimento"]}</p></div>',
         f'<div class="bloco"><h4>O esforço de hoje</h4><p>{detalhe["esforco"]}</p></div>',
         f'<div class="bloco"><h4>Observe na corrida</h4><p>{detalhe["tecnica"]}</p></div>',
     ]
+    if detalhe["porque"]:
+        partes.append(f'<div class="bloco"><h4>Para que serve</h4><p>{detalhe["porque"]}</p></div>')
 
-    feitas = numero - 1
-    proporcao = max(0, min(100, round(feitas / total * 100)))
-    partes.append(
-        f'<div class="bloco"><h4>O plano</h4>'
-        f'<div class="barra"><i style="width:{proporcao}%"></i></div>'
-        f'<p class="miudo">{feitas} de {total} sessões · faltam {total - feitas}</p>{desde}'
-        + _marcador(dia, feito) + '</div>'
-    )
-    return partes
-
-
-def _marcador(dia: date, feito: bool) -> str:
-    if feito:
-        return ('<p class="feito" id="corrida-marca" data-topico="corrida" '
-                f'data-dia="{dia.isoformat()}">✓ corrida feita hoje</p>')
-    return (
-        '<p class="campo"><button type="button" class="marcar" data-topico="corrida" '
-        f'data-dia="{dia.isoformat()}" id="corrida-marca">fiz hoje</button></p>'
-        '<p class="miudo" id="corrida-aviso">Marcar avança para a próxima sessão na edição de amanhã.</p>'
-    )
+    meta = f"sessão {numero} de {total}"
+    if sessao.get("duration_minutes"):
+        meta = f'{sessao["duration_minutes"]} minutos · {meta}'
+    return {"blocos": partes, "abre": {
+        "titulo": _titulo(instrucao), "meta": meta, "capa": _titulo(instrucao),
+        "avancar": {"secao": "feito", "chave": progressao.chave("corrida", dia), "valor": True},
+    }}

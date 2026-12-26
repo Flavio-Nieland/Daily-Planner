@@ -88,7 +88,7 @@ def folha(tmp_path, worker, monkeypatch):
 
 
 def _abrir(pagina, endereco, token=TOKEN):
-    pagina.goto(endereco + "#peso/2")
+    pagina.goto(endereco + "#peso/1")
     if token:
         pagina.evaluate("t => localStorage.setItem('diario.token', t)", token)
     pagina.wait_for_selector("#peso-gravar")
@@ -108,45 +108,42 @@ def test_o_peso_chega_ao_worker_e_a_folha_confirma(folha, pagina, worker):
     _abrir(pagina, folha)
     pagina.fill("#peso-valor", "78,1")
     pagina.click("#peso-gravar")
-    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('gravado')")
+    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('Gravado')")
 
     [recebido] = _Worker.recebidos
     assert (recebido["secao"], recebido["chave"]) == ("peso", "2026-08-19")
     assert recebido["valor"]["kg"] == 78.1
     assert recebido["valor"]["em"].startswith("20")          # a hora do registro vai junto
-    aviso = pagina.text_content("#peso-aviso")
-    assert "78,1 kg gravado" in aviso
-    assert "na curva" in aviso, "o ponto entra na curva agora, não amanhã"
+    assert pagina.text_content(".pz-n") == "78,1 kg"
 
 
 def test_o_ponto_gravado_aparece_na_curva_na_hora(folha, pagina):
     _abrir(pagina, folha)
     pagina.fill("#peso-valor", "78,1")
     pagina.click("#peso-gravar")
-    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('gravado')")
-    pagina.click("[data-pag='0']")
+    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('Gravado')")
     pagina.wait_for_selector("#grafico svg")
     assert pagina.locator("#grafico circle[r='4.5']").count() == 1
     assert pagina.locator("#grafico svg").get_attribute("aria-label") == "curva do peso, 2 registros"
+    assert pagina.locator("#grafico .alvo").count() == 1
 
 
 def test_passar_o_mouse_no_ponto_diz_quanto_e_quando(folha, pagina):
     pagina.goto(folha + "#peso/1")
     pagina.wait_for_selector("#grafico .sensor")
+    pagina.wait_for_timeout(200)
     caixa = pagina.locator("#grafico .sensor").bounding_box()
     pagina.mouse.move(caixa["x"] + 2, caixa["y"] + caixa["height"] / 2)
     dica = pagina.locator("#dica")
     assert dica.is_visible()
-    assert "78,9 kg" in dica.text_content()
-    assert "18/08/2026" in dica.text_content()
-    assert "hora não registrada" in dica.text_content()
+    assert dica.text_content() == "78,9 kgterça-feira, 18/08/2026"
 
 
 def test_virgula_e_ponto_valem_a_mesma_coisa(folha, pagina):
     _abrir(pagina, folha)
     pagina.fill("#peso-valor", "77.9")
     pagina.click("#peso-gravar")
-    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('gravado')")
+    pagina.wait_for_function("() => document.getElementById('peso-aviso').textContent.includes('Gravado')")
     assert _Worker.recebidos[0]["valor"]["kg"] == 77.9
 
 
@@ -174,19 +171,15 @@ def test_o_html_publicado_nao_carrega_o_token(folha, pagina):
     assert TOKEN not in conteudo
 
 
-def test_marcar_como_feito_chega_ao_worker(tmp_path, worker, monkeypatch, pagina):
+def test_avancar_chega_ao_worker(tmp_path, worker, monkeypatch, pagina):
     """O navegador registra o dia; quem decide a sessão da vez é o build."""
     _, url = worker
     monkeypatch.setenv("WORKER_URL", url)
     dia = date(2026, 8, 20)
-    marcador = ('<div class="bloco"><p class="campo">'
-                '<button type="button" class="marcar" data-topico="corrida" '
-                f'data-dia="{dia.isoformat()}" id="corrida-marca">fiz hoje</button></p>'
-                '<p class="miudo" id="corrida-aviso">…</p></div>')
     destino = tmp_path / "corrida.html"
-    destino.write_text(render.montar(dia, [{"id": "corrida", "nome": "Corrida",
-                                            "chapeu": "Rumo aos 10 km",
-                                            "blocos": [marcador], "falhou": False}]),
+    destino.write_text(render.montar(dia, [{"id": "corrida", "nome": "Corrida", "blocos": [], "falhou": False,
+                                            "abre": {"titulo": "20 min", "avancar": {
+                                                "secao": "feito", "chave": "corrida:2026-08-20", "valor": True}}}]),
                        encoding="utf-8")
 
     from http.server import SimpleHTTPRequestHandler
@@ -197,9 +190,9 @@ def test_marcar_como_feito_chega_ao_worker(tmp_path, worker, monkeypatch, pagina
     try:
         pagina.goto(f"http://127.0.0.1:{sítio.server_port}/corrida.html")
         pagina.evaluate("t => localStorage.setItem('diario.token', t)", TOKEN)
-        pagina.click(".marcar")
-        pagina.wait_for_selector("span.feito")
+        with pagina.expect_response(lambda r: r.url.endswith("/estado") and r.request.method == "POST"):
+            pagina.click(".avancar")
         assert _Worker.recebidos == [{"secao": "feito", "chave": "corrida:2026-08-20", "valor": True}]
-        assert "amanhã" in pagina.text_content("#corrida-aviso")
+        assert pagina.text_content(".avancar") == "✓ Avança amanhã"
     finally:
         sítio.shutdown()

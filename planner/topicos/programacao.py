@@ -9,6 +9,7 @@ Descartado o `get_programming_plan()`, que sorteava tema por dia (RAG numa terç
 sexta): amplitude sem acúmulo era exatamente o problema.
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao
@@ -57,10 +58,10 @@ def _esqueleto() -> list[dict]:
     return esqueleto.obter("programacao-grafo", gerar)
 
 
-def concluidos(estado: dict) -> set[str]:
-    """Os títulos já concluídos, contados só quando marcados em dia com Programação na agenda."""
+def concluidos(estado: dict, dia: date) -> set[str]:
+    """Os títulos concluídos antes de hoje, marcados em dia com Programação na agenda."""
     feitos = set()
-    for chave, registro in progressao.decisoes(estado, SECAO, TOPICO).items():
+    for chave, registro in progressao.decisoes(estado, SECAO, TOPICO, dia).items():
         if chave.startswith("cc:") and registro["veredito"] == "concluido":
             feitos.add(chave[3:])
     return feitos
@@ -95,42 +96,38 @@ def _posicao_no_esqueleto(titulo: str) -> int:
     return 1
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
+def blocos(dia: date, estado: dict) -> dict:
     itens = _esqueleto()
-    feitos = concluidos(estado)
+    feitos = concluidos(estado, dia)
     fila = liberados(itens, feitos)
 
     if not fila:
         pendentes = [i for i in itens if i["titulo"] not in feitos]
         if not pendentes:
-            return ['<div class="bloco"><h4>Currículo concluído</h4>'
-                    f'<p>Os {len(itens)} tópicos foram fechados.</p></div>']
+            return {"blocos": [], "abre": {"titulo": "Currículo concluído",
+                                           "meta": f"{len(itens)} de {len(itens)}",
+                                           "capa": "Currículo concluído"}}
         faltando = sorted({d for i in pendentes for d in i["depende"] if d not in feitos})
-        return ['<div class="bloco"><h4>Nenhum tópico liberado</h4>'
-                '<p>Todo tópico pendente depende de algo que ainda não foi concluído.</p>'
-                f'<p class="miudo">falta concluir: {", ".join(faltando[:6])}</p></div>']
+        lista = html.escape(", ".join(faltando[:6]), quote=False)
+        return {"blocos": [f'<div class="bloco"><h4>Falta concluir</h4><p>{lista}</p></div>'],
+                "abre": {"titulo": "Nenhum tópico liberado", "capa": "Nenhum tópico liberado"}}
 
-    item = fila[0]
-    aula = _aula(item["titulo"], feitos)
-    vem_de = ", ".join(item["depende"]) if item["depende"] else "nada — é ponto de partida"
+    titulo = fila[0]["titulo"]
+    aula = {k: html.escape(v, quote=False) for k, v in _aula(titulo, feitos).items()}
 
     partes = [
-        f'<div class="bloco"><h4>Tópico {len(feitos) + 1} de {len(itens)}</h4>'
-        f'<p class="destaque-texto">{item["titulo"]}</p>'
-        f'<p class="miudo">pré-requisitos: {vem_de}</p></div>',
         f'<div class="bloco"><h4>Por que existe</h4><p>{aula["porque"]}</p></div>',
         f'<div class="bloco"><h4>Implemente</h4><p>{aula["implemente"]}</p></div>',
-        f'<div class="bloco"><h4>Antes · depois</h4><p><b>Antes:</b> {aula["antes"]}</p>'
+        f'<div class="bloco"><h4>Antes e depois</h4><p><b>Antes:</b> {aula["antes"]}</p>'
         f'<p><b>Depois:</b> {aula["depois"]}</p></div>',
     ]
     if aula["gancho"]:
         partes.append(f'<div class="bloco"><h4>Na prática</h4><p>{aula["gancho"]}</p></div>')
 
-    liberou = [i["titulo"] for i in itens if item["titulo"] in i["depende"]]
-    partes.append(
-        '<div class="bloco"><h4>Concluiu?</h4><p class="campo">'
-        f'<button type="button" class="veredito" data-veredito="concluido" '
-        f'data-chave="cc:{item["titulo"]}" data-dia="{dia.isoformat()}">concluí</button></p>'
-        + (f'<p class="miudo">libera: {", ".join(liberou[:3])}</p>' if liberou else "")
-        + f'<p class="miudo" id="programacao-aviso">{len(fila) - 1} outro(s) tópico(s) já liberado(s).</p></div>')
-    return partes
+    return {"blocos": partes, "abre": {
+        "titulo": titulo,
+        "meta": f"{len(feitos) + 1} de {len(itens)}",
+        "capa": titulo,
+        "avancar": {"secao": SECAO, "chave": f"cc:{titulo}",
+                    "valor": {"dia": dia.isoformat(), "veredito": "concluido"}},
+    }}

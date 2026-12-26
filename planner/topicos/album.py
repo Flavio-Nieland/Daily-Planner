@@ -1,13 +1,13 @@
 """Caderno do Álbum — dois discos por dia, por caminhos diferentes, e a discoteca.
 
 O primeiro sai do gosto dele; o segundo, do estilo que ele digita na própria página. Desde
-2026-11-03 é um caderno de três páginas (Pelo seu gosto · Pelo estilo pedido · Discoteca),
+2026-11-03 é um caderno de três páginas (Pelo seu gosto · Pelo estilo pedido · Porta CDs),
 desenhado no navegador por caderno-album.js.
 
 O gosto deixou de depender do Spotify estar de pé:
 - o perfil que funcionou fica salvo em gerado/perfil-gosto.json; quando o refresh token cai
   (invalid_grant), o disco do gosto sai por esse perfil, com um aviso discreto;
-- a nota que ele dá em cada disco ("gostei" / "não curti") entra no prompt do gosto;
+- as notas que ele já deu ("gostei" / "não curti") continuam no prompt do gosto;
 - a capa vem pela busca pública do Spotify (client credentials), que não precisa do login
   dele — era por isso que as capas tinham sumido junto com o token.
 

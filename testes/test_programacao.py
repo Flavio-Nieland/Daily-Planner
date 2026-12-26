@@ -33,13 +33,17 @@ def _concluido(*titulos, dia=TERCA):
                                 for t in titulos}}
 
 
+def _saida(modulo, dia, estado):
+    f = modulo.blocos(dia, estado)
+    return " ".join([f["abre"]["titulo"], f["abre"].get("meta", "")] + f["blocos"])
+
+
 def test_comeca_pelo_topico_sem_pre_requisito():
-    assert "arrays" in programacao.blocos(TERCA, {})[0]
+    assert programacao.blocos(TERCA, {})["abre"]["titulo"] == "arrays"
 
 
 def test_concluir_libera_quem_dependia():
-    saida = programacao.blocos(SEXTA, _concluido("arrays"))[0]
-    assert "árvore binária de busca" in saida
+    assert programacao.blocos(SEXTA, _concluido("arrays"))["abre"]["titulo"] == "árvore binária de busca"
 
 
 def test_topico_com_pre_requisito_pendente_nao_e_proposto():
@@ -55,14 +59,15 @@ def test_a_ordem_pode_variar_sem_quebrar_dependencia():
     assert fila == ["árvore binária de busca"]
 
 
-def test_a_folha_mostra_pre_requisitos_e_o_que_libera():
-    saida = "".join(programacao.blocos(SEXTA, _concluido("arrays")))
-    assert "pré-requisitos: arrays" in saida
-    assert "libera: AVL" in saida
+def test_avancar_conclui_o_topico_e_so_amanha():
+    avancar = programacao.blocos(TERCA, {})["abre"]["avancar"]
+    assert (avancar["secao"], avancar["chave"]) == ("dominio", "cc:arrays")
+    assert avancar["valor"] == {"dia": "2026-08-18", "veredito": "concluido"}
+    assert programacao.blocos(TERCA, _concluido("arrays")) == programacao.blocos(TERCA, {})
 
 
 def test_a_folha_traz_porque_implemente_e_a_cadeia():
-    saida = "".join(programacao.blocos(TERCA, {}))
+    saida = _saida(programacao, TERCA, {})
     assert "resolve busca ordenada" in saida
     assert "escreva a inserção" in saida
     assert "<b>Antes:</b>" in saida and "<b>Depois:</b>" in saida
@@ -74,9 +79,9 @@ def test_ciclo_no_grafo_nao_trava_o_build_e_a_folha_diz_o_que_falta(monkeypatch)
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
         {"itens": [{"titulo": "A", "depende": ["B"]}, {"titulo": "B", "depende": ["A"]}]}
         if "currículo" in p else dict(AULA)))
-    saida = "".join(programacao.blocos(TERCA, {}))
+    saida = _saida(programacao, TERCA, {})
     assert "Nenhum tópico liberado" in saida
-    assert "falta concluir" in saida
+    assert "Falta concluir" in saida
 
 
 def test_pre_requisito_com_nome_inexistente_e_ignorado(monkeypatch):
@@ -84,17 +89,17 @@ def test_pre_requisito_com_nome_inexistente_e_ignorado(monkeypatch):
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
         {"itens": [{"titulo": "AVL", "depende": ["conceito que não está no currículo"]}]}
         if "currículo" in p else dict(AULA)))
-    assert "AVL" in programacao.blocos(TERCA, {})[0]
+    assert programacao.blocos(TERCA, {})["abre"]["titulo"] == "AVL"
 
 
 def test_curriculo_concluido():
     estado = _concluido(*[i["titulo"] for i in GRAFO])
-    assert "Currículo concluído" in "".join(programacao.blocos(TERCA, estado))
+    assert programacao.blocos(SEXTA, estado)["abre"]["titulo"] == "Currículo concluído"
 
 
 def test_conclusao_em_dia_sem_programacao_na_agenda_nao_vale():
     """Quinta não tem Programação. O build descarta."""
-    assert programacao.concluidos(_concluido("arrays", dia=date(2026, 8, 20))) == set()
+    assert programacao.concluidos(_concluido("arrays", dia=date(2026, 8, 20)), SEXTA) == set()
 
 
 def test_a_aula_e_cacheada_pela_posicao_no_esqueleto(monkeypatch):

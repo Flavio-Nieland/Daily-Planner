@@ -12,6 +12,7 @@ escolhe o trecho e aponta o que provavelmente vai escapar. Vídeo cuja legenda n
 entra na folha.
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao
@@ -94,7 +95,7 @@ def transcricao(video: str, inicio_segundos: int = 0) -> list[dict]:
     return trecho or linhas[:12]
 
 
-def _blocos_fala(dia: date, numero: int, item: dict) -> list[str]:
+def _blocos_fala(numero: int, item: dict) -> list[str]:
     def gerar():
         bruto = llm.gerar_json(PROMPT_FALA.format(titulo=item["titulo"]))
         return {
@@ -107,29 +108,25 @@ def _blocos_fala(dia: date, numero: int, item: dict) -> list[str]:
 
     conteudo_dia = conteudo.obter("ingles-fala", numero, gerar)
     expressoes = "".join(
-        f'<li><span class="frase" data-falar="{e["frase"]}">{e["frase"]}</span>'
-        f'<span class="qtd">{e["quando"]}</span></li>'
+        f'<li><span class="frase" data-falar="{html.escape(e["frase"])}">{html.escape(e["frase"], quote=False)}</span>'
+        f'<span class="qtd">{html.escape(e["quando"], quote=False)}</span></li>'
         for e in conteudo_dia["expressoes"])
     prescricao = "".join(f'<li><span>{nome}</span><span class="qtd">{para}</span></li>'
                          for nome, para in FERRAMENTAS)
 
     partes = [
-        f'<div class="bloco"><h4>Situação {numero} de {TOTAIS["fala"]}</h4>'
-        f'<p class="destaque-texto">{item["titulo"]}</p>'
-        f'<p class="miudo">trilha da fala · toque numa frase para ouvir</p></div>',
-        f'<div class="bloco"><h4>As expressões</h4><ul>{expressoes}</ul>'
-        f'<p class="miudo">o navegador lê em voz alta; repita até sair sem pensar</p></div>',
-        f'<div class="bloco"><h4>Em voz alta agora</h4><p>{conteudo_dia["exercicio"]}</p></div>',
+        f'<div class="bloco"><h4>As expressões</h4><ul>{expressoes}</ul></div>',
+        '<div class="bloco"><h4>Em voz alta agora</h4>'
+        f'<p>{html.escape(conteudo_dia["exercicio"], quote=False)}</p></div>',
     ]
     if conteudo_dia["cuidado"]:
-        partes.append(f'<div class="bloco"><h4>Não traduza do português</h4>'
-                      f'<p>{conteudo_dia["cuidado"]}</p></div>')
-    partes.append(f'<div class="bloco presc"><h4>Onde praticar de verdade</h4><ul>{prescricao}</ul>'
-                  f'<p class="miudo">a folha entrega a situação; o treino de pronúncia é lá</p></div>')
+        partes.append('<div class="bloco"><h4>Não traduza do português</h4>'
+                      f'<p>{html.escape(conteudo_dia["cuidado"], quote=False)}</p></div>')
+    partes.append(f'<div class="bloco"><h4>Onde praticar</h4><ul>{prescricao}</ul></div>')
     return partes
 
 
-def _blocos_escuta(dia: date, numero: int, itens: list[dict]) -> list[str]:
+def _blocos_escuta(numero: int, itens: list[dict]) -> tuple[list[str], str, str]:
     """Tenta os vídeos da vez até um deles ter legenda oficial acessível."""
     inicio = (numero * 37) % 240          # offset determinístico dentro do vídeo
     tentados = []
@@ -154,38 +151,33 @@ def _blocos_escuta(dia: date, numero: int, itens: list[dict]) -> list[str]:
     analise = conteudo.obter("ingles-escuta", numero, gerar)
     link = f"https://www.youtube.com/watch?v={item['video']}&t={segundos}s"
 
-    return [
-        f'<div class="bloco"><h4>Trecho {numero} de {TOTAIS["escuta"]}</h4>'
-        f'<p class="destaque-texto">{item["titulo"]}</p>'
-        f'<p class="miudo">trilha da escuta · a partir de {segundos // 60}min{segundos % 60:02d}</p>'
-        f'<p><a class="ouvir" href="{link}">abrir no minuto certo</a></p></div>',
-        f'<div class="bloco"><h4>Escute antes de ler</h4><p>{analise["foco"]}</p></div>',
-        f'<div class="bloco"><h4>O que vai escapar</h4><p>{analise["escapa"]}</p></div>',
-        f'<div class="bloco"><h4>O gabarito</h4>'
-        f'<p class="miudo">legenda oficial do vídeo — não é transcrição gerada</p>'
-        f'<details><summary>revelar o que foi dito</summary>'
-        f'<p class="gabarito">{texto}</p></details></div>',
+    partes = [
+        f'<div class="bloco"><p><a class="ouvir" href="{html.escape(link)}" target="_blank" rel="noopener">'
+        'Abrir no minuto certo</a></p></div>',
+        f'<div class="bloco"><h4>Escute antes de ler</h4><p>{html.escape(analise["foco"], quote=False)}</p></div>',
+        f'<div class="bloco"><h4>O que vai escapar</h4><p>{html.escape(analise["escapa"], quote=False)}</p></div>',
+        '<div class="bloco"><h4>O gabarito</h4>'
+        '<details><summary>revelar o que foi dito</summary>'
+        f'<p class="gabarito">{html.escape(texto, quote=False)}</p></details></div>',
     ]
+    return partes, item["titulo"], f"a partir de {segundos // 60}min{segundos % 60:02d}"
 
 
-def blocos(dia: date, estado: dict) -> list[str]:
-    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM)
+def blocos(dia: date, estado: dict) -> dict:
+    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM, dia)
     numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha,
-                                       INICIAIS[trilha], TOTAIS[trilha])
+                                       INICIAIS[trilha], TOTAIS[trilha], dia)
     itens = _esqueleto(trilha)
 
     if trilha == "fala":
-        partes = _blocos_fala(dia, numero, esqueleto.item(itens, numero))
+        item = esqueleto.item(itens, numero)
+        partes = _blocos_fala(numero, item)
+        titulo, meta = item["titulo"], f'Fala · {numero} de {TOTAIS["fala"]}'
     else:
-        partes = _blocos_escuta(dia, numero, itens)
+        partes, titulo, minuto = _blocos_escuta(numero, itens)
+        meta = f'Escuta · {numero} de {TOTAIS["escuta"]} · {minuto}'
 
-    seguinte = ORDEM[(ORDEM.index(trilha) + 1) % len(ORDEM)]
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        partes.append('<div class="bloco"><p class="feito">✓ inglês feito hoje</p></div>')
-    else:
-        partes.append(
-            '<div class="bloco"><p class="campo">'
-            f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-            f'data-dia="{dia.isoformat()}" id="ingles-marca">fiz hoje</button></p>'
-            f'<p class="miudo" id="ingles-aviso">Marcar passa a vez para a trilha da {seguinte}.</p></div>')
-    return partes
+    return {"blocos": partes, "abre": {
+        "titulo": titulo, "meta": meta, "capa": titulo,
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
+    }}

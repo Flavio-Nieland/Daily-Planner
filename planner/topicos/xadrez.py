@@ -7,6 +7,7 @@ Fundamentos, que são texto e não exigem diagrama nem motor de xadrez — o que
 vez o risco de posição ilegal e mate inexistente, que nenhum modelo evita.
 """
 
+import html
 from datetime import date
 
 from planner import conteudo, esqueleto, llm, progressao
@@ -53,10 +54,8 @@ Sem markdown e sem texto fora do JSON.""",
 }
 
 PRESCRICOES = [
-    ("Tática, no Chess.com", "Faça 20 puzzles no Chess.com puxando pelo tema de hoje. "
-     "O treino de tática é lá — a folha só cobra."),
-    ("Análise, no Chess.com", "Abra sua última partida no analisador do Chess.com e ache o lance "
-     "onde a vantagem virou. Um lance só, o primeiro que escorregou."),
+    ("Tática", "20 puzzles no Chess.com sobre o tema de hoje."),
+    ("Análise", "Na sua última partida, ache o primeiro lance em que a vantagem virou."),
 ]
 
 
@@ -86,73 +85,34 @@ def _conteudo(trilha: str, numero: int, item: dict) -> dict:
     return conteudo.obter(f"xadrez-{trilha}", numero, gerar)
 
 
-def blocos(dia: date, estado: dict, serie_elo: list[tuple[str, float]]) -> list[str]:
-    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM)
+def blocos(dia: date, estado: dict) -> dict:
+    trilha = progressao.trilha_da_vez(estado, TOPICO, ORDEM, dia)
     numero = progressao.posicao_trilha(estado, TOPICO, ORDEM, trilha,
-                                       INICIAIS[trilha], TOTAIS[trilha])
+                                       INICIAIS[trilha], TOTAIS[trilha], dia)
     itens = _esqueleto(trilha)
     item = esqueleto.item(itens, numero)
-    texto = _conteudo(trilha, numero, item)
-
-    seguinte = ORDEM[(ORDEM.index(trilha) + 1) % len(ORDEM)]
-    cabeca = (
-        f'<div class="bloco"><h4>Trilha de hoje: {trilha}</h4>'
-        f'<p class="destaque-texto">{item["titulo"]}</p>'
-        f'<p class="miudo">item {numero} de {TOTAIS[trilha]} · amanhã a vez é de {seguinte}</p></div>'
-    )
+    texto = {k: html.escape(v, quote=False) for k, v in _conteudo(trilha, numero, item).items()}
 
     if trilha == "abertura":
-        corpo = [
+        partes = [
             f'<div class="bloco"><h4>Os lances</h4><p class="lances">{texto["lances"]}</p></div>',
             f'<div class="bloco"><h4>A ideia</h4><p>{texto["ideia"]}</p></div>',
         ]
     else:
-        corpo = [
+        partes = [
             f'<div class="bloco"><h4>O conceito</h4><p>{texto["conceito"]}</p></div>',
             f'<div class="bloco"><h4>Na partida</h4><p>{texto["regra"]}</p></div>',
         ]
     if texto.get("erro"):
-        corpo.append(f'<div class="bloco"><h4>O erro comum</h4><p>{texto["erro"]}</p></div>')
+        partes.append(f'<div class="bloco"><h4>O erro comum</h4><p>{texto["erro"]}</p></div>')
+    partes += [f'<div class="bloco"><h4>{titulo}</h4><p>{instrucao}</p></div>'
+               for titulo, instrucao in PRESCRICOES]
+    # o Elo é desenhado no navegador: o registro novo entra na curva na hora
+    partes.append('<div class="bloco" data-vivo="elo"></div>')
 
-    prescritos = [
-        f'<div class="bloco presc"><h4>{titulo}</h4><p>{instrucao}</p></div>'
-        for titulo, instrucao in PRESCRICOES
-    ]
-
-    return [cabeca] + corpo + prescritos + [_elo(dia, serie_elo),
-                                            _marcador(dia, estado)]
-
-
-def _elo(dia: date, serie: list[tuple[str, float]]) -> str:
-    from planner.curva import grafico as _grafico
-
-    atual = f'{serie[-1][1]:.0f}' if serie else "—"
-    variacao = ""
-    if len(serie) > 1:
-        delta = serie[-1][1] - serie[-2][1]
-        variacao = f'<p class="miudo">{"+" if delta > 0 else ""}{delta:.0f} desde a última anotação</p>'
-    return (
-        '<div class="bloco" id="elo-registro"><h4>Seu Elo</h4>'
-        f'<p class="destaque">{atual}</p>{variacao}'
-        '<p class="campo"><input type="text" inputmode="numeric" id="elo-valor" placeholder="1240" '
-        f'aria-label="Elo de hoje" data-dia="{dia.isoformat()}">'
-        '<button type="button" id="elo-gravar">anotar</button></p>'
-        '<p class="miudo" id="elo-aviso">Anote depois de jogar; a curva entra na edição de amanhã.</p>'
-        + (_curva(serie) if len(serie) > 1 else "") + '</div>'
-    )
-
-
-def _curva(serie: list[tuple[str, float]]) -> str:
-    from planner.curva import grafico as _grafico
-    return _grafico(serie)
-
-
-def _marcador(dia: date, estado: dict) -> str:
-    if progressao.feito_hoje(estado, TOPICO, dia):
-        return '<div class="bloco"><p class="feito">✓ xadrez feito hoje</p></div>'
-    return (
-        '<div class="bloco"><p class="campo">'
-        f'<button type="button" class="marcar" data-topico="{TOPICO}" '
-        f'data-dia="{dia.isoformat()}" id="xadrez-marca">fiz hoje</button></p>'
-        '<p class="miudo" id="xadrez-aviso">Marcar passa a vez para a outra trilha.</p></div>'
-    )
+    return {"blocos": partes, "abre": {
+        "titulo": item["titulo"],
+        "meta": f"{trilha.capitalize()} · {numero} de {TOTAIS[trilha]}",
+        "capa": item["titulo"],
+        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
+    }}

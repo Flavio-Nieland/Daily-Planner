@@ -80,7 +80,7 @@ async function carregarEstadoVivo() {
     });
     if (!resposta.ok) return;
     const vivo = await resposta.json();
-    ["peso", "feito", "medida"].forEach(secao => {
+    ["peso", "feito", "medida", "elo", "dominio"].forEach(secao => {
       if (vivo && vivo[secao] && typeof vivo[secao] === "object") {
         ESTADO[secao] = Object.assign({}, ESTADO[secao] || {}, vivo[secao]);
       }
@@ -88,5 +88,29 @@ async function carregarEstadoVivo() {
     if (typeof redesenhar === "function") redesenhar();
   } catch (e) {
     /* sem rede: fica o que o build congelou */
+  }
+}
+
+/* O número do WhatsApp só existe como segredo do Worker: a página é pública. Fica guardado no
+   navegador para o toque abrir direto — janela aberta depois de um fetch o celular bloqueia. */
+const GUARDA_ZAP = "diario.zap";
+
+function numeroZap() {
+  try { return localStorage.getItem(GUARDA_ZAP) || ""; } catch (e) { return ""; }
+}
+
+async function carregarZap() {
+  if (!EDICAO.worker || !tokenGuardado()) return;
+  try {
+    const resposta = await fetch(EDICAO.worker + "/zap", {
+      headers: { Authorization: "Bearer " + tokenGuardado() },
+    });
+    if (!resposta.ok) return;
+    const numero = String((await resposta.json()).numero || "").replace(/\D/g, "");
+    if (!numero || numero === numeroZap()) return;
+    localStorage.setItem(GUARDA_ZAP, numero);
+    redesenhar();
+  } catch (e) {
+    /* sem rede: o WhatsApp deixa escolher a conversa */
   }
 }

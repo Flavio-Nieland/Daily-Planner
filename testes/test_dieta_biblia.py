@@ -21,7 +21,9 @@ def test_a_folha_traz_o_salmo_e_a_reflexao(monkeypatch):
     monkeypatch.setattr(biblia, "_numero_do_dia", lambda dia: 62)
     monkeypatch.setattr(biblia.llm, "gerar_json",
                         lambda p, **k: {"reflexao": "uma reflexão curta", "versiculo": "Salmo 62:2"})
-    saida = "".join(biblia.blocos(HOJE))
+    folha = biblia.blocos(HOJE)
+    assert folha["abre"]["titulo"] == "Salmo 62"
+    saida = "".join(folha["blocos"])
     assert "Só ele é minha rocha" in saida
     assert "uma reflexão curta" in saida
     assert "Salmo 62:2" in saida
