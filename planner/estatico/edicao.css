@@ -105,8 +105,6 @@ ol.lista li{padding:1px 0}
 .bloco.falhou h4{color:var(--accent);border-bottom-color:var(--accent)}
 .pergunta{font-size:1.2em;line-height:1.35;font-style:italic}
 .frase{font-style:italic;cursor:pointer;border-bottom:1px dotted var(--ink)}
-.ouvir{color:inherit}
-details summary{cursor:pointer;color:var(--accent);margin-top:3px}
 .verso{font-size:1.02em;line-height:1.5;text-indent:1.2em}
 .verso:first-of-type{text-indent:0}
 .citacao{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0;
@@ -236,8 +234,7 @@ table.horas td:last-child{color:var(--ink2);font-size:.9em;text-align:right}
   .corpo,.corpo.rola{column-count:1;column-rule:0;overflow:visible;font-size:17px;padding:16px 0 24px}
   .corpo>*{margin-bottom:26px}
   .corpo.pagina{display:block;overflow:visible;font-size:17px;padding:16px 0 24px}
-  .campo button,summary{min-height:44px}
-  summary{display:flex;align-items:center}
+  .campo button{min-height:44px}
   .campo input{min-height:44px;font-size:18px}
   .b-l button{grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 0}.b-n{font-size:23px}.b-x{font-size:16px}
   .passos li{grid-template-columns:minmax(0,1fr);gap:3px;padding:14px 0;font-size:17px;max-height:none;flex:none}.passos b{font-size:22px}

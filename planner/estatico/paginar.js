@@ -59,8 +59,6 @@ function cabeca(topico, abas, acao, extra) {
   return '<div class="cab"><h2>' + topico.nome + '</h2>' + abas + acao + '</div>' + extra;
 }
 
-/* Blocos que dependem do que ele registrou são desenhados aqui, não no build. */
-
 /* Bloco maior que a folha (um salmo comprido) é partido entre os filhos; o resto volta para
    a fila. Se nem o primeiro filho cabe, a folha rola: texto nunca é cortado. */
 function partir(no, corpo) {
@@ -316,11 +314,6 @@ if (typeof window !== 'undefined') {
     if (CELULAR.matches && document.activeElement && document.activeElement.tagName === 'INPUT') return;
     clearTimeout(t); t = setTimeout(abrir, 180);
   });
-  // o gabarito aberto pode passar do fim da folha: ela passa a rolar em vez de cortar
-  document.addEventListener('toggle', ev => {
-    const c = ev.target.closest('#palco .corpo');
-    if (c && ev.target.open) c.classList.add('rola');
-  }, true);
   window.addEventListener('keydown', ev => {
     if (ev.target.closest && ev.target.closest('input,textarea,select')) return;
     if (ev.key === 'ArrowLeft') passo(-1);
