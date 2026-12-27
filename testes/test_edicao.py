@@ -149,9 +149,9 @@ def test_a_mensagem_do_whatsapp(topicos, abrir):
 def test_o_whatsapp_usa_o_numero_guardado_e_sem_ele_deixa_escolher(topicos, abrir):
     pagina = abrir(topicos)
     _ir(pagina, "compras")
-    assert pagina.get_attribute(".zapear", "href").startswith("https://wa.me/?text=")
+    assert pagina.get_attribute(".zapear", "href").startswith("https://api.whatsapp.com/send?text=")
     pagina.evaluate("n => { localStorage.setItem('diario.zap', n); desenhar(); }", FICTICIO)
-    assert pagina.get_attribute(".zapear", "href").startswith(f"https://wa.me/{FICTICIO}?text=")
+    assert pagina.get_attribute(".zapear", "href").startswith(f"https://api.whatsapp.com/send?phone={FICTICIO}&text=")
 
 
 def test_o_numero_vem_do_worker_so_com_o_token(topicos, abrir, monkeypatch):
