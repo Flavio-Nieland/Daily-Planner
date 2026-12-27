@@ -20,8 +20,12 @@ function textoZap(c) {
       + c.itens.filter(i => i.secao === s).map(i => '• ' + i.nome + ': ' + i.qtd).join('\n')).join('');
 }
 
-/* Sem o número (aparelho sem token), o WhatsApp abre para escolher a conversa. */
-function zapLink(c) { return 'https://wa.me/' + numeroZap() + '?text=' + encodeURIComponent(textoZap(c)); }
+/* Sem o número (aparelho sem token), o WhatsApp abre para escolher a conversa.
+   Não usar wa.me: o redirecionamento dele troca os emojis por "\uFFFD". */
+function zapLink(c) {
+  const numero = numeroZap();
+  return 'https://api.whatsapp.com/send?' + (numero ? 'phone=' + numero + '&' : '') + 'text=' + encodeURIComponent(textoZap(c));
+}
 
 function pgCompra(c) {
   if (!c.itens.length) return '<p class="vazio">Sem lista para esta compra.</p>';
