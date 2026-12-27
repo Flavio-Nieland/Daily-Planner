@@ -1,4 +1,4 @@
-"""O e-mail das 6h: horário e atividade do dia, e só (decisão dele em 2026-12-27).
+"""O e-mail das 6h: um texto curto com a previsão, horário e atividade do dia e o link do site.
 
 Sai depois de confirmar que a página publicada é a do dia; sem ela, vai um aviso curto. O nome da
 atividade leva à folha dela. Remetente, senha e destinatário vêm dos secrets GMAIL_*: o repositório
@@ -16,6 +16,7 @@ from email.message import EmailMessage
 
 import requests
 
+from planner import llm
 from planner.agenda import topicos_do_dia
 from planner.topicos import dieta, musica
 
@@ -42,6 +43,19 @@ DOMINGO = [("08:30", "Café", "dieta"), ("09:00", "Meditação", "meditacao"), (
            ("20:00", "Ajuste da semana", "resumo"), ("", "Álbum", "album")]
 SEM_HORA = [("", "Compras", "compras"), ("", "Peso", "peso")]
 
+PROMPT = """Escreva a abertura do e-mail que o Flávio lê às 6h: 2 frases curtas, até 260 caracteres no total, em
+português do Brasil. A primeira diz como fica o tempo ao longo do dia, com a mínima, a máxima e a maior chance de
+chuva. A segunda diz o que marca o dia, citando no máximo duas atividades, e só fala do tempo se ele atrapalhar ou
+ajudar algo ao ar livre. Escreva como quem conversa, sem lista. Não repita a data nem
+diga a hora das atividades: as duas já estão no e-mail. O tom é este: "Dia quente, de 21° a 29°, com sol de manhã e
+até 40% de chance de chuva no fim da tarde. A corrida pode pegar garoa, e o estudo de hoje é sobre redes."
+Informe, não motive: nada de "bom dia", elogio, cobrança, exclamação ou emoji. Não invente número nem atividade.
+
+{dia}. Previsão: {previsao}
+Atividades: {atividades}
+
+Responda SÓ com JSON neste formato: {{"abertura": "as 2 frases"}}"""
+
 TINTA, CINZA, REGUA, PAPEL = "#141209", "#514b3c", "#d8cfb6", "#fcf9f1"
 
 
@@ -58,8 +72,27 @@ def atividades(dia: date) -> list[tuple[str, str, str]]:
     return lista
 
 
+def abertura(dia: date, edicao: dict) -> str:
+    """O texto do Haiku; sem ele, a previsão que já está na folha do Tempo."""
+    folhas = {t["id"]: t for t in edicao["topicos"] if not t.get("falhou")}
+    tempo = folhas.get("tempo")
+    previsao = "não saiu hoje; não fale do tempo"
+    if tempo:
+        previsao = f'{tempo["abre"]["titulo"]}, {tempo["abre"]["meta"]}. ' + "; ".join(
+            f'{p["nome"]}: {p["faixa"]}, chuva até {max(int(h[2].rstrip("%")) for h in p["horas"])}%' for p in tempo["dados"])
+    lista = "; ".join(f"{h} {n}: {folhas.get(t, {}).get('abre', {}).get('capa', '')}".strip(" :")
+                      for h, n, t in atividades(dia))
+    try:
+        resposta = llm.gerar_json(PROMPT.format(dia=f"{DIAS[dia.weekday()]}, {dia:%d/%m}",
+                                                previsao=html.unescape(previsao), atividades=html.unescape(lista)))
+        return llm.texto(llm.campo(resposta, "abertura", "texto"))
+    except Exception as erro:                  # noqa: BLE001 — o texto nunca segura o e-mail
+        print(f"  a abertura não veio: {erro.__class__.__name__}: {erro}", file=sys.stderr)
+        return html.unescape(f'{tempo["abre"]["titulo"]} · {tempo["abre"]["meta"]}') if tempo else ""
+
+
 def _tabela(linhas: str) -> str:
-    return (f'<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:340px;'
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:460px;'
             f"background:{PAPEL};border-collapse:collapse;font-family:Georgia,'Times New Roman',serif;"
             f'color:{TINTA}">{linhas}</table>')
 
@@ -71,14 +104,20 @@ def _linha(hora: str, nome: str, topico: str) -> str:
             f'style="color:{TINTA};text-decoration:none">{html.escape(nome)}</a></td></tr>')
 
 
-def do_dia(dia: date) -> tuple[str, str, str]:
+def do_dia(dia: date, edicao: dict) -> tuple[str, str, str]:
     """(assunto, texto puro, HTML) do e-mail normal."""
     lista = atividades(dia)
     com, sem = [a for a in lista if a[0]], [a for a in lista if not a[0]]
     divisa = (f'<tr><td colspan="2" style="padding:14px 10px 4px;font-size:14px;font-style:italic;color:{CINZA};'
               f'border-bottom:1px solid {REGUA}">Sem hora marcada</td></tr>')
-    texto = "\n".join([f"{h}  {n}" for h, n, _ in com] + ["", "Sem hora marcada"] + [n for _, n, _ in sem] + ["", SITE])
-    corpo = "".join(_linha(*a) for a in com) + divisa + "".join(_linha(*a) for a in sem)
+    inicio = abertura(dia, edicao)
+    topo = (f'<tr><td colspan="2" style="padding:14px 10px 12px;font-size:16px;line-height:1.5;border-bottom:1px solid '
+            f'{TINTA}">{html.escape(inicio)}</td></tr>') if inicio else ""
+    link = (f'<tr><td colspan="2" align="center" style="padding:18px 10px"><a href="{SITE}" style="display:inline-block;'
+            f'background:{TINTA};color:{PAPEL};font-size:16px;text-decoration:none;padding:10px 24px;border-radius:3px">'
+            f'Abrir o Diário</a></td></tr>')
+    texto = "\n".join([inicio, ""] + [f"{h}  {n}" for h, n, _ in com] + ["", "Sem hora marcada"] + [n for _, n, _ in sem] + ["", SITE])
+    corpo = topo + "".join(_linha(*a) for a in com) + divisa + "".join(_linha(*a) for a in sem) + link
     return f"{DIAS[dia.weekday()]}, {dia:%d/%m}", texto, _tabela(corpo)
 
 
@@ -89,13 +128,18 @@ def de_falha(dia: date) -> tuple[str, str, str]:
                     f'<a href="{EXECUCOES}" style="color:#8a2417">Ver o motivo</a></td></tr>'))
 
 
-def no_ar(dia: date) -> bool:
-    """A página pública é a daquele dia? O parâmetro fura o cache do Pages."""
+def edicao_no_ar(dia: date) -> dict | None:
+    """A edição daquele dia, só se a página pública já for a dela. O parâmetro fura o cache do Pages."""
+    fura = {"v": int(time.time())}
     try:
-        resposta = requests.get(SITE, params={"v": int(time.time())}, timeout=30)
-    except requests.RequestException:
-        return False
-    return resposta.ok and f'"iso": "{dia.isoformat()}"' in resposta.text
+        pagina = requests.get(SITE, params=fura, timeout=30)
+        if not pagina.ok or f'"iso": "{dia.isoformat()}"' not in pagina.text:
+            return None
+        dados = requests.get(f"{SITE}{dia:%Y/%m/%d}/edicao.json", params=fura, timeout=30)
+        dados.raise_for_status()
+        return dados.json()
+    except (requests.RequestException, ValueError):
+        return None
 
 
 def enviar(assunto: str, texto: str, corpo: str) -> None:
@@ -112,18 +156,15 @@ def enviar(assunto: str, texto: str, corpo: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="O e-mail do dia")
-    ap.add_argument("acao", choices=["conferir", "enviar", "teste"])
+    ap.add_argument("acao", choices=["conferir", "enviar"])
     ap.add_argument("--data", help="AAAA-MM-DD; padrão é hoje no fuso de Brasília")
     args = ap.parse_args()
     dia = date.fromisoformat(args.data) if args.data else datetime.now(BRT).date()
 
+    edicao = edicao_no_ar(dia)
     if args.acao == "conferir":
-        return 0 if no_ar(dia) else 1
-    if args.acao == "teste":
-        assunto, texto, corpo = do_dia(dia)
-        enviar(f"Teste: {assunto}", texto, corpo)
-    else:
-        enviar(*(do_dia(dia) if no_ar(dia) else de_falha(dia)))
+        return 0 if edicao else 1
+    enviar(*(do_dia(dia, edicao) if edicao else de_falha(dia)))
     print("e-mail enviado")
     return 0
 

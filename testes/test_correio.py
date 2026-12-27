@@ -1,5 +1,6 @@
-"""O e-mail das 6h: só horário e atividade, e nunca o endereço no código."""
+"""O e-mail das 6h: o texto, a lista de horário e atividade e o link."""
 
+import html
 import re
 from datetime import date, timedelta
 
@@ -40,19 +41,46 @@ def test_simulado_prova_e_o_concurso_sai_depois():
     assert "Concurso" not in _nomes(PROVA + timedelta(days=1))
 
 
-def test_o_corpo_tem_so_hora_e_atividade():
-    assunto, _, corpo = correio.do_dia(SEG)
+EDICAO = {"topicos": [
+    {"id": "tempo", "abre": {"titulo": "23° a 30°", "meta": "Céu limpo · chuva até 26%"},
+     "dados": [{"nome": "Manhã", "faixa": "23° a 30° · Céu limpo", "horas": [["06h", "23°", "26%", "Céu limpo"]]}]},
+    {"id": "concurso", "abre": {"capa": "Redes &amp; protocolos"}}]}
+
+
+@pytest.fixture
+def haiku(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(correio.llm, "gerar_json", lambda p: prompts.append(p) or {"abertura": "Céu limpo. Dia de <redes>."})
+    return prompts
+
+
+def test_o_corpo_tem_o_texto_a_lista_e_o_link(haiku):
+    assunto, texto, corpo = correio.do_dia(SEG, EDICAO)
     assert assunto == "Segunda, 28/12"
-    visivel = re.sub(r"<[^>]+>", "|", corpo)
-    esperado = [x for h, n, _ in correio.atividades(SEG) for x in (h, n) if x] + ["Sem hora marcada"]
-    assert sorted(x for x in visivel.split("|") if x) == sorted(esperado)
-    assert f"{correio.SITE}#concurso/1" in corpo
+    visivel = [html.unescape(x) for x in re.sub(r"<[^>]+>", "|", corpo).split("|") if x]
+    lista = [x for h, n, _ in correio.atividades(SEG) for x in (h, n) if x]
+    assert sorted(visivel) == sorted(["Céu limpo. Dia de <redes>.", "Sem hora marcada", "Abrir o Diário"] + lista)
+    assert f'href="{correio.SITE}"' in corpo and f"{correio.SITE}#concurso/1" in corpo
+    assert texto.startswith("Céu limpo.") and texto.endswith(correio.SITE)
+
+
+def test_o_haiku_recebe_a_previsao_e_as_tarefas(haiku):
+    correio.do_dia(SEG, EDICAO)
+    assert "chuva até 26%" in haiku[0] and "08:00 Concurso: Redes & protocolos" in haiku[0]
+
+
+def test_sem_o_haiku_o_email_sai_com_a_previsao(monkeypatch):
+    def cai(p):
+        raise RuntimeError("limite")
+    monkeypatch.setattr(correio.llm, "gerar_json", cai)
+    assert "23° a 30° · Céu limpo · chuva até 26%" in correio.do_dia(SEG, EDICAO)[2]
+    assert "Meditação" in correio.do_dia(SEG, {"topicos": [{**EDICAO["topicos"][0], "falhou": True}]})[2]
 
 
 @pytest.mark.parametrize("pagina,saiu", [('"iso": "2026-12-31"', True), ('"iso": "2026-12-30"', False)])
-def test_so_manda_a_lista_com_a_edicao_do_dia_no_ar(monkeypatch, pagina, saiu):
+def test_so_manda_a_lista_com_a_edicao_do_dia_no_ar(monkeypatch, haiku, pagina, saiu):
     enviados = []
-    resposta = type("R", (), {"ok": True, "text": pagina})
+    resposta = type("R", (), {"ok": True, "text": pagina, "json": lambda s: EDICAO, "raise_for_status": lambda s: None})()
     monkeypatch.setattr(correio.requests, "get", lambda *a, **k: resposta)
     monkeypatch.setattr(correio, "enviar", lambda *a: enviados.append(a[0]))
     monkeypatch.setattr("sys.argv", ["correio", "enviar", "--data", "2026-12-31"])
