@@ -1,12 +1,15 @@
-/* Acorda o build da edição na hora certa: o cron do Cloudflare chama o workflow do GitHub,
-   cujo `schedule` próprio chega a atrasar sete horas. */
+/* Acorda o build da edição e o e-mail na hora certa: o cron do Cloudflare chama o workflow do
+   GitHub, cujo `schedule` próprio chega a atrasar sete horas. */
 
-const WORKFLOW =
-  "https://api.github.com/repos/Flavio-Nieland/Daily-Planner/actions/workflows/edicao.yml/dispatches";
+const WORKFLOWS = "https://api.github.com/repos/Flavio-Nieland/Daily-Planner/actions/workflows";
 
-export async function acordar(env, buscar = fetch) {
+// 06:00 de Brasília, igual ao `wrangler.toml`; qualquer outro cron é da edição
+const CRON_EMAIL = "0 9 * * *";
+
+export async function acordar(env, cron, buscar = fetch) {
+  const arquivo = cron === CRON_EMAIL ? "email.yml" : "edicao.yml";
   if (!env.GITHUB_TOKEN) throw new Error("falta o secret GITHUB_TOKEN");
-  const resposta = await buscar(WORKFLOW, {
+  const resposta = await buscar(`${WORKFLOWS}/${arquivo}/dispatches`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
