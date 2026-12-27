@@ -1,0 +1,17 @@
+{
+  "capa": "Umidade 1/3: LED piscando no ESP32 via Wokwi",
+  "passos": [
+    [
+      "Monte o circuito",
+      "Em 15 min, ligue um LED ao GPIO 2 com resistor de 220 Ω em série até o GND no Wokwi."
+    ],
+    [
+      "Implemente blink",
+      "Em 40 min, programe pinMode no setup() e, no loop(), 500 ms ligado e 500 ms desligado."
+    ],
+    [
+      "10 piscadas",
+      "Em 10 min, rode a simulação e confirme 10 piscadas completas no LED."
+    ]
+  ]
+}

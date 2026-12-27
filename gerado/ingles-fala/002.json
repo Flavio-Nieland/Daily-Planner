@@ -1,0 +1,30 @@
+{
+  "expressoes": [
+    {
+      "frase": "Hi, could I get a medium latte, please?",
+      "quando": "Para abrir o pedido de forma educada e direta. 'Could I get' é o jeito natural de pedir no balcão, mais comum que 'I want'."
+    },
+    {
+      "frase": "Sorry, could you say that again?",
+      "quando": "Quando não entendeu o que o atendente falou por causa do barulho. É a frase mais útil para não passar vergonha."
+    },
+    {
+      "frase": "For here or to go?",
+      "quando": "É a pergunta que o atendente vai fazer. Responda 'For here' se for consumir no local ou 'To go' para levar embora."
+    },
+    {
+      "frase": "Can I get that with oat milk?",
+      "quando": "Para personalizar o pedido, como trocar o tipo de leite. Você pode usar essa estrutura com qualquer ingrediente ou adicional."
+    },
+    {
+      "frase": "Can I get your name for the order?",
+      "quando": "Quando o atendente pergunta seu nome para chamar pelo pedido. Basta dizer seu primeiro nome, e se preferir, soletre-o devagar."
+    },
+    {
+      "frase": "That's all, thanks!",
+      "quando": "Para encerrar o pedido quando o atendente perguntar se precisa de mais alguma coisa. É uma forma simples e educada de finalizar."
+    }
+  ],
+  "exercicio": "Diga em voz alta, como se estivesse no balcão: 'Hi, could I get a medium latte, please? For here.' Você saiu bem se o atendente responder sem pedir para repetir, ou se conseguir responder à pergunta do nome sem precisar de ajuda.",
+  "cuidado": "Evite traduzir 'Eu quero um café' como 'I want a coffee', que soa brusco e exigente no balcão; prefira 'Could I get...'."
+}

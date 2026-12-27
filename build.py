@@ -14,9 +14,9 @@ from pathlib import Path
 from planner import acervo, estado, falha, render
 from planner.agenda import NOMES, topicos_do_dia
 from planner.paginacao import medir
-from planner.topicos import (album, alongamento, biblia, comida, corrida, dieta, fazenda,
-                             ingles, jogo, livros, musica, peso, pilates, programacao, resumo,
-                             tempo, treino, xadrez)
+from planner.topicos import (album, alongamento, biblia, comida, concurso, corrida, dieta,
+                             engenharia, fazenda, ingles, listas, livros, lol, meditacao, musica,
+                             peso, programacao, resumo, tempo, treino, xadrez)
 
 BRT = timezone(timedelta(hours=-3))
 DOCS = Path(__file__).resolve().parent / "docs"
@@ -28,22 +28,26 @@ SEM_ONTEM = {"tempo", "treino", "alongamento"}
 GERADORES = {
     "tempo": lambda dia, est: tempo.caderno(),
     "peso": lambda dia, est: peso.caderno(dia),
-    "corrida": lambda dia, est: corrida.blocos(dia, est),
-    "xadrez": lambda dia, est: xadrez.blocos(dia, est),
+    "corrida": lambda dia, est: corrida.caderno(dia, est),
+    "xadrez": lambda dia, est: xadrez.caderno(dia, est),
     "comida": lambda dia, est: comida.blocos(dia, est),
     "album": lambda dia, est: album.caderno(dia, est),
     "dieta": lambda dia, est: dieta.caderno(dia),
     "compras": lambda dia, est: dieta.caderno_compras(dia),
     "biblia": lambda dia, est: biblia.blocos(dia),
     "alongamento": lambda dia, est: alongamento.caderno(dia),
-    "pilates": lambda dia, est: pilates.blocos(),
     "treino": lambda dia, est: treino.caderno(dia),
-    "musica": lambda dia, est: musica.blocos(dia, est),
-    "programacao": lambda dia, est: programacao.blocos(dia, est),
-    "livros": lambda dia, est: livros.blocos(dia, est),
-    "ingles": lambda dia, est: ingles.blocos(dia, est),
-    "jogo": lambda dia, est: jogo.blocos(dia, est),
-    "fazenda": lambda dia, est: fazenda.blocos(dia, est),
+    "musica": lambda dia, est: musica.caderno(dia, est),
+    "programacao": lambda dia, est: programacao.caderno(dia, est),
+    "livros": lambda dia, est: livros.caderno(dia, est),
+    "ingles": lambda dia, est: ingles.caderno(dia, est),
+    "meditacao": lambda dia, est: meditacao.caderno(dia),
+    "concurso": lambda dia, est: concurso.caderno(dia, est),
+    "engenharia": lambda dia, est: engenharia.caderno(dia, est),
+    "lol": lambda dia, est: lol.caderno(dia),
+    "jogos": lambda dia, est: listas.caderno("jogos", dia),
+    "series": lambda dia, est: listas.caderno("series", dia),
+    "fazenda": lambda dia, est: fazenda.caderno(dia, est),
 }
 
 

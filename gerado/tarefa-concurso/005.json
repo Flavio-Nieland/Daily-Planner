@@ -1,0 +1,17 @@
+{
+  "capa": "Estruturas lógicas: resumo de memória e 20 questões FURB",
+  "passos": [
+    [
+      "Resumo sem consulta",
+      "Escreva de memória um quadro comparando condição necessária e condição suficiente, com exemplo para cada um."
+    ],
+    [
+      "Compare temporal e sequencial",
+      "Em 5 min, monte um quadro de raciocínio temporal versus sequencial, com um exemplo de cada, sem consultar."
+    ],
+    [
+      "20 questões FURB",
+      "Resolva 20 questões de estruturas lógicas e dedução, de provas FURB ou de bancas semelhantes, marcando os erros."
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "capa": "Redes: quadro de memória e 20 questões FURB",
+  "passos": [
+    [
+      "Quadro de memória",
+      "Em 15 min, sem consulta, compare HTTP/1.1, HTTP/2 e HTTP/3; FTP, SFTP e SSH; TLS e SSL."
+    ],
+    [
+      "20 questões FURB",
+      "Em 40 min, resolva 20 questões FURB do tema; se faltarem, complete com questões de outras bancas."
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "capa": "Quadro de memória e 20 questões da FURB",
+  "passos": [
+    [
+      "Quadro de memória",
+      "Em 15 min, sem consulta: compare AES, RSA, ECC, SHA-256 e BCrypt por tipo, chave, uso e finalidade."
+    ],
+    [
+      "20 questões",
+      "Resolva 20 questões da FURB sobre o tema em 40 min, sem consultar o material."
+    ]
+  ]
+}

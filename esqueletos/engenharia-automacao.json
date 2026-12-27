@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Revisão de CLP e ambiente OpenPLC"
+  },
+  {
+    "titulo": "Ladder: contatos, bobinas e selos"
+  },
+  {
+    "titulo": "Ladder: temporizadores e contadores"
+  },
+  {
+    "titulo": "Texto estruturado: tipos e variáveis"
+  },
+  {
+    "titulo": "Texto estruturado: laços e funções"
+  },
+  {
+    "titulo": "Blocos funcionais e boas práticas"
+  },
+  {
+    "titulo": "Sinais analógicos e escalonamento"
+  },
+  {
+    "titulo": "Modbus RTU e TCP: fundamentos"
+  },
+  {
+    "titulo": "Modbus: mapeamento e diagnóstico"
+  },
+  {
+    "titulo": "PROFINET e EtherNet/IP: visão geral"
+  },
+  {
+    "titulo": "Topologias e endereçamento em redes"
+  },
+  {
+    "titulo": "OPC UA: modelo e comunicação"
+  },
+  {
+    "titulo": "SCADA: telas, tags e alarmes"
+  },
+  {
+    "titulo": "SCADA: históricos e tendências"
+  },
+  {
+    "titulo": "Malha de controle e resposta ao degrau"
+  },
+  {
+    "titulo": "Sintonia de PID: Ziegler-Nichols"
+  },
+  {
+    "titulo": "Sintonia de PID: Cohen-Coon e CHR"
+  },
+  {
+    "titulo": "Instrumentação: sensores e transmissores"
+  },
+  {
+    "titulo": "Instrumentação: calibração e incerteza"
+  },
+  {
+    "titulo": "Segurança funcional: IEC 61508 e SIL"
+  }
+]

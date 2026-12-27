@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* capa: só a data */
 .mast{flex:0 0 auto;text-align:center;border-bottom:3px double var(--ink);padding:4px 0 10px}
-.mast h1,.cab h2,.abre h3,.ref h3,.lp h3,.b-n,.pz-n,.ldata strong,.barra-nav .menu-nome{font-family:"Bodoni MT",Didot,Georgia,serif;font-weight:700}
+.mast h1,.cab h2,.abre h3,.ref h3,.lp h3,.b-n,.passos b,.pz-n,.ldata strong,.barra-nav .menu-nome{font-family:"Bodoni MT",Didot,Georgia,serif;font-weight:700}
 .mast h1{font-size:36px;line-height:1}
 
 /* fila de tópicos e cabeçalho */
@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .barra-nav button{background:none;border:0;cursor:pointer;white-space:nowrap}
 .barra-nav .menu,.barra-nav .menu-nome{display:none}
 .topicos{display:flex;flex:1 1 auto;justify-content:space-between;min-width:0}
-.topicos button{font-size:13.5px;padding:7px 4px;color:var(--ink2);border-bottom:2px solid transparent}
+.topicos button{font-size:12.5px;padding:7px 2px;color:var(--ink2);border-bottom:2px solid transparent}
 .topicos button:hover{color:var(--ink)}
 .topicos button[aria-current="true"]{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}
 .cab{flex:0 0 auto;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;border-bottom:3px double var(--ink);padding:4px 2px 5px}
@@ -103,16 +103,8 @@ ol.lista li{padding:1px 0}
 .destaque-texto{font-size:1.25em;line-height:1.35;margin-top:2px}
 .bloco.falhou{border:1.5px solid var(--accent);padding:9px 11px}
 .bloco.falhou h4{color:var(--accent);border-bottom-color:var(--accent)}
-.indicacao{border-left:3px solid var(--accent);padding-left:10px}
-.naoconferida{font-size:.7em;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 4px;white-space:nowrap;font-weight:400}
-.proximo{border-top:1px solid var(--rule);padding-top:5px;margin-top:6px}
-.proximo:first-of-type{border-top:0;padding-top:0;margin-top:2px}
-.lances{font-family:"Courier New",monospace;font-size:.95em;line-height:1.5}
 .pergunta{font-size:1.2em;line-height:1.35;font-style:italic}
 .frase{font-style:italic;cursor:pointer;border-bottom:1px dotted var(--ink)}
-.ouvir{color:inherit}
-.gabarito{font-size:.93em;line-height:1.5;margin-top:4px}
-details summary{cursor:pointer;color:var(--accent);margin-top:3px}
 .verso{font-size:1.02em;line-height:1.5;text-indent:1.2em}
 .verso:first-of-type{text-indent:0}
 .citacao{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 0;
@@ -132,11 +124,14 @@ details summary{cursor:pointer;color:var(--accent);margin-top:3px}
 .b-l li,.ficha li,.dia li{flex:1 0 auto;display:flex;border-bottom:1px solid var(--rule)}
 .b-l li:last-child,.ficha li:last-child{border-bottom:0}
 .b-l button,.dia button{background:none;border:0;text-align:left;width:100%;cursor:pointer}
-.b-l button{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center;padding:5px 8px}
-.b-n{font-size:25px;line-height:1.1}.b-x{font-size:17px;line-height:1.3}
+.b-l button{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center;padding:1px 8px}
+.b-n{font-size:20px;line-height:1.1}.b-x{font-size:16px;line-height:1.2}
 .b-l button:hover,.dia button:hover{background:rgba(20,18,9,.05)}.b-l button:hover .b-n{color:var(--accent)}
 .ficha li{display:grid;grid-template-columns:minmax(0,1fr) 8em 12em;gap:16px;align-items:center;padding:.45em 8px;font-size:1.1em}
 .ficha b{font-size:1.15em}
+.passos{list-style:none;margin:0;padding:0;flex:1 0 auto;display:flex;flex-direction:column}
+.passos li{flex:1 0 auto;max-height:9em;display:grid;grid-template-columns:9em minmax(0,1fr);gap:26px;align-items:center;align-content:center;padding:.6em 8px;border-bottom:1px solid var(--rule);font-size:1.12em}
+.passos li:last-child{border-bottom:0}.passos b{font-size:1.35em;line-height:1.1}
 .dia button{display:grid;grid-template-columns:3.4em 9.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:.45em 8px}
 .dia i{font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums}.dia b{font-size:1.2em;line-height:1.25}.dn{color:var(--ink2)}
 .soma{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:10px 8px 2px}.soma b{font-size:1.25em}.soma span{color:var(--ink2)}
@@ -207,9 +202,9 @@ table.horas td:last-child{color:var(--ink2);font-size:.9em;text-align:right}
   .ldata{padding:3px 2px}.ldata strong{font-size:19px}
   .corpo{padding:8px 0 6px}
   .corpo.pagina{padding:8px 2px 4px;line-height:1.32}
-  .corpo.pagina.capa>.b-l{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:0 28px}
+  .corpo.pagina.capa>.b-l{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:0 28px}
   .b-l li:last-child{border-bottom:1px solid var(--rule)}
-  .b-l button{grid-template-columns:minmax(0,1fr);gap:0;align-content:center;padding:2px 4px}.b-n{font-size:19px}.b-x{font-size:13.5px;line-height:1.2}
+  .b-l button{grid-template-columns:minmax(0,1fr);gap:0;align-content:center;padding:0 4px}.b-n{font-size:17px}.b-x{font-size:13.5px;line-height:1.2}
   .pagina .pares li{padding:.12em 0}.pagina .merc .pares li{padding:.02em 0}.merc section{padding-bottom:.5em}.pagina .rot{margin-bottom:3px}
   .ref h3{margin-bottom:6px;font-size:1.9em}
   .pz-n{font-size:42px}
@@ -239,10 +234,10 @@ table.horas td:last-child{color:var(--ink2);font-size:.9em;text-align:right}
   .corpo,.corpo.rola{column-count:1;column-rule:0;overflow:visible;font-size:17px;padding:16px 0 24px}
   .corpo>*{margin-bottom:26px}
   .corpo.pagina{display:block;overflow:visible;font-size:17px;padding:16px 0 24px}
-  .campo button,summary{min-height:44px}
-  summary{display:flex;align-items:center}
+  .campo button{min-height:44px}
   .campo input{min-height:44px;font-size:18px}
   .b-l button{grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 0}.b-n{font-size:23px}.b-x{font-size:16px}
+  .passos li{grid-template-columns:minmax(0,1fr);gap:3px;padding:14px 0;font-size:17px;max-height:none;flex:none}.passos b{font-size:22px}
   .ficha li{grid-template-columns:auto 1fr;gap:2px 14px;padding:13px 0;font-size:16px}.ficha b{grid-column:1/3;font-size:19px}.ficha li span{color:var(--ink2)}
   .dia button{grid-template-columns:auto 1fr auto;gap:2px 10px;padding:12px 0;min-height:64px}.dia b{grid-row:2;grid-column:1/4;font-size:18px}
   .corpo.pagina>.tres,.duas,.lp{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 0}

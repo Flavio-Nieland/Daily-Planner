@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Umidade 1/3: GPIO e blink no ESP32"
+  },
+  {
+    "titulo": "Umidade 2/3: leitura analógica do solo"
+  },
+  {
+    "titulo": "Umidade 3/3: alarme de solo seco funcionando"
+  },
+  {
+    "titulo": "Irrigação 1/4: relé e bomba no Wokwi"
+  },
+  {
+    "titulo": "Irrigação 2/4: lógica com histerese"
+  },
+  {
+    "titulo": "Irrigação 3/4: agendamento com RTC"
+  },
+  {
+    "titulo": "Irrigação 4/4: automática funcionando"
+  },
+  {
+    "titulo": "Reservatório 1/3: sensor ultrassônico"
+  },
+  {
+    "titulo": "Reservatório 2/3: média móvel e filtro"
+  },
+  {
+    "titulo": "Reservatório 3/3: painel de nível OK"
+  },
+  {
+    "titulo": "Estufa 1/4: sensor DHT22 de clima"
+  },
+  {
+    "titulo": "Estufa 2/4: display OLED com dados"
+  },
+  {
+    "titulo": "Estufa 3/4: ventilação com histerese"
+  },
+  {
+    "titulo": "Estufa 4/4: controle climático funcionando"
+  },
+  {
+    "titulo": "Cerca 1/3: sensor PIR de presença"
+  },
+  {
+    "titulo": "Cerca 2/3: sirene e registro de eventos"
+  },
+  {
+    "titulo": "Cerca 3/3: perímetro com alarme funcionando"
+  },
+  {
+    "titulo": "IoT 1/3: Wi-Fi e publicação MQTT"
+  },
+  {
+    "titulo": "IoT 2/3: dashboard remoto da fazenda"
+  },
+  {
+    "titulo": "IoT 3/3: monitoramento remoto funcionando"
+  }
+]

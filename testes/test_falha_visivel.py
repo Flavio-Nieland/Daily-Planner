@@ -18,7 +18,7 @@ def hoje(tmp_path, monkeypatch):
     # só o Tempo nesta edição: o assunto aqui é a falha, não os outros tópicos — e assim
     # nenhum gerador de verdade sai chamando rede durante o teste
     monkeypatch.setattr(build, "GERADORES", {"tempo": build.GERADORES["tempo"]})
-    return date(2026, 8, 19)
+    return date(2026, 12, 29)
 
 
 def _quebrado(_dia, _estado):
@@ -50,7 +50,7 @@ def test_falha_reaproveita_o_dado_de_ontem(hoje, monkeypatch):
     topicos, _ = build.montar_topicos(hoje)
     blocos = next(t for t in topicos if t["id"] == "ingles")["blocos"]
 
-    assert "18/08" in blocos[1]
+    assert "28/12" in blocos[1]
     assert "não é o dado de hoje" in blocos[1]
     assert "<div>aula de ontem</div>" in blocos
 

@@ -16,7 +16,7 @@ o dia foi feito — quem decide em que sessão ele está é o build, olhando a a
 
 from datetime import date
 
-from planner.agenda import topicos_do_dia
+from planner.agenda import INICIO, topicos_do_dia
 
 SECAO = "feito"
 
@@ -26,7 +26,7 @@ def chave(topico: str, dia: date) -> str:
 
 
 def na_edicao(topico: str, dia: date) -> bool:
-    return topico in topicos_do_dia(dia)
+    return dia >= INICIO and topico in topicos_do_dia(dia)
 
 
 def conclusoes(estado: dict, topico: str, antes_de: date) -> list[date]:
@@ -52,29 +52,15 @@ def conclusoes(estado: dict, topico: str, antes_de: date) -> list[date]:
     return sorted(dias)
 
 
-def posicao(estado: dict, topico: str, inicial: int, total: int, antes_de: date) -> int:
-    """A sessão da vez: a seguinte à última marcada como feita, sem passar do total."""
-    return min(inicial + len(conclusoes(estado, topico, antes_de)), total)
+def posicao(estado: dict, topico: str, inicial: int, total: int, antes_de: date,
+            dias: set[int] | None = None) -> int:
+    """A sessão da vez: a seguinte à última marcada como feita, sem passar do total.
 
-
-# ---- trilhas: cada uma com ponteiro próprio, andando independente da outra ----
-
-def trilha_da_vez(estado: dict, topico: str, ordem: list[str], antes_de: date) -> str:
-    """A trilha que aparece hoje. A rotação anda a cada conclusão do tópico."""
-    return ordem[len(conclusoes(estado, topico, antes_de)) % len(ordem)]
-
-
-def posicao_trilha(estado: dict, topico: str, ordem: list[str], trilha: str,
-                   inicial: int, total: int, antes_de: date) -> int:
-    """Quantas vezes aquela trilha específica já foi concluída, mais a posição inicial.
-
-    A i-ésima conclusão do tópico pertence à trilha `ordem[i % len(ordem)]` — é assim que
-    o ponteiro de uma trilha anda sem mexer no da outra.
+    `dias` restringe a contagem a dias da semana: é o que dá ponteiro próprio a cada
+    instrumento da Música e a cada trilha da Engenharia e do Xadrez.
     """
-    indice = ordem.index(trilha)
-    feitas = sum(1 for i in range(len(conclusoes(estado, topico, antes_de)))
-                 if i % len(ordem) == indice)
-    return min(inicial + feitas, total)
+    feitas = [d for d in conclusoes(estado, topico, antes_de) if dias is None or d.weekday() in dias]
+    return min(inicial + len(feitas), total)
 
 
 # ---- decisões com veredito: comida, onde o prato pode voltar para revisão ----

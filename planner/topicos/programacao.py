@@ -9,10 +9,9 @@ Descartado o `get_programming_plan()`, que sorteava tema por dia (RAG numa terç
 sexta): amplitude sem acúmulo era exatamente o problema.
 """
 
-import html
 from datetime import date
 
-from planner import conteudo, esqueleto, llm, progressao
+from planner import conteudo, esqueleto, llm, progressao, tarefa
 
 TOPICO = "programacao"
 SECAO = "dominio"
@@ -28,19 +27,9 @@ nada. Respeite dependências reais: árvore binária de busca antes de AVL, AVL 
 Responda SÓ com JSON neste formato:
 {"itens": [{"titulo": "nome do tópico", "depende": ["nome exato de outro tópico"]}]}"""
 
-PROMPT_AULA = """Você escreve a folha de programação de um jornal pessoal, em português do Brasil.
-O tópico de hoje é: "{titulo}".
+PROMPT = """Estudo de fundamentos de computação. Tema: {titulo}.
 {contexto}
-
-Responda SÓ com JSON neste formato:
-{{
-  "porque": "string, 3 frases: o problema que isso resolve e por que foi inventado",
-  "implemente": "string, 3 frases: um exercício de mão, do zero, em Python, sem biblioteca",
-  "antes": "string, de onde isso vem — o conceito anterior e o que ele deixou pronto",
-  "depois": "string, para onde isso leva — o que passa a ser possível depois",
-  "gancho": "string, 1 frase: onde isso aparece na prática, tipo 'é por isso que índice de banco é B-tree e não hash'"
-}}
-Sem markdown e sem texto fora do JSON."""
+Um dos passos é implementar algo do zero em Python, sem biblioteca, e o último é testar o que fez."""
 
 
 def _esqueleto() -> list[dict]:
@@ -75,18 +64,12 @@ def liberados(itens: list[dict], feitos: set[str]) -> list[dict]:
             and all(d in feitos for d in i["depende"] if d in conhecidos)]
 
 
-def _aula(titulo: str, feitos: set[str]) -> dict:
-    def gerar():
-        contexto = (f"Ele já concluiu: {', '.join(sorted(feitos)[:12])}. Apoie-se nisso."
-                    if feitos else "É o primeiro tópico dele.")
-        bruto = llm.gerar_json(PROMPT_AULA.format(titulo=titulo, contexto=contexto))
-        return {c: llm.texto(llm.campo(bruto, c, alt, padrao=""))
-                for c, alt in [("porque", "por_que"), ("implemente", "exercicio"),
-                               ("antes", "vem_de"), ("depois", "leva_a"), ("gancho", "pratica")]}
-
-    # a chave do cache é a posição do tópico no esqueleto, então a aula é estável
-    posicao = _posicao_no_esqueleto(titulo)
-    return conteudo.obter("programacao", posicao, gerar)
+def _tarefa(titulo: str, feitos: set[str]) -> dict:
+    contexto = (f"Ele já concluiu: {', '.join(sorted(feitos)[:12])}. Apoie-se nisso."
+                if feitos else "É o primeiro tema dele.")
+    # a chave do cache é a posição do tópico no esqueleto, então a tarefa é estável
+    return conteudo.obter("tarefa-programacao", _posicao_no_esqueleto(titulo), lambda: tarefa.gerar(
+        PROMPT.format(titulo=titulo, contexto=contexto), 105))
 
 
 def _posicao_no_esqueleto(titulo: str) -> int:
@@ -96,7 +79,7 @@ def _posicao_no_esqueleto(titulo: str) -> int:
     return 1
 
 
-def blocos(dia: date, estado: dict) -> dict:
+def caderno(dia: date, estado: dict) -> dict:
     itens = _esqueleto()
     feitos = concluidos(estado, dia)
     fila = liberados(itens, feitos)
@@ -104,30 +87,12 @@ def blocos(dia: date, estado: dict) -> dict:
     if not fila:
         pendentes = [i for i in itens if i["titulo"] not in feitos]
         if not pendentes:
-            return {"blocos": [], "abre": {"titulo": "Currículo concluído",
-                                           "meta": f"{len(itens)} de {len(itens)}",
-                                           "capa": "Currículo concluído"}}
+            return tarefa.folha("Currículo concluído", [], meta=f"{len(itens)} de {len(itens)}")
         faltando = sorted({d for i in pendentes for d in i["depende"] if d not in feitos})
-        lista = html.escape(", ".join(faltando[:6]), quote=False)
-        return {"blocos": [f'<div class="bloco"><h4>Falta concluir</h4><p>{lista}</p></div>'],
-                "abre": {"titulo": "Nenhum tópico liberado", "capa": "Nenhum tópico liberado"}}
+        return tarefa.folha("Nenhum tópico liberado", [["Falta concluir", ", ".join(faltando[:6])]])
 
     titulo = fila[0]["titulo"]
-    aula = {k: html.escape(v, quote=False) for k, v in _aula(titulo, feitos).items()}
-
-    partes = [
-        f'<div class="bloco"><h4>Por que existe</h4><p>{aula["porque"]}</p></div>',
-        f'<div class="bloco"><h4>Implemente</h4><p>{aula["implemente"]}</p></div>',
-        f'<div class="bloco"><h4>Antes e depois</h4><p><b>Antes:</b> {aula["antes"]}</p>'
-        f'<p><b>Depois:</b> {aula["depois"]}</p></div>',
-    ]
-    if aula["gancho"]:
-        partes.append(f'<div class="bloco"><h4>Na prática</h4><p>{aula["gancho"]}</p></div>')
-
-    return {"blocos": partes, "abre": {
-        "titulo": titulo,
-        "meta": f"{len(feitos) + 1} de {len(itens)}",
-        "capa": titulo,
-        "avancar": {"secao": SECAO, "chave": f"cc:{titulo}",
-                    "valor": {"dia": dia.isoformat(), "veredito": "concluido"}},
-    }}
+    t = _tarefa(titulo, feitos)
+    return tarefa.folha(titulo, t["passos"], meta=f"{len(feitos) + 1} de {len(itens)}", capa=t["capa"],
+                        avancar={"secao": SECAO, "chave": f"cc:{titulo}",
+                                 "valor": {"dia": dia.isoformat(), "veredito": "concluido"}})

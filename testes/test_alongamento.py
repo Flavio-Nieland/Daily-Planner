@@ -7,11 +7,12 @@ import pytest
 from planner.topicos import alongamento
 
 SEGUNDA, TERCA, QUARTA, QUINTA, SEXTA = (date(2026, 8, d) for d in (17, 18, 19, 20, 21))
+SABADO, DOMINGO = date(2026, 8, 22), date(2026, 8, 23)
 
 
 def test_pernas_na_segunda_quarta_e_sexta_quadril_na_terca_e_quinta():
-    assert [alongamento.bloco_do_dia(d) for d in (SEGUNDA, QUARTA, SEXTA)] == [alongamento.BLOCO_A] * 3
-    assert [alongamento.bloco_do_dia(d) for d in (TERCA, QUINTA)] == [alongamento.BLOCO_B] * 2
+    assert [alongamento.bloco_do_dia(d) for d in (SEGUNDA, QUARTA, SEXTA, SABADO)] == [alongamento.BLOCO_A] * 4
+    assert [alongamento.bloco_do_dia(d) for d in (TERCA, QUINTA, DOMINGO)] == [alongamento.BLOCO_B] * 3
 
 
 def _nomes(dia):

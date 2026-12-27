@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 
 import build
-from planner import conteudo, render
+from planner import conteudo, render, tarefa
 from planner.topicos import alongamento, biblia, dieta, livros, peso, resumo
 
 DIA = date(2026, 8, 18)          # terça
@@ -54,13 +54,13 @@ def topicos(tmp_path, monkeypatch):
                  ("alongamento", alongamento.caderno(DIA)),
                  ("treino", {"caderno": "treino", "abre": {"titulo": "Pernas", "capa": "Pernas"},
                              "dados": [["Agachamento com barra livre", "4 séries", "8 a 12 repetições"]] * 6}),
-                 ("xadrez", {"blocos": ['<div class="bloco" data-vivo="elo"></div>'],
-                             "abre": {"titulo": "Ruy Lopez", "capa": "Ruy Lopez",
-                                      "avancar": {"secao": "feito", "chave": f"xadrez:{DIA}", "valor": True}}}),
+                 ("xadrez", tarefa.folha("Ruy Lopez", [["15 puzzles", "Detalhe comprido. " * 6]] * 4,
+                                          avancar=tarefa.feito("xadrez", DIA), elo=True)),
+                 ("ingles", tarefa.folha("Pedir <b>", [["Repita", "Ouça.", ['Say "it" again', "Two"]]])),
                  ("programacao", {"blocos": [], "abre": {"titulo": "A <b> & o resto", "capa": "A <b> & o resto",
                                   "avancar": {"secao": "dominio", "chave": "cc:A <b>",
                                               "valor": {"dia": DIA.isoformat(), "veredito": "concluido"}}}}),
-                 ("livros", livros.blocos(DIA, {}))]
+                 ("livros", livros.caderno(DIA, {}))]
     return [build._folha(tid, c) for tid, c in conteudos]
 
 
@@ -203,6 +203,25 @@ def test_o_elo_anotado_entra_na_curva_na_hora(topicos, abrir):
     assert pagina.locator("#palco .elo circle").count() == 2
     assert pagina.text_content("#palco .destaque") == "1240"
     assert pagina.evaluate("enviados") == [["elo", "2026-08-18", 1240]]
+
+
+def test_a_tarefa_escapa_o_texto_e_deixa_ouvir_a_frase(topicos, abrir):
+    pagina = abrir(topicos)
+    _ir(pagina, "ingles")
+    assert pagina.text_content(".abre h3") == "Pedir <b>"
+    assert pagina.locator(".frase").first.get_attribute("data-falar") == 'Say "it" again'
+
+
+def test_a_capa_cabe_sem_rolar_no_dia_mais_cheio(abrir):
+    """Quinta tem 16 linhas: na tela do notebook e no zoom de 200% nada pode rolar."""
+    from planner.agenda import topicos_do_dia
+    cheia = [build._folha("resumo", resumo.caderno(DIA))] + [
+        build._folha(t, tarefa.folha("Título", [["Faça", "isto"]], capa="Uma linha de capa com uns sessenta caracteres de texto aqui"))
+        for t in topicos_do_dia(date(2026, 12, 31))[1:]]
+    for tela in TELAS[:3]:
+        pagina = abrir(cheia, tela=tela)
+        sobra = pagina.evaluate("(() => { const c = document.querySelector('#palco .corpo'); return c.scrollHeight - c.clientHeight; })()")
+        assert sobra <= 2, tela
 
 
 def test_pedir_outro_estilo(topicos, abrir):

@@ -14,3 +14,10 @@ CADERNOS.alongamento = {
   paginas: topico => [{ f: () => '<div class="duas">' + topico.dados.map(s => '<section><div class="rot">' + s.titulo + '</div><ul class="pares">'
     + s.itens.map(([nome, dose]) => '<li><span>' + nome + '</span><i>' + dose + '</i></li>').join('') + '</ul></section>').join('') + '</div>' }],
 };
+
+/* A folha de tarefa: poucos passos curtos, em texto cru. O Xadrez leva o Elo embaixo. */
+CADERNOS.tarefa = {
+  paginas: topico => [{ f: () => '<ol class="passos">' + topico.dados.passos.map(([oque, detalhe, frases]) => '<li><b>' + esc(oque)
+    + '</b><span>' + esc(detalhe) + (frases || []).map(x => '<br><span class="frase" data-falar="' + esc(x) + '">' + esc(x) + '</span>').join('')
+    + '</span></li>').join('') + '</ol>' + (topico.dados.elo ? blocoElo() : '') }],
+};

@@ -8,7 +8,7 @@
    Desde 2026-11-03 há dois tipos de tópico:
    - o tópico de BLOCOS, que a paginação distribui em folhas por transbordo (o de sempre);
    - o CADERNO, com diagramação própria (Dieta, Compras, Álbum, Peso, Tempo, Treino,
-     Alongamento e a capa). Quem desenha cada página é cadernos.js; aqui só se navega. A queixa que deu
+     Alongamento, as tarefas e a capa). Quem desenha cada página é cadernos.js; aqui só se navega. A queixa que deu
      origem: a folha da Dieta com as cinco refeições juntas ficava poluída.
 
    Navegação: ←/→ passam as páginas (atravessando tópicos), ↑/↓ trocam de tópico, as
@@ -59,9 +59,6 @@ function cabeca(topico, abas, acao, extra) {
   return '<div class="cab"><h2>' + topico.nome + '</h2>' + abas + acao + '</div>' + extra;
 }
 
-/* Blocos que dependem do que ele registrou são desenhados aqui, não no build. */
-function vivos(blocos) { return blocos.map(h => h.includes('data-vivo="elo"') ? blocoElo() : h); }
-
 /* Bloco maior que a folha (um salmo comprido) é partido entre os filhos; o resto volta para
    a fila. Se nem o primeiro filho cabe, a folha rola: texto nunca é cortado. */
 function partir(no, corpo) {
@@ -95,7 +92,7 @@ function __paginar() {
   const folhas = [];
   if (CELULAR.matches) {
     EDICAO.topicos.forEach((t, ti) => {
-      if (!ehCaderno(t)) folhas.push({ topico: ti, blocos: t.blocos.map((_, i) => i), htmls: vivos(t.blocos), cont: 0 });
+      if (!ehCaderno(t)) folhas.push({ topico: ti, blocos: t.blocos.map((_, i) => i), htmls: t.blocos, cont: 0 });
     });
     return folhas;
   }
@@ -106,7 +103,7 @@ function __paginar() {
   corpo.style.setProperty('--fs', BASE_FS + 'px');
   EDICAO.topicos.forEach((topico, ti) => {
     if (ehCaderno(topico)) return;
-    const fila = vivos(topico.blocos).map((html, i) => ({ i, html }));
+    const fila = topico.blocos.map((html, i) => ({ i, html }));
     let cont = 0;
     do {
       topo.innerHTML = barra(ti) + cabeca(topico, '', '', cont ? '' : abre(ti));
@@ -317,11 +314,6 @@ if (typeof window !== 'undefined') {
     if (CELULAR.matches && document.activeElement && document.activeElement.tagName === 'INPUT') return;
     clearTimeout(t); t = setTimeout(abrir, 180);
   });
-  // o gabarito aberto pode passar do fim da folha: ela passa a rolar em vez de cortar
-  document.addEventListener('toggle', ev => {
-    const c = ev.target.closest('#palco .corpo');
-    if (c && ev.target.open) c.classList.add('rola');
-  }, true);
   window.addEventListener('keydown', ev => {
     if (ev.target.closest && ev.target.closest('input,textarea,select')) return;
     if (ev.key === 'ArrowLeft') passo(-1);

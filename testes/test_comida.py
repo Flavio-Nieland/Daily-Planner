@@ -7,7 +7,7 @@ import pytest
 from planner import conteudo, esqueleto
 from planner.topicos import comida
 
-SABADO, DOMINGO = date(2026, 8, 22), date(2026, 8, 23)
+SABADO, DOMINGO = date(2027, 1, 9), date(2027, 1, 10)
 RECEITA = {"ingredientes": ["2 ovos", "sal"], "preparo": ["bata", "frite"],
            "ensina": "controle de fogo", "erro": "fogo alto demais"}
 
@@ -47,7 +47,7 @@ def test_dominar_hoje_nao_troca_o_prato_de_hoje():
 def test_desfeito_nao_conta_nem_vira_revisao():
     """O segundo toque grava false: não é veredito nenhum."""
     estado = {comida.SECAO: {"prato:1": False}}
-    assert comida.blocos(date(2026, 8, 29), estado) == comida.blocos(date(2026, 8, 29), {})
+    assert comida.blocos(date(2027, 1, 16), estado) == comida.blocos(date(2027, 1, 16), {})
 
 
 def test_nao_dominar_tambem_avanca_o_esqueleto():
@@ -58,19 +58,19 @@ def test_prato_nao_dominado_volta_depois_da_espera():
     estado = _decidido(**{"1": ("revisar", SABADO)})
     assert "prato 1 de 30" not in _saida(DOMINGO, estado)          # ainda esperando
 
-    passada_a_espera = _saida(date(2026, 8, 29), estado)
+    passada_a_espera = _saida(date(2027, 1, 16), estado)
     assert "prato 1 de 30" in passada_a_espera
     assert "revisão" in passada_a_espera
 
 
 def test_prato_dominado_nunca_volta():
     estado = _decidido(**{"1": ("dominado", SABADO)})
-    assert "prato 1 de 30" not in _saida(date(2026, 8, 29), estado)
+    assert "prato 1 de 30" not in _saida(date(2027, 1, 16), estado)
 
 
 def test_veredito_gravado_em_dia_sem_comida_na_agenda_nao_vale():
     """Quarta não tem Comida. Marcar de fora não pode avançar nem contar."""
-    estado = _decidido(**{"1": ("dominado", date(2026, 8, 19))})
+    estado = _decidido(**{"1": ("dominado", date(2027, 1, 6))})
     assert "prato 1 de 30" in _saida(SABADO, estado)
 
 
@@ -84,7 +84,7 @@ def test_a_folha_traz_ingredientes_preparo_e_o_que_ensina():
 def test_avancar_grava_o_prato_como_dominado():
     avancar = comida.blocos(SABADO, {})["abre"]["avancar"]
     assert (avancar["secao"], avancar["chave"]) == ("dominio", "prato:1")
-    assert avancar["valor"] == {"dia": "2026-08-22", "veredito": "dominado"}
+    assert avancar["valor"] == {"dia": "2027-01-09", "veredito": "dominado"}
 
 
 def test_receita_e_gerada_com_os_dominados_no_contexto(monkeypatch):

@@ -29,6 +29,11 @@ def obter(nome: str, gerar) -> list[dict]:
     return dados
 
 
+def ler(nome: str) -> list[dict]:
+    """A lista que já está versionada; arquivo estragado falha alto, em vez de ser regravado."""
+    return json.loads(caminho(nome).read_text(encoding="utf-8"))
+
+
 def item(lista: list[dict], numero: int) -> dict:
     """O item `numero` (1-based), sem estourar no fim da lista."""
     if not lista:

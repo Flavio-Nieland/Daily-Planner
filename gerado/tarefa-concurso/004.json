@@ -1,0 +1,17 @@
+{
+  "capa": "Quadro de memória, 20 questões e revisão de erros",
+  "passos": [
+    [
+      "Monte o quadro",
+      "Sem consulta, em 10 min: compare 1FN, 2FN e 3FN pela dependência que cada uma elimina e um exemplo."
+    ],
+    [
+      "Resolva 20 questões",
+      "Resolva 20 questões de estilo FURB sobre ER, normalização, ACID, índices e planos de execução, em 40 min."
+    ],
+    [
+      "Revise 10 min",
+      "Anote em uma frase a regra por trás de cada questão errada, sem consultar material."
+    ]
+  ]
+}
