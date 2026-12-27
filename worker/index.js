@@ -35,7 +35,7 @@ function autorizado(req, env) {
 
 export default {
   async scheduled(evento, env) {
-    await acordar(env);
+    await acordar(env, evento.cron);
   },
 
   async fetch(req, env) {

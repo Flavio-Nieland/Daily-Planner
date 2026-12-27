@@ -1,0 +1,65 @@
+# Manda o e-mail do dia.
+#
+# Sem `schedule`: quem dispara é o Worker (worker/despertador.js), às 06:00 de Brasília.
+# Dois gatilhos mandariam dois e-mails.
+
+name: E-mail do dia
+
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "AAAA-MM-DD; vazio = hoje"
+        required: false
+
+permissions:
+  contents: read
+  actions: write          # disparar o edicao.yml quando a edição não está no ar
+
+concurrency:
+  group: email
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATA: ${{ inputs.data }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Instalar o Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.357
+
+      # Nunca derruba o job: sem edição, o passo seguinte manda o aviso de falha.
+      - name: Esperar a edição no ar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if python -m planner.correio conferir --data "$DATA"; then exit 0; fi
+          gh workflow run edicao.yml --ref "$REF" || echo "::warning::não deu para disparar a edição"
+          for _ in $(seq 30); do
+            sleep 20
+            if python -m planner.correio conferir --data "$DATA"; then exit 0; fi
+          done
+          echo "::warning::a edição não apareceu no ar em 10 minutos"
+
+      - name: Enviar
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_TO: ${{ secrets.GMAIL_TO }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python -m planner.correio enviar --data "$DATA"
