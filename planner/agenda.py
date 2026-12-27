@@ -1,39 +1,47 @@
-"""Quais folhas entram na edição de cada dia.
+"""Quais folhas entram na edição de cada dia, na ordem em que o dia acontece.
 
-Fonte: AGENDA.md, decidida com o Flávio em 2026-08-18 e revista em 2026-09-07. Substitui o
-WEEKLY_SCHEDULE do schedule.py, que divergia da rotina real dele. O jornal sai sete dias por
-semana.
-
-Revisão de 2026-09-07: Inglês trocou quinta por quarta; Xadrez e Livros trocaram quinta por
-sexta; o Jogo saiu da sexta e ficou só no domingo; a quinta virou o dia do corpo, com Pilates
-novo ao lado do Alongamento e da Corrida.
+Fonte: a rotina aprovada pelo Flávio em 2026-12-27, sem trabalho. O jornal sai sete dias por
+semana; os horários ficam fora da capa por decisão dele.
 """
 
-# Folhas que aparecem todos os dias, na ordem em que entram na edição.
-# Compras entrou em 2026-11-03: virou caderno próprio, ao lado da Dieta (compra a cada 3 dias).
-FIXAS = ["resumo", "tempo", "dieta", "compras", "biblia", "album", "peso"]
+from datetime import date
+
+# A rotina começa aqui: marcação anterior era do plano antigo e não avança nada.
+INICIO = date(2026, 12, 28)
+
+PROVA = date(2027, 2, 14)              # IMA, 14h15
+SIMULADOS = {date(2027, 1, 23), date(2027, 1, 30), date(2027, 2, 6)}
+
+_MANHA = ["tempo", "meditacao", "biblia", "dieta", "compras"]
+_FIM = ["livros", "peso"]
 
 # Tópicos por dia da semana, no padrão do datetime: 0 = segunda ... 6 = domingo.
 POR_DIA = {
-    0: ["alongamento", "treino", "ingles", "musica"],
-    1: ["alongamento", "treino", "programacao", "xadrez", "livros"],
-    2: ["alongamento", "treino", "musica", "ingles"],
-    3: ["alongamento", "pilates", "corrida"],
-    4: ["alongamento", "treino", "programacao", "xadrez", "livros"],
-    5: ["corrida", "livros", "comida", "fazenda"],
-    6: ["jogo", "fazenda", "comida"],
+    0: _MANHA + ["concurso", "programacao", "album", "musica", "lol", "treino", "alongamento", "jogos"] + _FIM,
+    1: _MANHA + ["concurso", "engenharia", "album", "musica", "ingles", "treino", "alongamento", "series"] + _FIM,
+    2: _MANHA + ["concurso", "programacao", "album", "musica", "lol", "treino", "alongamento", "jogos"] + _FIM,
+    3: _MANHA + ["concurso", "engenharia", "album", "musica", "ingles", "xadrez", "corrida", "alongamento",
+                 "series"] + _FIM,
+    4: _MANHA + ["concurso", "programacao", "album", "musica", "lol", "treino", "alongamento"] + _FIM,
+    5: _MANHA + ["corrida", "alongamento", "fazenda", "comida", "concurso", "album"] + _FIM,
+    6: _MANHA + ["alongamento", "xadrez", "concurso", "album"] + _FIM,
 }
 
-# Nome de exibição de cada tópico. As bolinhas do rodapé usam isto no title.
+# Nome de exibição de cada tópico.
 NOMES = {
     "resumo": "Resumo", "tempo": "Tempo", "dieta": "Dieta", "compras": "Compras", "biblia": "Bíblia",
     "album": "Álbum", "peso": "Peso", "alongamento": "Alongamento", "treino": "Treino",
-    "corrida": "Corrida", "pilates": "Pilates", "ingles": "Inglês", "musica": "Música",
-    "programacao": "Programação", "xadrez": "Xadrez", "livros": "Livros",
-    "jogo": "Jogo", "comida": "Comida", "fazenda": "Fazenda",
+    "corrida": "Corrida", "ingles": "Inglês", "musica": "Música", "programacao": "Programação",
+    "xadrez": "Xadrez", "livros": "Livros", "comida": "Comida", "fazenda": "Fazenda",
+    "meditacao": "Meditação", "concurso": "Concurso", "engenharia": "Engenharia", "lol": "LoL",
+    "jogos": "Jogos", "series": "Séries",
 }
 
 
-def topicos_do_dia(data) -> list[str]:
-    """Os tópicos da edição daquela data, fixos primeiro."""
-    return FIXAS + POR_DIA[data.weekday()]
+def _tem_concurso(data: date) -> bool:
+    return (data.weekday() < 5 and data < PROVA) or data in SIMULADOS or data == PROVA
+
+
+def topicos_do_dia(data: date) -> list[str]:
+    """Os tópicos da edição daquela data, com a capa primeiro."""
+    return ["resumo"] + [t for t in POR_DIA[data.weekday()] if t != "concurso" or _tem_concurso(data)]

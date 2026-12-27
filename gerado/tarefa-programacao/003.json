@@ -1,0 +1,17 @@
+{
+  "capa": "Implementar invariante de laço em Python e testar",
+  "passos": [
+    [
+      "Leia 15 min",
+      "Revise a definição de invariante de laço e a estrutura de prova por indução."
+    ],
+    [
+      "Implemente",
+      "Escreva do zero, sem bibliotecas, uma função que calcula o MDC e mantenha um invariante no laço."
+    ],
+    [
+      "Teste 10 casos",
+      "Verifique a função com 10 entradas variadas, incluindo zeros e valores iguais, e confira o invariante."
+    ]
+  ]
+}

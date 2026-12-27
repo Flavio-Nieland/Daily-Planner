@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 ROTINA = Path(__file__).resolve().parent.parent.parent / "esqueletos" / "alongamento-rotina.json"
-DIAS_BLOCO_A = {0, 2, 4}          # segunda, quarta, sexta — pernas
+DIAS_BLOCO_A = {0, 2, 4, 5}       # segunda, quarta, sexta e sábado — pernas
 NUCLEO, BLOCO_A, BLOCO_B = 0, 1, 2
 
 
@@ -39,7 +39,7 @@ def _lista(titulo: str, itens: list[dict]) -> dict:
 
 
 def nome_da_sessao(dia: date) -> str:
-    """Lombar + Pernas (A) nas segundas, quartas e sextas; Lombar + Quadril (B) nas terças e quintas."""
+    """Lombar + Pernas (A) nas segundas, quartas, sextas e sábados; Lombar + Quadril (B) nos outros dias."""
     return ("Lombar + Pernas (A)" if bloco_do_dia(dia) == BLOCO_A
             else "Lombar + Quadril (B)")
 

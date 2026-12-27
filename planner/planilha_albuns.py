@@ -50,7 +50,10 @@ def consolidar(historico: list[dict], notas: dict | None = None) -> list[dict]:
 
 
 def enviar(historico: list[dict], notas: dict | None = None) -> dict | None:
-    """Devolve a resposta do script, ou None quando não há para onde mandar."""
+    """Devolve a resposta do script, ou None quando não há para onde mandar.
+
+    Com o histórico vazio nada é escrito: é como `topicos/listas.py` lê só as `listas`.
+    """
     url = os.environ.get("PLANILHA_URL", "").strip()
     token = os.environ.get("PLANILHA_TOKEN", "").strip()
     if not url or not token:

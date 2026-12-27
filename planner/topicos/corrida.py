@@ -5,13 +5,12 @@ Ele entra como está; o modelo só escreve o detalhe do dia a partir do título 
 vez. A progressão é por conclusão — faltar não queima sessão (ADR 0001, TOPICOS.md).
 """
 
-import html
 import json
 import re
 from datetime import date
 from pathlib import Path
 
-from planner import conteudo, llm, progressao
+from planner import conteudo, llm, progressao, tarefa
 
 PLANO = Path(__file__).resolve().parent.parent.parent / "running_plan.json"
 SESSAO_INICIAL = 6          # onde ele estava quando o v2 começou; editável à mão
@@ -65,26 +64,18 @@ def _titulo(instrucao: str) -> str:
     return re.sub(r" × (\d+) séries", r", \1 vezes", curto)
 
 
-def blocos(dia: date, estado: dict) -> dict:
+def caderno(dia: date, estado: dict) -> dict:
     plano = _esqueleto()
     total = plano.get("total_sessions") or len(plano["sessions"])
     numero = progressao.posicao(estado, "corrida", SESSAO_INICIAL, total, dia)
     sessao = _sessao(plano, numero)
     instrucao = sessao.get("goal_description", "")
-    detalhe = {k: html.escape(v, quote=False) for k, v in _detalhe(numero, total, instrucao).items()}
+    detalhe = _detalhe(numero, total, instrucao)
 
-    partes = [
-        f'<div class="bloco"><h4>Antes de sair</h4><p>{detalhe["aquecimento"]}</p></div>',
-        f'<div class="bloco"><h4>O esforço de hoje</h4><p>{detalhe["esforco"]}</p></div>',
-        f'<div class="bloco"><h4>Observe na corrida</h4><p>{detalhe["tecnica"]}</p></div>',
-    ]
-    if detalhe["porque"]:
-        partes.append(f'<div class="bloco"><h4>Para que serve</h4><p>{detalhe["porque"]}</p></div>')
-
+    minutos = sessao.get("duration_minutes")
     meta = f"sessão {numero} de {total}"
-    if sessao.get("duration_minutes"):
-        meta = f'{sessao["duration_minutes"]} minutos · {meta}'
-    return {"blocos": partes, "abre": {
-        "titulo": _titulo(instrucao), "meta": meta, "capa": _titulo(instrucao),
-        "avancar": {"secao": "feito", "chave": progressao.chave("corrida", dia), "valor": True},
-    }}
+    return tarefa.folha(_titulo(instrucao), [
+        ["Aqueça", detalhe["aquecimento"]],
+        [f"{minutos} min" if minutos else "Corra", f"{_titulo(instrucao)}. {detalhe['esforco']}"],
+        ["Repare", detalhe["tecnica"]],
+    ], meta=f"{minutos} minutos · {meta}" if minutos else meta, avancar=tarefa.feito("corrida", dia))

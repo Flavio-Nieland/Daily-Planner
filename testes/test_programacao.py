@@ -7,7 +7,7 @@ import pytest
 from planner import conteudo, esqueleto
 from planner.topicos import programacao
 
-TERCA, SEXTA = date(2026, 8, 18), date(2026, 8, 21)
+SEGUNDA, SEXTA = date(2027, 1, 4), date(2027, 1, 8)
 
 GRAFO = [
     {"titulo": "arrays", "depende": []},
@@ -16,8 +16,7 @@ GRAFO = [
     {"titulo": "B-tree", "depende": ["AVL"]},
     {"titulo": "hash", "depende": ["arrays"]},
 ]
-AULA = {"porque": "resolve busca ordenada.", "implemente": "escreva a inserção.",
-        "antes": "arrays", "depois": "AVL", "gancho": "é por isso que índice é B-tree"}
+TAREFA = {"capa": "Implemente a inserção", "passos": [{"o_que": "Implemente", "detalhe": "escreva a inserção."}]}
 
 
 @pytest.fixture(autouse=True)
@@ -25,25 +24,25 @@ def sem_rede(tmp_path, monkeypatch):
     monkeypatch.setattr(conteudo, "PASTA", tmp_path / "gerado")
     monkeypatch.setattr(esqueleto, "PASTA", tmp_path / "esqueletos")
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
-        {"itens": GRAFO} if "currículo de 40 tópicos" in p else dict(AULA)))
+        {"itens": GRAFO} if "currículo de 40 tópicos" in p else dict(TAREFA)))
 
 
-def _concluido(*titulos, dia=TERCA):
+def _concluido(*titulos, dia=SEGUNDA):
     return {programacao.SECAO: {f"cc:{t}": {"dia": dia.isoformat(), "veredito": "concluido"}
                                 for t in titulos}}
 
 
 def _saida(modulo, dia, estado):
-    f = modulo.blocos(dia, estado)
-    return " ".join([f["abre"]["titulo"], f["abre"].get("meta", "")] + f["blocos"])
+    f = modulo.caderno(dia, estado)
+    return " ".join([f["abre"]["titulo"], f["abre"].get("meta", "")] + [str(x) for p in f["dados"]["passos"] for x in p])
 
 
 def test_comeca_pelo_topico_sem_pre_requisito():
-    assert programacao.blocos(TERCA, {})["abre"]["titulo"] == "arrays"
+    assert programacao.caderno(SEGUNDA, {})["abre"]["titulo"] == "arrays"
 
 
 def test_concluir_libera_quem_dependia():
-    assert programacao.blocos(SEXTA, _concluido("arrays"))["abre"]["titulo"] == "árvore binária de busca"
+    assert programacao.caderno(SEXTA, _concluido("arrays"))["abre"]["titulo"] == "árvore binária de busca"
 
 
 def test_topico_com_pre_requisito_pendente_nao_e_proposto():
@@ -60,26 +59,24 @@ def test_a_ordem_pode_variar_sem_quebrar_dependencia():
 
 
 def test_avancar_conclui_o_topico_e_so_amanha():
-    avancar = programacao.blocos(TERCA, {})["abre"]["avancar"]
+    avancar = programacao.caderno(SEGUNDA, {})["abre"]["avancar"]
     assert (avancar["secao"], avancar["chave"]) == ("dominio", "cc:arrays")
-    assert avancar["valor"] == {"dia": "2026-08-18", "veredito": "concluido"}
-    assert programacao.blocos(TERCA, _concluido("arrays")) == programacao.blocos(TERCA, {})
+    assert avancar["valor"] == {"dia": "2027-01-04", "veredito": "concluido"}
+    assert programacao.caderno(SEGUNDA, _concluido("arrays")) == programacao.caderno(SEGUNDA, {})
 
 
-def test_a_folha_traz_porque_implemente_e_a_cadeia():
-    saida = _saida(programacao, TERCA, {})
-    assert "resolve busca ordenada" in saida
-    assert "escreva a inserção" in saida
-    assert "<b>Antes:</b>" in saida and "<b>Depois:</b>" in saida
-    assert "é por isso que índice é B-tree" in saida
+def test_a_folha_traz_os_passos_e_a_capa():
+    c = programacao.caderno(SEGUNDA, {})
+    assert c["dados"]["passos"] == [["Implemente", "escreva a inserção."]]
+    assert c["abre"]["capa"] == "Implemente a inserção"
 
 
 def test_ciclo_no_grafo_nao_trava_o_build_e_a_folha_diz_o_que_falta(monkeypatch):
     """O modelo pode gerar dependência circular. A folha precisa dizer isso, não quebrar."""
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
         {"itens": [{"titulo": "A", "depende": ["B"]}, {"titulo": "B", "depende": ["A"]}]}
-        if "currículo" in p else dict(AULA)))
-    saida = _saida(programacao, TERCA, {})
+        if "currículo" in p else dict(TAREFA)))
+    saida = _saida(programacao, SEGUNDA, {})
     assert "Nenhum tópico liberado" in saida
     assert "Falta concluir" in saida
 
@@ -88,24 +85,24 @@ def test_pre_requisito_com_nome_inexistente_e_ignorado(monkeypatch):
     """Se o modelo inventa um nome fora do currículo, travar tudo seria pior que ignorar."""
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
         {"itens": [{"titulo": "AVL", "depende": ["conceito que não está no currículo"]}]}
-        if "currículo" in p else dict(AULA)))
-    assert programacao.blocos(TERCA, {})["abre"]["titulo"] == "AVL"
+        if "currículo" in p else dict(TAREFA)))
+    assert programacao.caderno(SEGUNDA, {})["abre"]["titulo"] == "AVL"
 
 
 def test_curriculo_concluido():
     estado = _concluido(*[i["titulo"] for i in GRAFO])
-    assert programacao.blocos(SEXTA, estado)["abre"]["titulo"] == "Currículo concluído"
+    assert programacao.caderno(SEXTA, estado)["abre"]["titulo"] == "Currículo concluído"
 
 
 def test_conclusao_em_dia_sem_programacao_na_agenda_nao_vale():
     """Quinta não tem Programação. O build descarta."""
-    assert programacao.concluidos(_concluido("arrays", dia=date(2026, 8, 20)), SEXTA) == set()
+    assert programacao.concluidos(_concluido("arrays", dia=date(2027, 1, 7)), SEXTA) == set()
 
 
-def test_a_aula_e_cacheada_pela_posicao_no_esqueleto(monkeypatch):
+def test_a_tarefa_e_cacheada_pela_posicao_no_esqueleto(monkeypatch):
     chamadas = []
     monkeypatch.setattr(programacao.llm, "gerar_json", lambda p, **k: (
-        {"itens": GRAFO} if "currículo" in p else (chamadas.append(1) or dict(AULA))))
-    programacao.blocos(TERCA, {})
-    programacao.blocos(SEXTA, {})
-    assert len(chamadas) == 1, "regerou a mesma aula em outro dia"
+        {"itens": GRAFO} if "currículo" in p else (chamadas.append(1) or dict(TAREFA))))
+    programacao.caderno(SEGUNDA, {})
+    programacao.caderno(SEXTA, {})
+    assert len(chamadas) == 1, "regerou a mesma tarefa em outro dia"

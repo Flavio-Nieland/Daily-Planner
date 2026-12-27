@@ -1,0 +1,50 @@
+[
+  {
+    "titulo": "Farmar last hits com consistência",
+    "medir": "Aos 10 min, o CS/min deve estar acima da sua média de replays anteriores."
+  },
+  {
+    "titulo": "Evitar mortes por posicionamento",
+    "medir": "Conte as mortes nos primeiros 15 min. Cada uma deve ter sido evitável ou justificada."
+  },
+  {
+    "titulo": "Colocar visão nas áreas certas",
+    "medir": "Conte wards colocadas e tempo de visão por partida. Os números devem subir sem gasto sem propósito."
+  },
+  {
+    "titulo": "Voltar à base no momento certo",
+    "medir": "Veja se você voltou com vida cheia e itens comprados, sem voltar com recursos parados."
+  },
+  {
+    "titulo": "Chegar aos objetivos neutros cedo",
+    "medir": "Nos dragões e arautos, confira se você estava no objetivo nos primeiros segundos após o spawn."
+  },
+  {
+    "titulo": "Olhar o minimapa com frequência",
+    "medir": "Antes de cada luta, conte quantas vezes você checou o minimapa nos 5 segundos anteriores."
+  },
+  {
+    "titulo": "Usar cronômetros de objetivos",
+    "medir": "Anote o horário de respawn dos objetivos e compare com o que você fez na partida."
+  },
+  {
+    "titulo": "Rotacionar antes de chegar tarde",
+    "medir": "Conte as rotações que geraram kill ou objetivo, em vez de chegar depois que a luta acabou."
+  },
+  {
+    "titulo": "Posicionar-se atrás em lutas",
+    "medir": "Conte as mortes em lutas de equipe. Elas devem cair em relação às partidas anteriores."
+  },
+  {
+    "titulo": "Aproveitar janelas de habilidade",
+    "medir": "Veja se você trocou dano ou iniciou luta quando o inimigo estava sem habilidades-chave."
+  },
+  {
+    "titulo": "Controlar a posição da onda",
+    "medir": "Aos 10 min, a onda deve estar onde você planejou, com CS acima da sua média."
+  },
+  {
+    "titulo": "Revisar replays e corrigir erros",
+    "medir": "Anote 3 erros por partida e confirme na próxima que eles não se repetiram."
+  }
+]

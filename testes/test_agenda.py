@@ -1,61 +1,48 @@
-from datetime import date
+from datetime import date, timedelta
 
-from planner.agenda import FIXAS, topicos_do_dia
+import build
+from planner.agenda import INICIO, NOMES, PROVA, SIMULADOS, topicos_do_dia
 
-# Contagem de folhas por dia, conforme a tabela do AGENDA.md (revisão de 2026-09-07),
-# mais a Compras, que virou tópico fixo em 2026-11-03.
-ESPERADO = {
-    date(2026, 8, 17): 11,   # segunda
-    date(2026, 8, 18): 12,   # terça
-    date(2026, 8, 19): 11,   # quarta
-    date(2026, 8, 20): 10,   # quinta — o dia do corpo
-    date(2026, 8, 21): 12,   # sexta
-    date(2026, 8, 22): 11,   # sábado
-    date(2026, 8, 23): 10,   # domingo
-}
+SEMANA = [INICIO + timedelta(days=n) for n in range(7)]
+FIXOS = {"tempo", "dieta", "compras", "biblia", "album", "peso", "meditacao", "alongamento", "livros"}
 
 
-def test_contagem_por_dia_bate_com_a_agenda():
-    for dia, quantos in ESPERADO.items():
-        assert len(topicos_do_dia(dia)) == quantos, dia
+def _dias_com(topico):
+    return [d.weekday() for d in SEMANA if topico in topicos_do_dia(d)]
 
 
-def test_jornal_sai_todos_os_dias_com_as_folhas_fixas():
-    for dia in ESPERADO:
-        assert topicos_do_dia(dia)[: len(FIXAS)] == FIXAS
+def test_a_rotina_comeca_numa_segunda():
+    assert INICIO.weekday() == 0
 
 
-def test_tcc_saiu_da_agenda():
-    for dia in ESPERADO:
-        assert "tcc" not in topicos_do_dia(dia)
+def test_a_capa_abre_e_os_fixos_saem_todo_dia():
+    for dia in SEMANA:
+        assert topicos_do_dia(dia)[0] == "resumo"
+        assert FIXOS <= set(topicos_do_dia(dia)), dia
+        assert len(set(topicos_do_dia(dia))) == len(topicos_do_dia(dia))
 
 
-def test_quinta_e_o_dia_do_corpo():
-    """Pilates estreou na quinta e o estudo saiu de lá — revisão de 2026-09-07."""
-    quinta = topicos_do_dia(date(2026, 8, 20))
-    assert "pilates" in quinta
-    for estudo in ("ingles", "xadrez", "livros", "programacao", "musica"):
-        assert estudo not in quinta, estudo
+def test_os_dias_de_cada_topico_seguem_a_rotina():
+    assert _dias_com("programacao") == _dias_com("lol") == [0, 2, 4]
+    assert _dias_com("engenharia") == _dias_com("ingles") == _dias_com("series") == [1, 3]
+    assert _dias_com("concurso") == _dias_com("musica") == [0, 1, 2, 3, 4]
+    assert _dias_com("treino") == [0, 1, 2, 4]
+    assert _dias_com("corrida") == [3, 5]
+    assert _dias_com("xadrez") == [3, 6]
+    assert _dias_com("jogos") == [0, 2]
+    assert _dias_com("fazenda") == _dias_com("comida") == [5]
 
 
-def test_pilates_so_na_quinta_e_jogo_so_no_domingo():
-    for dia in ESPERADO:
-        tem_pilates = "pilates" in topicos_do_dia(dia)
-        tem_jogo = "jogo" in topicos_do_dia(dia)
-        assert tem_pilates == (dia.weekday() == 3), dia
-        assert tem_jogo == (dia.weekday() == 6), dia
+def test_o_concurso_tem_simulados_a_prova_e_depois_sai():
+    com = lambda d: "concurso" in topicos_do_dia(d)
+    assert PROVA.weekday() == 6 and com(PROVA)
+    assert all(d.weekday() == 5 and com(d) for d in SIMULADOS)
+    assert not com(date(2027, 2, 13)), "a véspera é descanso"
+    assert not any(com(PROVA + timedelta(days=n)) for n in range(1, 30))
 
 
-def test_todo_topico_da_agenda_tem_gerador():
-    """A rede contra a folha que desaparece calada.
-
-    `build.montar_topicos` pula tópico que não está em GERADORES sem erro nenhum — foi o que
-    permitiria pôr `pilates` na agenda e a quinta simplesmente sair sem a folha.
-    """
-    from build import GERADORES
-
-    for dia in ESPERADO:
-        for topico in topicos_do_dia(dia):
-            if topico == "resumo":
-                continue                 # montado à parte, depois das outras folhas
-            assert topico in GERADORES, topico
+def test_todo_topico_da_agenda_tem_gerador_e_nome():
+    """`build.montar_topicos` pula tópico sem gerador, e a folha sumiria calada."""
+    for dia in SEMANA + [PROVA]:
+        for topico in topicos_do_dia(dia)[1:]:
+            assert topico in build.GERADORES and topico in NOMES, topico

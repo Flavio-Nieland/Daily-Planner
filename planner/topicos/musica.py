@@ -1,87 +1,32 @@
-"""Folha da Música — harmonia para tirar de ouvido e improvisar.
+"""Folha da Música — prática de um instrumento por dia, cada um com o próprio ponteiro.
 
-Não é repertório nem técnica de dedo: é compreensão. O esqueleto tem ~24 conceitos em ordem
-de dependência (campo harmônico → cifragem → II-V-I → tensões → escalas sobre acorde), e a
-lição do dia é escrita na hora com os conceitos já estudados no contexto.
-
-A alternância violão/piano do plano antigo perdeu sentido — harmonia é a mesma nos dois, e o
-bloco "no instrumento" traz a aplicação em cada um quando faz diferença. O `music_plan.json`
-de técnica foi descartado.
-
-Risco assumido (TOPICOS.md): teoria sem repertório é o caminho que mais frustra. Se o
-interesse cair, o bloco "ouça" vira tarefa de tirar aquele trecho de ouvido.
+Ele é intermediário nos três (2026-12-27). As listas ficam em `esqueletos/musica-<instrumento>.json`.
 """
 
-import html
 from datetime import date
 
-from planner import conteudo, esqueleto, llm, progressao, referencia
+from planner import conteudo, esqueleto, progressao, tarefa
 
 TOPICO = "musica"
-CONCEITO_INICIAL = 1
-TOTAL = 24
+DIAS = {0: "violao", 1: "piano", 2: "guitarra", 3: "piano", 4: "violao"}
+NOMES = {"violao": "Violão", "piano": "Piano", "guitarra": "Guitarra"}
 
-PROMPT_ESQUELETO = """Liste 24 conceitos de harmonia musical em ordem de dependência, do mais
-básico ao mais avançado, para alguém que quer entender harmonia o suficiente para tirar música
-de ouvido e improvisar. Comece em campo harmônico e cifragem; termine em escalas sobre acorde.
-
-Responda SÓ com JSON neste formato:
-{"itens": [{"titulo": "nome do conceito", "depende": "o conceito anterior de que ele depende"}]}"""
-
-PROMPT_LICAO = """Você escreve a folha de música de um jornal pessoal, em português do Brasil.
-O conceito de hoje é: "{titulo}".
-{contexto}
-
-Responda SÓ com JSON neste formato:
-{{
-  "conceito": "string, 3 frases: o que é e por que funciona, com o mecanismo explícito",
-  "instrumento": "string, 3 frases: como tocar isso no violão e no piano, com tonalidades e número de repetições",
-  "ouca": "string, uma gravação onde o conceito aparece de forma óbvia, e o que ouvir nela"
-}}
-Sem markdown e sem texto fora do JSON."""
+PROMPT = """Prática de {instrumento} de um músico intermediário: troca acordes sem parar e toca músicas
+inteiras. Habilidade de hoje: {titulo}. Sessão anterior: {anterior}.
+Diga acordes, notas ou andamento em bpm, coerentes com o instrumento e com o nível.
+Não diga casa, corda nem dedo: é onde você erra. O último passo é sempre
+usar isso dentro de uma música que ele escolher; não cite música pelo nome."""
 
 
-def _esqueleto() -> list[dict]:
-    def gerar():
-        bruto = llm.gerar_json(PROMPT_ESQUELETO)
-        return [{"titulo": llm.texto(llm.campo(i, "titulo", "conceito", "nome")),
-                 "depende": llm.texto(llm.campo(i, "depende", "prerequisito", "depends", padrao=""))}
-                for i in llm.campo(bruto, "itens", "conceitos", "lista")][:TOTAL]
-
-    return esqueleto.obter("musica-conceitos", gerar)
-
-
-def _licao(numero: int, item: dict, estudados: list[str]) -> dict:
-    def gerar():
-        contexto = (f"Ele já estudou: {', '.join(estudados)}. Pode apoiar-se nesses conceitos "
-                    "sem reexplicar." if estudados else "É o primeiro conceito dele.")
-        bruto = llm.gerar_json(PROMPT_LICAO.format(titulo=item["titulo"], contexto=contexto),
-                               modelo=llm.MODELO_FATOS)
-        return {"conceito": llm.texto(llm.campo(bruto, "conceito", "explicacao", "teoria")),
-                "instrumento": llm.texto(llm.campo(bruto, "instrumento", "no_instrumento", "pratica")),
-                "ouca": llm.texto(llm.campo(bruto, "ouca", "ouça", "gravacao", "referencia", padrao=""))}
-
-    return conteudo.obter("musica", numero, gerar)
-
-
-def blocos(dia: date, estado: dict) -> dict:
-    itens = _esqueleto()
-    numero = progressao.posicao(estado, TOPICO, CONCEITO_INICIAL, TOTAL, dia)
-    item = esqueleto.item(itens, numero)
-    estudados = [esqueleto.item(itens, n)["titulo"] for n in range(1, numero)][-6:]
-    licao = _licao(numero, item, estudados)
-
-    partes = [
-        f'<div class="bloco"><h4>O conceito</h4><p>{html.escape(licao["conceito"], quote=False)}</p></div>',
-        f'<div class="bloco"><h4>No instrumento</h4><p>{html.escape(licao["instrumento"], quote=False)}</p></div>',
-    ]
-    if licao["ouca"]:
-        partes.append(referencia.bloco("Ouça", licao["ouca"]))
-
-    meta = f"{numero} de {TOTAL}"
-    if item.get("depende"):
-        meta += f' · vem de {item["depende"]}'
-    return {"blocos": partes, "abre": {
-        "titulo": item["titulo"], "meta": meta, "capa": item["titulo"],
-        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True},
-    }}
+def caderno(dia: date, estado: dict) -> dict:
+    instrumento = DIAS[dia.weekday()]
+    nome = NOMES[instrumento]
+    itens = esqueleto.ler(f"musica-{instrumento}")
+    numero = progressao.posicao(estado, TOPICO, 1, len(itens), dia,
+                                {d for d, i in DIAS.items() if i == instrumento})
+    titulo = esqueleto.item(itens, numero)["titulo"]
+    anterior = itens[numero - 2]["titulo"] if numero > 1 else "nenhuma"
+    t = conteudo.obter(f"tarefa-musica-{instrumento}", numero, lambda: tarefa.gerar(
+        PROMPT.format(instrumento=nome.lower(), titulo=titulo, anterior=anterior), 45))
+    return tarefa.folha(titulo, t["passos"], meta=f"{nome} · {numero} de {len(itens)}",
+                        capa=f"{nome} · {titulo}", avancar=tarefa.feito(TOPICO, dia))

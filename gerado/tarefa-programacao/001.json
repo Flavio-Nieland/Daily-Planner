@@ -1,0 +1,17 @@
+{
+  "capa": "Lógica e conjuntos: implementar e testar em Python",
+  "passos": [
+    [
+      "20 questões",
+      "Resolva 20 questões sobre proposições, conectivos e tabelas-verdade, anotando cada resposta."
+    ],
+    [
+      "Implemente",
+      "Escreva do zero, sem bibliotecas, funções para união, interseção e diferença de conjuntos em Python."
+    ],
+    [
+      "10 min",
+      "Teste cada função com 5 entradas diferentes, incluindo um conjunto vazio, e confira os resultados à mão."
+    ]
+  ]
+}

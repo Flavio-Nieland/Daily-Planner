@@ -1,0 +1,17 @@
+{
+  "capa": "Selo liga/desliga no OpenPLC: programar e testar",
+  "passos": [
+    [
+      "15 min",
+      "Inicie o OpenPLC Runtime e acesse a interface web no navegador até ver a tela de status do controlador."
+    ],
+    [
+      "50 min",
+      "No OpenPLC Editor, programe em Ladder um selo com botões Liga e Desliga controlando uma saída de motor."
+    ],
+    [
+      "40 min",
+      "Carregue o programa no runtime, pressione Liga e confirme que a saída fica ativa mesmo após soltar o botão."
+    ]
+  ]
+}

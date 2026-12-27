@@ -1,0 +1,17 @@
+{
+  "capa": "Conversões de base e complemento de dois em Python",
+  "passos": [
+    [
+      "Implemente conversor",
+      "Escreva funções que convertam inteiros entre decimal, binário e hexadecimal, sem int(x, base). 50 min."
+    ],
+    [
+      "Implemente complemento",
+      "Codifique inteiros de 8 bits em complemento de dois e decodifique-os de volta para decimal. 35 min."
+    ],
+    [
+      "Teste 20 casos",
+      "Confira limites -128 e 127, zero e valores fora da faixa, comparando com os resultados esperados. 20 min."
+    ]
+  ]
+}

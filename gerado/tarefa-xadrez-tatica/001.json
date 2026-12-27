@@ -1,0 +1,17 @@
+{
+  "capa": "Peça desprotegida: 15 puzzles, refazer erros, 3 partidas",
+  "passos": [
+    [
+      "15 puzzles",
+      "Resolva 15 puzzles de peça desprotegida no Chess.com e anote os números dos que errar."
+    ],
+    [
+      "Refaça os erros",
+      "Refaça cada puzzle errado e acerte todos sem ver a solução; pare aos 10 minutos."
+    ],
+    [
+      "3 partidas de 3 min",
+      "Jogue 3 partidas de 3 minutos; ao fim de cada uma, o relógio deve ter pelo menos 60 segundos."
+    ]
+  ]
+}

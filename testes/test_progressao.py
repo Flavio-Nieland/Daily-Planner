@@ -11,11 +11,11 @@ import pytest
 from planner import progressao
 
 # quinta e sábado são os dias de corrida na agenda
-QUINTA, SABADO = date(2026, 8, 20), date(2026, 8, 22)
-SEXTA = date(2026, 8, 21)
+QUINTA, SABADO = date(2027, 1, 7), date(2027, 1, 9)
+SEXTA = date(2027, 1, 8)
 
 INICIAL, TOTAL = 6, 32
-DEPOIS = date(2027, 1, 1)          # edição posterior a todas as marcações do teste
+DEPOIS = date(2028, 1, 1)          # edição posterior a todas as marcações do teste
 
 
 def _feito(*dias, topico="corrida"):
@@ -57,7 +57,7 @@ def test_o_ponteiro_nao_passa_do_total():
 
 def _dias_de_corrida(quantos: int) -> list[date]:
     from datetime import timedelta
-    dias, dia = [], date(2026, 8, 20)
+    dias, dia = [], date(2027, 1, 7)
     while len(dias) < quantos:
         if progressao.na_edicao("corrida", dia):
             dias.append(dia)
@@ -74,7 +74,7 @@ def test_a_marcacao_de_hoje_so_vale_a_partir_de_amanha():
 
 def test_um_topico_nao_mexe_no_ponteiro_do_outro():
     estado = _feito(QUINTA, topico="corrida")
-    estado[progressao.SECAO].update(_feito(date(2026, 8, 18), topico="livros")[progressao.SECAO])
+    estado[progressao.SECAO].update(_feito(date(2027, 1, 5), topico="livros")[progressao.SECAO])
     assert progressao.posicao(estado, "corrida", INICIAL, TOTAL, DEPOIS) == INICIAL + 1
     assert progressao.posicao(estado, "livros", 1, 12, DEPOIS) == 2
 
@@ -83,7 +83,7 @@ def test_lixo_no_estado_nao_derruba_a_edicao():
     estado = {progressao.SECAO: {
         "corrida:não-é-data": True,
         "sem-dois-pontos": True,
-        "corrida:2026-08-20": False,      # desmarcado
-        "corrida:2026-08-22": True,
+        "corrida:2027-01-07": False,      # desmarcado
+        "corrida:2027-01-09": True,
     }}
     assert progressao.conclusoes(estado, "corrida", DEPOIS) == [SABADO]

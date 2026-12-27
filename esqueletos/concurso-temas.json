@@ -1,0 +1,152 @@
+[
+  {
+    "materia": "Informática",
+    "titulo": "Segurança da informação: criptografia e assinatura",
+    "recorte": "Confidencialidade, integridade, disponibilidade, autenticidade e não repúdio; criptografia simétrica e assimétrica (AES, RSA, ECC); funções hash (SHA-256, BCrypt); assinatura digital, certificados digitais e ICP-Brasil."
+  },
+  {
+    "materia": "Português",
+    "titulo": "Interpretação de textos e inferências",
+    "recorte": "Compreensão e interpretação de textos de diferentes gêneros; informações explícitas e implícitas; inferências, pressupostos, subentendidos e efeitos de sentido; funções da linguagem e figuras de linguagem."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Redes: modelo TCP/IP e protocolos de aplicação",
+    "recorte": "Modelo TCP/IP, sub-redes, roteamento, DNS, DHCP, NAT, FTP/SFTP, SSH, NTP, HTTP/1.1, HTTP/2, HTTP/3, HTTPS e TLS/SSL; ICMP, Wireshark e tcpdump."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Modelagem de banco de dados e normalização",
+    "recorte": "Modelagem conceitual, lógica e física; modelo entidade-relacionamento; normalização (1FN a 3FN); transações ACID e concorrência; índices e planos de execução."
+  },
+  {
+    "materia": "Raciocínio Lógico",
+    "titulo": "Estruturas lógicas e dedução",
+    "recorte": "Estruturas lógicas envolvendo relações entre pessoas, lugares, objetos e eventos; dedução de novas informações; condições necessárias e suficientes para conclusões; raciocínio verbal, sequencial e temporal."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "SQL: DDL, DML, DCL e consultas",
+    "recorte": "SQL (DDL, DML, DCL); consultas, junções, subconsultas e agregações; views, triggers e stored procedures; PostgreSQL e MySQL."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Engenharia de software e requisitos",
+    "recorte": "Ciclos de vida; métodos tradicionais e ágeis; elicitação, especificação e validação de requisitos; histórias de usuário e critérios de aceitação; UML 2.x e BPMN 2.0; testes unitários, de integração, TDD e BDD."
+  },
+  {
+    "materia": "Administração Pública",
+    "titulo": "Princípios constitucionais da Administração",
+    "recorte": "Princípios constitucionais da Administração Pública (art. 37 da CF/88); regime jurídico-administrativo; supremacia e indisponibilidade do interesse público; Direitos e Deveres Individuais e Coletivos."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Governança de TI e ITIL 4",
+    "recorte": "Governança e alinhamento estratégico; ITIL 4 e sistema de valor de serviço (SVS) e suas quatro dimensões; gestão de incidentes, problemas, mudanças, ativos e configurações; SLA/OLA; Service Desk e catálogo de serviços."
+  },
+  {
+    "materia": "Português",
+    "titulo": "Coesão e coerência textual",
+    "recorte": "Mecanismos de coesão: referenciação, substituição, repetição, elipse, conectividade e progressão textual; relações de sentido de conectivos e operadores argumentativos; reescrita textual com equivalência de sentido."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Sistemas operacionais Windows e Linux",
+    "recorte": "Hardware e software; administração de processos, memória e arquivos em Windows e Linux; arquiteturas cliente-servidor e SOA."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Computação em nuvem: IaaS, PaaS e SaaS",
+    "recorte": "Modelos IaaS, PaaS e SaaS; implantação pública, privada, híbrida e multicloud; serviços AWS, Azure e GCP; computação em nuvem e serviços gerenciados."
+  },
+  {
+    "materia": "Legislação Ambiental",
+    "titulo": "Lei 6.938/1981: Política Nacional do Meio Ambiente",
+    "recorte": "Política Nacional do Meio Ambiente: fins, mecanismos de formulação e aplicação; instrumentos da PNMA; Sistema Nacional do Meio Ambiente (SISNAMA); Constituição Federal, Título VIII, Capítulo VI (Do Meio Ambiente)."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Gestão de identidade e acesso (IAM)",
+    "recorte": "Gestão de identidade e acesso (IAM); MFA, SSO; RBAC e ABAC; OAuth2 e OpenID Connect; arquitetura Zero Trust."
+  },
+  {
+    "materia": "Raciocínio Lógico",
+    "titulo": "Porcentagem, razões e regra de três",
+    "recorte": "Números racionais em forma decimal e fracionária; razões e proporções; divisão em partes proporcionais; regra de três simples e composta; porcentagem; médias aritmética simples e ponderada."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Vulnerabilidades OWASP Top 10 e DevSecOps",
+    "recorte": "Vulnerabilidades OWASP Top 10; segurança de aplicações; DevSecOps, SAST, DAST e SCA; engenharia social, phishing, ransomware, DDoS, malware, spoofing e força bruta; NGFW, IDS/IPS, SIEM e EDR."
+  },
+  {
+    "materia": "Administração Pública",
+    "titulo": "Atos administrativos: requisitos e vícios",
+    "recorte": "Atos administrativos: conceito, requisitos, elementos, atributos, espécies, validade, eficácia, vícios, convalidação, anulação, revogação e extinção; processo administrativo e Lei 9.784/1999."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Arquiteturas de software: camadas, MVC e microsserviços",
+    "recorte": "Arquiteturas em camadas, MVC, hexagonal e microsserviços; orientação a objetos, padrões de projeto (GoF) e princípios SOLID; DDD; APIs RESTful, GraphQL, gRPC, mensageria e arquitetura orientada a eventos."
+  },
+  {
+    "materia": "Português",
+    "titulo": "Sintaxe do período: concordância, regência e crase",
+    "recorte": "Estrutura morfossintática do período; termos essenciais, integrantes e acessórios; período simples e composto; coordenação e subordinação; concordância verbal e nominal; regência verbal e nominal; crase; colocação pronominal."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Backup, continuidade e recuperação de desastres",
+    "recorte": "Políticas de backup e regra 3-2-1; continuidade e recuperação de desastres (DRP); gestão de vulnerabilidades e incidentes; disponibilidade em governança de serviços."
+  },
+  {
+    "materia": "Legislação Ambiental",
+    "titulo": "LC 140/2011: competências ambientais comuns",
+    "recorte": "Lei Complementar 140/2011: cooperação entre União, Estados, DF e Municípios nas competências administrativas comuns; proteção do meio ambiente, combate à poluição e preservação de florestas, fauna e flora."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "DevOps: CI/CD, contêineres e IaC",
+    "recorte": "Princípios CAMS; integração e entrega contínuas (CI/CD); GitLab CI/CD e GitHub Actions; Docker, orquestração básica e virtualização (Hyper-V e KVM); Terraform e Ansible; estratégias Blue-Green e Canary."
+  },
+  {
+    "materia": "Administração Pública",
+    "titulo": "LGPD no setor público: Lei 13.709/2018",
+    "recorte": "Proteção de dados pessoais no setor público: fundamentos, princípios, bases legais, direitos dos titulares; tratamento de dados pelo poder público; compartilhamento de dados; responsabilidades e segurança no tratamento."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "IA aplicada: LLMs, prompts e riscos",
+    "recorte": "IA generativa e LLMs; engenharia de prompts (zero-shot, few-shot, chain-of-thought, role-playing); estruturação de respostas em JSON, Markdown e tabelas; alucinações, prompt injection, jailbreaking, privacidade e LGPD."
+  },
+  {
+    "materia": "Raciocínio Lógico",
+    "titulo": "Conjuntos, contagem e probabilidade",
+    "recorte": "Operações com conjuntos; princípios de contagem e análise combinatória básica; probabilidade; sequências, padrões e regularidades lógicas; formação e classificação de conceitos."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Gestão de projetos e metodologias ágeis",
+    "recorte": "Ciclo de vida de projetos; partes interessadas, escopo, prazo, custos e restrição tripla; Manifesto Ágil; Scrum (papéis, eventos e artefatos); Kanban, limites de WIP, Lead Time e Cycle Time."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Desenvolvimento: Java, Python, PHP e front-end",
+    "recorte": "Java 11+, Streams API, Spring Boot, Data JPA e Security; Python 3, decoradores, geradores, FastAPI e Django; PHP 8+, Laravel e Eloquent; HTML5, CSS3, JavaScript, TypeScript e SPA; práticas de código seguro e validação de dados."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Bancos NoSQL, Redis e MongoDB",
+    "recorte": "Bancos NoSQL, Redis e MongoDB; diferenças entre modelos relacionais e NoSQL; uso de bancos em arquiteturas de aplicação; versionamento Git, Gitflow e Trunk-Based Development."
+  },
+  {
+    "materia": "Legislação Ambiental",
+    "titulo": "Código Ambiental de SC e criação do IMA",
+    "recorte": "Lei 14.675/2009 (Código Estadual do Meio Ambiente de SC): Título I (Das Disposições Gerais) e Título II (Da Política Estadual do Meio Ambiente); Lei 17.354/2017: criação, natureza jurídica, finalidade, competências e estrutura do IMA."
+  },
+  {
+    "materia": "Informática",
+    "titulo": "Engenharia de dados: DW, ETL e Data Lake",
+    "recorte": "BI e Analytics; Data Warehouse e modelagem dimensional (Star Schema e Snowflake); Data Lakes e Lakehouses, Delta Lake e Parquet; ETL, ELT, Apache Airflow, Spark e Kafka; governança, linhagem e visualização de dados (Qlik Sense)."
+  }
+]

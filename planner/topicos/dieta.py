@@ -51,7 +51,8 @@ cardápio é planejado JUNTO, como uma despensa só:
   deixe vazio quando não houver aproveitamento de verdade.
 - Perecíveis (folhas, peixe fresco, frutas maduras) primeiro; o fim do ciclo fica com o que dura.
 - Alimentos brasileiros, baratos e da estação ({estacao}, sul do Brasil).
-- Cinco refeições por dia somando aproximadamente {meta} kcal.
+- Cinco refeições por dia somando aproximadamente {meta} kcal, nestes horários: café da manhã 07:30,
+  lanche da manhã 10:00, almoço 12:00, lanche da tarde 16:00, jantar 19:00.
 {contexto}
 Dias a planejar: {dias}.
 
@@ -63,7 +64,7 @@ Responda SÓ com JSON exatamente neste formato:
       "refeicoes": [
         {
           "nome": "Café da manhã | Lanche da manhã | Almoço | Lanche da tarde | Jantar",
-          "hora": "07:00",
+          "hora": "07:30",
           "prato": "nome curto do prato principal, ex: Omelete de espinafre",
           "kcal": 0, "proteina_g": 0, "carbo_g": 0, "gordura_g": 0,
           "preparo": "até 3 frases curtas de como fazer",

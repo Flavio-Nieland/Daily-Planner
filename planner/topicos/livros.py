@@ -4,12 +4,12 @@ Este é o único tópico onde o modelo fala de uma obra real, então é o único
 fato (inventar o que acontece na página 118): o texto se apoia no que é público sobre a obra.
 """
 
-import html
 import json
+import re
 from datetime import date
 from pathlib import Path
 
-from planner import conteudo, llm, progressao
+from planner import conteudo, llm, progressao, tarefa
 
 TOPICO = "livros"
 PLANO = Path(__file__).resolve().parent.parent.parent / "reading_plan.json"
@@ -65,7 +65,7 @@ def _proximos(plano: dict) -> list[dict]:
     return conteudo.obter("livros-proximos", 1, gerar)
 
 
-def blocos(dia: date, estado: dict) -> dict:
+def caderno(dia: date, estado: dict) -> dict:
     plano = _plano()
     total_sessoes = plano["total_sessions"]
     por_sessao = plano["units_per_session"]
@@ -74,25 +74,17 @@ def blocos(dia: date, estado: dict) -> dict:
     inicio = (sessao - 1) * por_sessao + 1
     fim = min(sessao * por_sessao, plano["total_units"])
     trecho = _trecho(sessao, plano, inicio, fim)
-    t = {k: html.escape(v, quote=False) for k, v in trecho.items()}
 
-    partes = [
-        f'<div class="bloco"><h4>Onde você está</h4><p>{t["onde"]}</p></div>',
-        f'<div class="bloco"><h4>Observe</h4><p>{t["observe"]}</p></div>',
-        f'<div class="bloco"><h4>Para pensar depois</h4><p class="pergunta">{t["pergunta"]}</p></div>',
+    passos = [
+        [f"{fim - inicio + 1} páginas", f"Da página {inicio} à {fim}."],
+        ["Repare", re.split(r"(?<=[.!?])\s", trecho["observe"])[0]],
+        ["Pense depois", trecho["pergunta"]],
     ]
     if sessao >= total_sessoes:
-        sugestoes = "".join(
-            f'<div class="proximo"><p class="destaque-texto">{html.escape(s["titulo"], quote=False)}</p>'
-            f'<p class="artista">{html.escape(s["autor"], quote=False)}</p>'
-            f'<p>{html.escape(s["motivo"], quote=False)}</p></div>'
-            for s in _proximos(plano))
-        partes.append(f'<div class="bloco"><h4>O próximo livro</h4>{sugestoes}</div>')
+        passos.append(["Próximo livro", "Escolha um: " + "; ".join(
+            f'{s["titulo"]}, de {s["autor"]}' for s in _proximos(plano)) + "."])
 
-    return {"blocos": partes, "abre": {
-        "titulo": f"Leia até a página {fim}",
-        "meta": f'{plano["title"]} · {plano["author"]} · a partir da página {inicio}',
-        "capa": plano["title"],
-        "avancar": {"secao": "feito", "chave": progressao.chave(TOPICO, dia), "valor": True,
-                    "rotulo": f"Li até a página {fim}", "feito": f"✓ Página {fim}"},
-    }}
+    return tarefa.folha(f"Leia até a página {fim}", passos, meta=f'{plano["title"]} · {plano["author"]}',
+                        capa=f'{plano["title"]}, até a página {fim}',
+                        avancar={**tarefa.feito(TOPICO, dia), "rotulo": f"Li até a página {fim}",
+                                 "feito": f"✓ Página {fim}"})
