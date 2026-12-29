@@ -22,5 +22,17 @@
     "album": "Mirage",
     "artista": "Camel",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-29",
+    "album": "Di Melo",
+    "artista": "Di Melo",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-29",
+    "album": "Per un amico",
+    "artista": "Premiata Forneria Marconi (PFM)",
+    "origem": "estilo"
   }
 ]
