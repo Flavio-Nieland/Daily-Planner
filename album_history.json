@@ -34,5 +34,17 @@
     "album": "Per un amico",
     "artista": "Premiata Forneria Marconi (PFM)",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-30",
+    "album": "Arthur Verocai",
+    "artista": "Arthur Verocai",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-30",
+    "album": "Close to the Edge",
+    "artista": "Yes",
+    "origem": "estilo"
   }
 ]
