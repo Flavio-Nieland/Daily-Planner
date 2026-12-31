@@ -23267,5 +23267,789 @@
       }
     ],
     "total_kcal": 2700
+  },
+  "2027-01-03": {
+    "refeicoes": [
+      {
+        "aproveita": "",
+        "carbo_g": 57,
+        "gordura_g": 23,
+        "hora": "07:30",
+        "itens": [
+          {
+            "alimento": "Ovos mexidos",
+            "gramas": 100.0,
+            "produto": "Ovo de galinha",
+            "qtd": "2 ovos",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate picado",
+            "gramas": 80.0,
+            "produto": "Tomate",
+            "qtd": "1 tomate pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 50.0,
+            "produto": "Pão integral de forma",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Banana",
+            "gramas": 80.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo (200 ml)",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Azeite para refogar",
+            "gramas": 5.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 530,
+        "nome": "Café da manhã",
+        "prato": "Ovos mexidos com tomate, pão integral e banana",
+        "preparo": "Refogue o tomate picado no azeite por 2 minutos e junte os ovos batidos com sal, mexendo em fogo baixo até ficarem cremosos. Sirva com o pão integral torrado e a banana, acompanhados do copo de leite.",
+        "proteina_g": 25
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 40,
+        "gordura_g": 7,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Manga em cubos",
+            "gramas": 150.0,
+            "produto": "Manga",
+            "qtd": "1 manga pequena (150 g de polpa)",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 150.0,
+            "produto": "Iogurte natural integral",
+            "qtd": "1 pote pequeno",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Aveia",
+            "gramas": 15.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "1 colher de sopa cheia",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 250,
+        "nome": "Lanche da manhã",
+        "prato": "Manga com iogurte natural e aveia",
+        "preparo": "Corte a manga em cubos e misture ao iogurte natural. Polvilhe a aveia por cima e sirva gelado.",
+        "proteina_g": 9
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 97,
+        "gordura_g": 18,
+        "hora": "12:00",
+        "itens": [
+          {
+            "alimento": "Peito de frango assado",
+            "gramas": 200.0,
+            "produto": "Peito de frango sem pele",
+            "qtd": "1 filé médio (200 g)",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Abóbora cabotiá assada em cubos",
+            "gramas": 200.0,
+            "produto": "Abóbora cabotiá",
+            "qtd": "3 pedaços médios",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 150.0,
+            "produto": "Arroz branco",
+            "qtd": "3 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pepino em rodelas",
+            "gramas": 100.0,
+            "produto": "Pepino",
+            "qtd": "1/2 pepino",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate em cubos",
+            "gramas": 80.0,
+            "produto": "Tomate",
+            "qtd": "1 tomate pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite para a salada",
+            "gramas": 8.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1 colher de sopa rasa (8 ml)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pão francês",
+            "gramas": 50.0,
+            "produto": "Pão francês",
+            "qtd": "1 unidade",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 850,
+        "nome": "Almoço",
+        "prato": "Frango assado com abóbora cabotiá, arroz e salada de pepino com tomate",
+        "preparo": "Tempere 500 g de peito de frango com alho, sal e limão e asse a 200 °C por 30 minutos, junto com a abóbora em cubos. Sirva com o arroz e a salada de pepino e tomate temperada com o azeite. Guarde o frango que sobrar para o jantar.",
+        "proteina_g": 74
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 36,
+        "gordura_g": 15,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Melancia em cubos",
+            "gramas": 300.0,
+            "produto": "Melancia",
+            "qtd": "1 pires cheio",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Queijo minas em cubos",
+            "gramas": 70.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "2 fatias finas",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 25.0,
+            "produto": "Pão integral de forma",
+            "qtd": "1 fatia",
+            "secao": "Padaria"
+          }
+        ],
+        "kcal": 340,
+        "nome": "Lanche da tarde",
+        "prato": "Melancia com queijo minas e pão integral",
+        "preparo": "Corte a melancia em cubos bem gelados e sirva com o queijo minas em cubinhos. Acompanhe com a fatia de pão integral.",
+        "proteina_g": 16
+      },
+      {
+        "aproveita": "Usa o frango assado do almoço de hoje: 150 g desfiados que sobraram do preparo.",
+        "carbo_g": 95,
+        "gordura_g": 19,
+        "hora": "19:00",
+        "itens": [
+          {
+            "alimento": "Frango desfiado",
+            "gramas": 150.0,
+            "produto": "Peito de frango sem pele",
+            "qtd": "1 1/2 xícara (150 g)",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Iogurte natural",
+            "gramas": 100.0,
+            "produto": "Iogurte natural integral",
+            "qtd": "1/2 copo (100 g)",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Cebola picada",
+            "gramas": 50.0,
+            "produto": "Cebola",
+            "qtd": "1/2 cebola média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Tomate picado",
+            "gramas": 80.0,
+            "produto": "Tomate",
+            "qtd": "1 tomate pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 180.0,
+            "produto": "Arroz branco",
+            "qtd": "4 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Batata-doce cozida em cubos",
+            "gramas": 180.0,
+            "produto": "Batata-doce",
+            "qtd": "1 batata-doce média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 10.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "2 colheres de chá (10 ml)",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 810,
+        "nome": "Jantar",
+        "prato": "Strogonoff de frango com iogurte, arroz e batata-doce",
+        "preparo": "Refogue a cebola picada no azeite, junte o frango desfiado e o tomate picado e cozinhe por 5 minutos. Desligue o fogo, misture o iogurte natural e sirva com o arroz e a batata-doce em cubos.",
+        "proteina_g": 57
+      }
+    ],
+    "total_kcal": 2780
+  },
+  "2027-01-04": {
+    "refeicoes": [
+      {
+        "aproveita": "Tomate da compra do dia 3, o restante do tomate usado ontem.",
+        "carbo_g": 63,
+        "gordura_g": 22,
+        "hora": "07:30",
+        "itens": [
+          {
+            "alimento": "Crepioca",
+            "gramas": 40.0,
+            "produto": "Goma de tapioca",
+            "qtd": "4 colheres de sopa de goma",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovo batido",
+            "gramas": 50.0,
+            "produto": "Ovo de galinha",
+            "qtd": "1 ovo",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Queijo minas em fatias",
+            "gramas": 40.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "2 fatias finas",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate picado",
+            "gramas": 50.0,
+            "produto": "Tomate",
+            "qtd": "1/2 tomate pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Mamão em cubos",
+            "gramas": 150.0,
+            "produto": "Mamão papaia",
+            "qtd": "1 fatia média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 200.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo (200 ml)",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Azeite para untar",
+            "gramas": 3.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1/2 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 520,
+        "nome": "Café da manhã",
+        "prato": "Crepioca de ovo com queijo minas e tomate, mamão e leite",
+        "preparo": "Misture a goma de tapioca com o ovo batido e um fio de água até formar uma massa lisa, e frite numa frigideira untada com azeite. Recheie com o queijo minas e o tomate picado, dobre e aqueça por 1 minuto. Sirva com o mamão em cubos e o copo de leite.",
+        "proteina_g": 21
+      },
+      {
+        "aproveita": "Banana prata e aveia da compra do dia 3; a aveia é a mesma do lanche de ontem.",
+        "carbo_g": 35,
+        "gordura_g": 11,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Banana em rodelas",
+            "gramas": 80.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pasta de amendoim",
+            "gramas": 20.0,
+            "produto": "Pasta de amendoim",
+            "qtd": "2 colheres de chá (20 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Aveia",
+            "gramas": 15.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "1 colher de sopa cheia",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 255,
+        "nome": "Lanche da manhã",
+        "prato": "Banana com pasta de amendoim e aveia",
+        "preparo": "Corte a banana em rodelas e espalhe a pasta de amendoim por cima. Finalize com a aveia crua e coma logo em seguida.",
+        "proteina_g": 9
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 99,
+        "gordura_g": 24,
+        "hora": "12:00",
+        "itens": [
+          {
+            "alimento": "Carne moída de patinho refogada",
+            "gramas": 150.0,
+            "produto": "Carne moída de patinho",
+            "qtd": "1 porção média (150 g)",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 180.0,
+            "produto": "Arroz branco",
+            "qtd": "4 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Abobrinha italiana em cubos",
+            "gramas": 120.0,
+            "produto": "Abobrinha italiana",
+            "qtd": "1 abobrinha pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Milho verde debulhado",
+            "gramas": 80.0,
+            "produto": "Milho verde",
+            "qtd": "4 colheres de sopa",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Molho de tomate caseiro",
+            "gramas": 150.0,
+            "produto": "Tomate",
+            "qtd": "1 tomate médio picado",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola picada",
+            "gramas": 40.0,
+            "produto": "Cebola",
+            "qtd": "1/2 cebola pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Batata-doce cozida",
+            "gramas": 100.0,
+            "produto": "Batata-doce",
+            "qtd": "1 pedaço médio",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 8.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1 colher de sopa (8 ml)",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 806,
+        "nome": "Almoço",
+        "prato": "Carne moída de patinho ao molho de tomate com arroz e batata-doce",
+        "preparo": "Refogue a cebola picada no azeite, junte a carne moída e cozinhe até dourar. Acrescente o tomate picado, a abobrinha em cubos e o milho, e deixe cozinhar por 8 minutos. Sirva com o arroz e a batata-doce cozida.",
+        "proteina_g": 52
+      },
+      {
+        "aproveita": "Pepino da compra do dia 3, o restante da salada de ontem.",
+        "carbo_g": 43,
+        "gordura_g": 7,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Pão integral",
+            "gramas": 50.0,
+            "produto": "Pão integral de forma",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Ovo cozido em rodelas",
+            "gramas": 50.0,
+            "produto": "Ovo de galinha",
+            "qtd": "1 unidade",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Tomate em rodelas",
+            "gramas": 40.0,
+            "produto": "Tomate",
+            "qtd": "1/2 tomate pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Pepino em rodelas",
+            "gramas": 50.0,
+            "produto": "Pepino",
+            "qtd": "1/2 pepino pequeno",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Laranja pera",
+            "gramas": 150.0,
+            "produto": "Laranja pera",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 285,
+        "nome": "Lanche da tarde",
+        "prato": "Sanduíche de ovo cozido com tomate e pepino, com laranja pera",
+        "preparo": "Cozinhe o ovo por 10 minutos, descasque e fatie em rodelas. Monte o sanduíche no pão integral com tomate e pepino, tempere com sal e pimenta e acompanhe com a laranja pera.",
+        "proteina_g": 13
+      },
+      {
+        "aproveita": "",
+        "carbo_g": 71,
+        "gordura_g": 25,
+        "hora": "19:00",
+        "itens": [
+          {
+            "alimento": "Macarrão integral cozido",
+            "gramas": 230.0,
+            "produto": "Macarrão integral",
+            "qtd": "1 1/2 xícara (230 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Frango assado desfiado",
+            "gramas": 220.0,
+            "produto": "Peito de frango sem pele",
+            "qtd": "1 1/2 xícara (220 g)",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Cenoura em cubos cozida",
+            "gramas": 80.0,
+            "produto": "Cenoura",
+            "qtd": "1 cenoura pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Abobrinha italiana em cubos",
+            "gramas": 80.0,
+            "produto": "Abobrinha italiana",
+            "qtd": "1/2 abobrinha",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola picada",
+            "gramas": 40.0,
+            "produto": "Cebola",
+            "qtd": "1/2 cebola pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 10.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "2 colheres de chá (10 ml)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Queijo minas ralado",
+            "gramas": 30.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "3 colheres de sopa (30 g)",
+            "secao": "Laticínios e frios"
+          }
+        ],
+        "kcal": 865,
+        "nome": "Jantar",
+        "prato": "Macarrão integral salteado com frango assado, cenoura e abobrinha",
+        "preparo": "Asse 500 g de peito de frango temperado com alho e sal a 200 °C por 30 minutos e desfie 220 g; guarde o restante para amanhã. Refogue a cebola, a cenoura e a abobrinha em cubos no azeite, junte o macarrão cozido e o frango. Finalize com o queijo minas ralado.",
+        "proteina_g": 87
+      }
+    ],
+    "total_kcal": 2731
+  },
+  "2027-01-05": {
+    "refeicoes": [
+      {
+        "aproveita": "Ovos e leite comprados no dia 3, ainda usados aqui.",
+        "carbo_g": 60,
+        "gordura_g": 22,
+        "hora": "07:30",
+        "itens": [
+          {
+            "alimento": "Cuscuz de fubá cozido",
+            "gramas": 180.0,
+            "produto": "Fubá de milho",
+            "qtd": "1 porção (cerca de 60 g de fubá cru)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovos mexidos",
+            "gramas": 100.0,
+            "produto": "Ovo de galinha",
+            "qtd": "2 ovos",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Leite integral",
+            "gramas": 250.0,
+            "produto": "Leite integral",
+            "qtd": "1 copo (250 ml)",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 3.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1/2 colher de chá",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 540,
+        "nome": "Café da manhã",
+        "prato": "Cuscuz de fubá com ovos mexidos e leite",
+        "preparo": "Hidrate o fubá com um pouco de água e sal, peneire e cozinhe no vapor por 10 minutos, na cuscuzeira. Mexa os ovos com um fio de azeite em fogo baixo até ficarem macios. Sirva o cuscuz com os ovos e o copo de leite.",
+        "proteina_g": 25
+      },
+      {
+        "aproveita": "Banana prata e aveia da compra do dia 3; a banana é a última do cacho, já bem madura.",
+        "carbo_g": 47,
+        "gordura_g": 2,
+        "hora": "10:00",
+        "itens": [
+          {
+            "alimento": "Banana assada",
+            "gramas": 100.0,
+            "produto": "Banana prata",
+            "qtd": "1 unidade média",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Aveia",
+            "gramas": 20.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "1 colher de sopa (20 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Mel",
+            "gramas": 10.0,
+            "produto": "Mel",
+            "qtd": "1 colher de chá (10 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Canela em pó",
+            "gramas": 1.0,
+            "produto": "Canela em pó",
+            "qtd": "1 pitada",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 210,
+        "nome": "Lanche da manhã",
+        "prato": "Banana assada com aveia, canela e mel",
+        "preparo": "Asse a banana com a casca em forno a 180 °C por 15 minutos, abra ao meio e polvilhe a aveia e a canela. Finalize com o mel e sirva morno.",
+        "proteina_g": 5
+      },
+      {
+        "aproveita": "Frango desfiado: os 130 g que sobraram do jantar de ontem.",
+        "carbo_g": 105,
+        "gordura_g": 20,
+        "hora": "12:00",
+        "itens": [
+          {
+            "alimento": "Purê de batata-doce",
+            "gramas": 350.0,
+            "produto": "Batata-doce",
+            "qtd": "1 1/2 xícara (350 g)",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Frango desfiado",
+            "gramas": 130.0,
+            "produto": "Peito de frango sem pele",
+            "qtd": "1 xícara (130 g)",
+            "secao": "Açougue e peixaria"
+          },
+          {
+            "alimento": "Queijo minas ralado",
+            "gramas": 30.0,
+            "produto": "Queijo minas frescal",
+            "qtd": "3 colheres de sopa (30 g)",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Arroz branco cozido",
+            "gramas": 120.0,
+            "produto": "Arroz branco",
+            "qtd": "3 colheres de servir",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Couve refogada",
+            "gramas": 80.0,
+            "produto": "Couve manteiga",
+            "qtd": "1 xícara picada",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola picada",
+            "gramas": 40.0,
+            "produto": "Cebola",
+            "qtd": "1/2 cebola pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 8.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1 colher de sopa (8 ml)",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 820,
+        "nome": "Almoço",
+        "prato": "Escondidinho de batata-doce com frango desfiado, arroz e couve refogada",
+        "preparo": "Refogue a cebola picada e o frango desfiado no azeite e misture o purê de batata-doce com um fio de azeite. Monte em camadas num refratário, cubra com o queijo ralado e leve ao forno por 10 minutos. Sirva com o arroz e a couve refogada.",
+        "proteina_g": 53
+      },
+      {
+        "aproveita": "Abóbora cabotiá da compra do dia 3, a sobra do que foi usado no almoço de 3/1.",
+        "carbo_g": 52,
+        "gordura_g": 7,
+        "hora": "16:00",
+        "itens": [
+          {
+            "alimento": "Abóbora cabotiá cozida e amassada",
+            "gramas": 150.0,
+            "produto": "Abóbora cabotiá",
+            "qtd": "1 1/2 xícara (150 g)",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Aveia",
+            "gramas": 30.0,
+            "produto": "Aveia em flocos finos",
+            "qtd": "3 colheres de sopa (30 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Ovo batido",
+            "gramas": 50.0,
+            "produto": "Ovo de galinha",
+            "qtd": "1 unidade",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Laranja pera",
+            "gramas": 150.0,
+            "produto": "Laranja pera",
+            "qtd": "1 unidade",
+            "secao": "Hortifrúti"
+          }
+        ],
+        "kcal": 320,
+        "nome": "Lanche da tarde",
+        "prato": "Bolinho assado de abóbora com aveia e ovo, com laranja pera",
+        "preparo": "Cozinhe a abóbora cabotiá em cubos até ficar macia e amasse; misture a aveia, o ovo batido e uma pitada de sal. Modele bolinhos, asse a 200 °C por 20 minutos e sirva com a laranja pera.",
+        "proteina_g": 14
+      },
+      {
+        "aproveita": "Cenoura e cebola da compra do dia 3, que duram até o fim do ciclo.",
+        "carbo_g": 124,
+        "gordura_g": 22,
+        "hora": "19:00",
+        "itens": [
+          {
+            "alimento": "Lentilha cozida",
+            "gramas": 250.0,
+            "produto": "Lentilha",
+            "qtd": "1 concha cheia (250 g cozida)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Cenoura em cubos cozida",
+            "gramas": 100.0,
+            "produto": "Cenoura",
+            "qtd": "1/2 xícara",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Cebola picada",
+            "gramas": 40.0,
+            "produto": "Cebola",
+            "qtd": "1/2 cebola pequena",
+            "secao": "Hortifrúti"
+          },
+          {
+            "alimento": "Ovo cozido",
+            "gramas": 100.0,
+            "produto": "Ovo de galinha",
+            "qtd": "2 unidades",
+            "secao": "Laticínios e frios"
+          },
+          {
+            "alimento": "Macarrão integral cozido",
+            "gramas": 150.0,
+            "produto": "Macarrão integral",
+            "qtd": "1 xícara (150 g)",
+            "secao": "Mercearia"
+          },
+          {
+            "alimento": "Pão integral",
+            "gramas": 50.0,
+            "produto": "Pão integral de forma",
+            "qtd": "2 fatias",
+            "secao": "Padaria"
+          },
+          {
+            "alimento": "Azeite",
+            "gramas": 8.0,
+            "produto": "Azeite de oliva extra virgem",
+            "qtd": "1 colher de sopa (8 ml)",
+            "secao": "Mercearia"
+          }
+        ],
+        "kcal": 860,
+        "nome": "Jantar",
+        "prato": "Lentilha refogada com cenoura, ovos cozidos, macarrão integral e pão integral",
+        "preparo": "Cozinhe 100 g de lentilha seca em água com alho e sal por 25 minutos, e cozinhe os 2 ovos nos últimos 10 minutos. Refogue a cebola e a cenoura em cubos no azeite, junte a lentilha escorrida e deixe encorpar. Sirva com o macarrão integral cozido, os ovos cortados ao meio e o pão integral.",
+        "proteina_g": 48
+      }
+    ],
+    "total_kcal": 2750
   }
 }

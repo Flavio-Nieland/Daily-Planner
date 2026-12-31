@@ -46,5 +46,17 @@
     "album": "Close to the Edge",
     "artista": "Yes",
     "origem": "estilo"
+  },
+  {
+    "data": "2026-12-31",
+    "album": "Cymande",
+    "artista": "Cymande",
+    "origem": "gosto"
+  },
+  {
+    "data": "2026-12-31",
+    "album": "Darwin!",
+    "artista": "Banco del Mutuo Soccorso",
+    "origem": "estilo"
   }
 ]
