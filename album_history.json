@@ -58,5 +58,17 @@
     "album": "Darwin!",
     "artista": "Banco del Mutuo Soccorso",
     "origem": "estilo"
+  },
+  {
+    "data": "2027-01-01",
+    "album": "Maggot Brain",
+    "artista": "Funkadelic",
+    "origem": "gosto"
+  },
+  {
+    "data": "2027-01-01",
+    "album": "Pawn Hearts",
+    "artista": "Van der Graaf Generator",
+    "origem": "estilo"
   }
 ]
