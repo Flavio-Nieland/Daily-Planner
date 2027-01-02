@@ -70,5 +70,17 @@
     "album": "Pawn Hearts",
     "artista": "Van der Graaf Generator",
     "origem": "estilo"
+  },
+  {
+    "data": "2027-01-02",
+    "album": "Ave Sangria",
+    "artista": "Ave Sangria",
+    "origem": "gosto"
+  },
+  {
+    "data": "2027-01-02",
+    "album": "In the Land of Grey and Pink",
+    "artista": "Caravan",
+    "origem": "estilo"
   }
 ]
